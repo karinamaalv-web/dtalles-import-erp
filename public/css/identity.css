@@ -1,0 +1,202 @@
+/* D'Talles Import — shared screen language. Local fonts; print templates keep their original rules. */
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/source-sans-3-400.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600 900;font-display:swap;src:url("../fonts/source-sans-3-600.woff2") format("woff2")}
+@media screen{
+:root{
+ --font-sans:"Source Sans 3","Segoe UI",sans-serif;--font-main:var(--font-sans);--font-brand:var(--font-sans);--font-serif:var(--font-sans);--font-mono:var(--font-sans);
+ --bg-app:#F5F6F7;--text-heading:#17283B;--text-body:#17283B;--text-muted:#526174;
+ --border-card:#DCE2E8;--border-input:#B9C3CE;--brand-primary:#EAB526;--brand-primary-hover:#D9A51F;
+ --radius-lg:6px;--radius-xl:6px;--shadow-card:none;
+ --dt-navy:#17283B;--dt-yellow:#EAB526;--dt-muted:#526174;--dt-border:#DCE2E8;
+ --dt-success:#267449;--dt-warning:#95610A;--dt-danger:#AD3540;
+}
+body{font-family:var(--font-sans)!important;font-size:16px;line-height:1.5;background:var(--bg-app);color:var(--text-body)}
+.app-container,.app-container :where(button,input,select,textarea,h1,h2,h3,h4,p,span,div,a,td,th,label,strong,small),.modal-overlay,.modal-backdrop,button,input,select,textarea{font-family:var(--font-sans)!important}
+.app-container{background:var(--bg-app)}
+.content-area{padding:28px;max-width:1760px}
+.sidebar{width:255px;min-width:255px;max-width:255px}
+.sidebar-header{padding:20px 16px;gap:10px;border-bottom:1px solid #304153;margin-bottom:10px}
+.sidebar-logo-box{border-radius:6px;background:#fff;box-shadow:none}
+.sidebar-logo-img{object-fit:contain}
+.ui-brand-name{font-size:17.5px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.ui-brand-caption{font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:none;color:#CBD4DF;line-height:1.25}
+.sidebar-nav{padding:0 10px}
+/* sidebar styles handled in workspace.css */
+.sidebar-footer-zoho{margin-top:auto;padding:14px 10px;border-color:#3B4D61}
+.sidebar-footer-zoho button{min-height:42px;height:auto;font-size:15px}
+.topbar{height:66px;padding:0 28px;background:#fff;box-shadow:none;border-color:var(--dt-border)}
+.ui-context{font-size:15px}
+.user-header-name{font-size:15px}
+.user-header-role{font-size:13.5px;color:var(--dt-muted)}
+.avatar-dt{background:#F0F2F5;color:#17283B;border:1px solid var(--dt-border);border-radius:50%;box-shadow:none}
+.btn-topbar-pos{background:#fff;border-color:var(--border-input);color:#17283B;font-size:15px;min-height:42px;border-radius:6px}
+.btn-topbar-pos:hover{background:#F5F6F7}
+.content-area :is(h1,.inv-header-title,.page-title,.evohus-breadcrumb-title,.alerts-title){font-size:29px!important;font-weight:700;line-height:1.2;letter-spacing:-.5px;color:var(--dt-navy)}
+.inv-header-subtitle{font-size:14px;color:var(--dt-muted);letter-spacing:.5px}
+.inv-header-desc,.page-description{font-size:15.5px;color:var(--dt-muted);line-height:1.5}
+.inv-table-title,.evohus-panel-title,.modal-dialog-title,.modal-title{font-size:20px!important;font-weight:600;letter-spacing:-.2px}
+.dt-small-text,.app-container .dt-small-text,.modal-overlay .dt-small-text,.modal-backdrop .dt-small-text{font-size:14px!important}
+.btn,.btn-yellow-hero,.evohus-btn-action{min-height:42px;border-radius:6px!important;font-size:15px!important;font-weight:600;box-shadow:none!important;gap:8px}
+.btn-primary,.btn-gold,.btn-yellow-hero,.evohus-btn-action{background:#EAB526!important;border:1px solid #D5A321!important;color:#17283B!important}
+.btn-primary:hover,.btn-gold:hover,.btn-yellow-hero:hover,.evohus-btn-action:hover{background:#D9A51F!important;transform:none!important}
+.btn-outline{background:#fff;border-color:var(--border-input);color:#17283B}
+.btn-outline:hover{background:#F5F6F7}
+.op-btn-modern,.action-btn,.btn-icon,.btn-icon-soft{min-width:38px;min-height:38px;border-radius:6px;box-shadow:none!important}
+.inv-page-btn{min-width:38px;min-height:38px;font-size:15px}
+.inv-filter-card,.table-toolbar,.filter-bar,.table-panel-header{border-radius:6px;box-shadow:none}
+.inv-search-input-wrap,.inv-select-modern{height:42px;border-radius:6px;font-size:15px}
+.content-area :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:15px;min-height:42px;border-radius:6px}
+.field-label,.filter-field label,.form-note,.ui-field-error{font-size:14px}
+.modal-dialog form label,.modal-overlay form label{font-size:14px!important;color:#526174!important}
+.modal-dialog input:not([type=checkbox]):not([type=radio]),.modal-dialog select,.modal-overlay input:not([type=checkbox]):not([type=radio]),.modal-overlay select,.modal-dialog textarea,.modal-overlay textarea{font-size:15px!important;min-height:42px}
+.modal-dialog,.modal-card,.modal-box-modern,.custom-confirm-card{border-radius:6px!important;box-shadow:0 6px 24px #17283B1A!important}
+.toast-alert,.notifications-dropdown{border-radius:6px;box-shadow:0 4px 16px #17283B14;font-size:14.5px}
+.inv-table-card,.table-panel,.panel-card,.inv-filter-card,.evohus-panel,.evohus-card,.evohus-mini-card,.eres-table-card{background:#fff;border:1px solid var(--dt-border);border-radius:6px!important;box-shadow:none!important}
+.inv-kpi-grid{border-radius:6px;margin-bottom:24px;background:#fff;box-shadow:none;gap:0}
+.inv-kpi-card{padding:18px 20px;box-shadow:none;border-radius:0;min-width:0}
+.inv-kpi-title,.kpi-stat-label,.kpi-spec-label{font-size:14.5px!important;color:#526174}
+.inv-kpi-val,.inv-kpi-val[style],.kpi-stat-val,.kpi-spec-val,.kpi-spec-value{font-size:32px!important;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.5px;color:#17283B!important}
+.inv-kpi-trend,.kpi-stat-sub,.kpi-spec-sub{font-size:13.5px!important;color:#526174}
+.inv-kpi-trend.positive{color:#526174}
+.inv-kpi-icon,.inv-kpi-card .inv-kpi-icon,.kpi-circle-icon,.quick-action-icon,.evohus-mini-card-icon,.popover-icon-box,.notif-item-icon,.evohus-stock-cell-icon,.dt-icon-shell{
+ background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:inherit!important;padding:0!important;width:20px!important;height:20px!important;min-width:20px;flex:0 0 20px;line-height:1
+}
+.inv-kpi-icon,.inv-kpi-card .inv-kpi-icon,.evohus-mini-card-icon,.kpi-circle-icon,.quick-action-icon{color:#17283B!important}
+.inv-kpi-info-group{align-items:center;gap:10px}
+.content-area .ui-data-table thead th{font:700 15px/1.35 var(--font-sans)!important;color:#526174!important;background:#F5F6F7!important;padding:13px 18px!important}
+.content-area .ui-data-table tbody td{font-size:15px!important;line-height:1.45;padding:14px 18px!important;color:#17283B;border-color:#E3E8EC!important}
+.content-area .ui-data-table tbody tr:nth-child(even)>td{background:#fff}
+.content-area .ui-data-table tbody tr:hover>td{background:#F5F6F7!important}
+.content-area .ui-data-table .ui-numeric-cell,.content-area .ui-data-table .numeric-cell{text-align:right!important;font-variant-numeric:tabular-nums}
+.content-area .ui-data-table .ui-actions-cell{text-align:right}
+.ui-data-table small,.unit-label,.badge-almacen-pill,.inv-table-count,.inv-pagination-text{font-size:13.5px;color:#526174}
+.sku-pill-modern,.sku-tag{font:400 13.5px/1.4 var(--font-sans)!important;color:#526174;background:#F5F6F7;border-radius:4px;letter-spacing:0}
+.status-pill-modern,.status-pill,.badge{font-size:13.5px;border-radius:4px;font-weight:600}
+.evohus-stock-cell-num{font-size:32px!important;font-weight:600!important;font-variant-numeric:tabular-nums;color:#17283B!important}
+.evohus-stock-cell-label,.evohus-stock-cell-lbl{font-size:14.5px!important}
+.dt-icon{display:inline-block;flex-shrink:0;width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.btn .dt-icon,.btn-yellow-hero .dt-icon,.op-btn-modern .dt-icon,.action-btn .dt-icon,.btn-icon .dt-icon,.btn-icon-soft .dt-icon,.inv-view-btn .dt-icon{width:18px!important;height:18px!important}
+.inv-kpi-icon .dt-icon,.zoho-icon .dt-icon,.evohus-stock-cell-icon .dt-icon,.dt-icon-shell>.dt-icon{width:20px!important;height:20px!important}
+.inv-header-title>.dt-icon,.page-title>.dt-icon,.evohus-breadcrumb-title>.dt-icon{width:20px!important;height:20px!important;margin-right:8px}
+.dt-with-icon{align-items:center;gap:8px}
+.dt-icon-label{display:inline-flex;align-items:center;gap:8px}
+svg.dt-icon[data-dt-size="20"]{width:20px;height:20px}
+svg.dt-icon[data-dt-size="16"],.ui-nav-chevron.dt-icon{width:16px;height:16px}
+.status-icon .dt-icon{width:18px;height:18px}
+.dt-flat-surface{background-image:none!important;box-shadow:none!important;border-radius:6px!important}
+.dt-flat-surface.dt-light-surface{background:#fff!important;color:#17283B}
+.dt-flat-surface.dt-dark-surface{background:#17283B!important;color:#fff}
+.dt-summary-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--dt-border);border-radius:6px;background:#fff;margin-bottom:24px;padding:18px 0}
+.dt-summary-item{padding:0 22px;min-width:0;border-right:1px solid var(--dt-border)}
+.dt-summary-item:last-child{border-right:0}
+.dt-summary-label{display:block;font-size:14px;color:#526174;margin:0 0 8px}
+.dt-summary-value{display:block;font-size:30px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;color:#17283B;margin:0}
+.dt-summary-note{display:block;font-size:13px;color:#526174;margin-top:6px;line-height:1.4}
+.dt-page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.dt-page-heading h1{margin:0}
+.dt-page-heading p,.dt-panel-header p{font-size:14px;color:#526174;margin:6px 0 0}
+.dt-panel-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dt-panel-header h2{font-size:19px;font-weight:600;color:#17283B;margin:0}
+.dt-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dt-field>label{font-size:14px;font-weight:600;color:#526174}
+.dt-field :is(input,select){height:42px;border:1px solid var(--border-input);border-radius:6px;background:#fff;font-size:15px;padding:8px 12px;max-width:100%;min-width:0}
+.dt-data-note{font-size:14px;line-height:1.45;color:#526174}
+@media(max-width:1023px){
+ .sidebar{width:280px;min-width:280px;max-width:280px}
+ .content-area{padding:24px}
+ .dt-summary-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+ .dt-summary-item{padding:18px 20px}
+ .dt-summary-item:nth-child(2){border-right:0}
+ .dt-summary-item:nth-child(-n+2){border-bottom:1px solid var(--dt-border)}
+}
+@media(max-width:640px){
+ .content-area{padding:20px 16px}
+ .topbar{height:60px;padding:0 16px}
+ .ui-context{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+ .content-area :is(h1,.inv-header-title,.page-title,.evohus-breadcrumb-title,.alerts-title){font-size:26px!important}
+ .inv-kpi-card{padding:16px}
+ .inv-kpi-val,.inv-kpi-val[style],.kpi-stat-val,.kpi-spec-val{font-size:28px!important}
+ .dt-summary-item{padding:16px}
+ .dt-summary-value{font-size:28px}
+ .dt-page-heading{gap:14px}
+}
+}
+
+@media screen{
+.content-area h1>.dt-icon{width:20px;height:20px;margin-right:8px;vertical-align:baseline}
+.dt-muted{color:#526174}
+.dt-panel{background:#fff;border:1px solid var(--dt-border);border-radius:6px;min-width:0;overflow:hidden}
+.dt-filter-bar{padding:18px 20px;border-bottom:1px solid var(--dt-border)}
+.dt-panel>.dt-panel-header{padding:18px 20px}
+.audit-page .dt-page-heading,.audit-page .dt-summary-strip{margin-bottom:0}
+.dt-detail-list dt{font-size:13px;font-weight:600;color:#526174}
+.dt-detail-list dd{font-size:14px;color:#17283B}
+@media(max-width:600px){
+ .dt-filter-bar,.dt-panel>.dt-panel-header{padding:16px}
+}
+@media(max-width:540px){
+ .dashboard-ledger{grid-template-columns:minmax(0,1fr)}
+ .ledger-item+.ledger-item{padding:12px 0 0;border-left:0;border-top:1px solid #D8DFE6}
+ .ledger-item .evohus-mini-card-val{white-space:nowrap;overflow-wrap:normal}
+}
+}
+
+@media screen {
+.tables-layout{grid-template-columns:320px minmax(0,1fr)}
+.tables-layout>div{min-width:0}
+.tables-layout .scord-box-header{flex-wrap:wrap;gap:8px}
+.tables-layout .scord-box-header>span{min-width:0;overflow-wrap:anywhere}
+.content-area:has(.tables-layout)>.panel-card .status-indicator{white-space:normal}
+@media(max-width:900px){
+ .tables-layout,.req-form-grid{grid-template-columns:minmax(0,1fr)}
+ .req-form-grid>.req-field-group{grid-column:auto!important;min-width:0}
+}
+@media(max-width:640px){
+ .req-card-header{flex-wrap:wrap;gap:12px}
+ .req-footer-bar>div{min-width:0;max-width:100%}
+ .req-footer-bar>div[style*="margin-left"]{flex-wrap:wrap;justify-content:flex-end}
+ .req-catalog-filter-bar{grid-template-columns:minmax(0,1fr)}
+ .req-field-group{min-width:0}
+}
+}
+
+@media screen{.req-tabs-container{border-radius:6px!important;box-shadow:none!important}.ui-data-table td strong[style*="var(--brand-primary)"]{color:#17283B!important}}
+
+/* Refuerzo de tamaño tipográfico en tablas de todos los módulos */
+.custom-table th, .inv-custom-table thead th, .table-panel table th, .ui-table thead th, .table-compact th {
+    font-size: 14.5px !important;
+    padding: 14px 18px !important;
+}
+.custom-table td, .inv-custom-table tbody td, .table-panel table td, .ui-table tbody td, .table-compact td {
+    font-size: 15px !important;
+    padding: 15px 18px !important;
+    line-height: 1.5 !important;
+}
+.custom-table td strong, .inv-custom-table td strong, .table-panel table td strong, .ui-table td strong {
+    font-size: 15.5px !important;
+}
+.custom-table td div, .inv-custom-table td div {
+    font-size: 14px;
+}
+.custom-table td div[style*="font-size:13px"], .inv-custom-table td div[style*="font-size:13px"],
+.custom-table td div[style*="font-size:13.5px"], .inv-custom-table td div[style*="font-size:13.5px"] {
+    font-size: 15.5px !important;
+}
+.custom-table td div[style*="font-size:11px"], .inv-custom-table td div[style*="font-size:11px"],
+.custom-table td div[style*="font-size:12px"], .inv-custom-table td div[style*="font-size:12px"],
+.custom-table td div[style*="font-size:10.5px"], .inv-custom-table td div[style*="font-size:10.5px"],
+.custom-table td span[style*="font-size:11.5px"], .inv-custom-table td span[style*="font-size:11.5px"],
+.custom-table td span[style*="font-size:11px"], .inv-custom-table td span[style*="font-size:11px"],
+.custom-table td span[style*="font-size:12px"], .inv-custom-table td span[style*="font-size:12px"] {
+    font-size: 13.5px !important;
+}
+.status-tracking, .badge-agencia, .status-pill-modern, .badge-tipo, .badge-estado {
+    font-size: 13px !important;
+    padding: 5px 12px !important;
+}
+.btn-action-sm, .btn-abono {
+    font-size: 13px !important;
+    padding: 6px 12px !important;
+}
+
+

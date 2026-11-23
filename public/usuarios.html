@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Personal & Roles &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <style>
+        .badge-dni-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            padding: 2px 7px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            margin-top: 3px;
+            border: 1px solid var(--border-card);
+        }
+        .user-avatar-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #1E293B;
+            color: #FFFFFF;
+            border: 1.5px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-card);
+        }
+        .user-avatar-circle.admin {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+        .permiso-badge-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: var(--radius-sm);
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .permiso-badge-btn:hover {
+            background: #DBEAFE;
+            border-color: #93C5FD;
+            transform: translateY(-1px);
+        }
+        .rbac-module-box {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+        .rbac-module-header {
+            background: #F8FAFC;
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--border-card);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+        .rbac-grid-checks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #FFFFFF;
+        }
+        @media (max-width: 650px) {
+            .rbac-grid-checks {
+                grid-template-columns: 1fr;
+            }
+        }
+        .rbac-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+        .rbac-check-item:hover {
+            background: #EFF6FF;
+            border-color: #93C5FD;
+        }
+        .rbac-check-item.checked {
+            background: #EFF6FF;
+            border-color: #3B82F6;
+        }
+        .rbac-check-item input[type="checkbox"] {
+            margin-top: 2px;
+            accent-color: var(--brand-primary);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .rbac-check-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-heading);
+            line-height: 1.25;
+        }
+        .rbac-check-desc {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+        .role-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+        }
+        .role-pill-admin { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+        .role-pill-almacen { background: #E0E7FF; color: #3730A3; border: 1px solid #C7D2FE; }
+        .role-pill-pos { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+        .role-pill-compras { background: #F3E8FF; color: #6B21A8; border: 1px solid #E9D5FF; }
+        .role-pill-auditor { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            
+            <!-- PAGE HEADER IDENTICAL TO TARGET DESIGN -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Seguridad &middot; Accesos RBAC</div>
+                    <h1 class="inv-header-title">Control de Personal &amp; Asignación de Roles</h1>
+                    <div class="inv-header-desc">Matriz granular de privilegios y credenciales de acceso para colaboradores.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn-yellow-hero" onclick="abrirModalNuevoUsuario()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="user-round-plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 21a8 8 0 0 1 13.292-6" /><circle cx="10" cy="8" r="5" /><path d="M19 16v6" /><path d="M22 19h-6" /></svg>
+                        <span>Registrar Colaborador</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS WITH SPARKLINES -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1 -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="users-round" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 21a8 8 0 0 0-16 0" /><circle cx="10" cy="8" r="5" /><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Total Colaboradores</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotalColaboradores">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Cuentas habilitadas</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon purple">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="shield-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Administradores</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotalAdmins" style="color:#2563EB;">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Acceso total &amp; auditoría</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="contact" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 2v2" /><path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /><path d="M8 2v2" /><circle cx="12" cy="11" r="3" /><rect x="3" y="4" width="18" height="18" rx="2" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Operadores &amp; Cajeros</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotalAlmacen" style="color:#059669;">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Almacén, POS y Compras</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue" style="background:#ECFDF5; color:#059669;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="list-checks" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Matriz RBAC</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotalPermisosCatalogo" style="font-size:18px;">27 Permisos</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Control granular activo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL DE DIRECTORIO CON FILTROS ERES -->
+            <div class="eres-table-card">
+                <div class="eres-table-card-header" style="flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span style="font-weight:800; font-size:14.5px; color:var(--text-heading);">Directorio de Colaboradores y Permisos</span>
+                        <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Control de identidades y accesos</span>
+                    </div>
+                    
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                        <div class="eres-search-pill" style="min-width:240px; max-width:320px;">
+                            <input type="text" id="filtroSearchUsuario" placeholder="Buscar por nombre, DNI, correo..." oninput="filtrarUsuariosTabla()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                        </div>
+
+                        <select id="filtroRolUsuario" style="padding:8px 14px; font-size:12.5px; border:1px solid #CBD5E1; border-radius:999px; outline:none; font-family:var(--font-main); background:#fff;" onchange="filtrarUsuariosTabla()">
+                            <option value="TODOS">Todos los roles</option>
+                            <option value="administrador">Administrador General</option>
+                            <option value="almacenero">Encargado de Almacén</option>
+                            <option value="jefe_compras">Jefe de Compras</option>
+                            <option value="vendedor_pos">Cajero / POS</option>
+                            <option value="vendedor">Operador General</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Colaborador / Identidad</th>
+                                <th>Correo Institucional</th>
+                                <th>Teléfono / Contacto</th>
+                                <th>Rol Principal</th>
+                                <th>Casillas de Permisos</th>
+                                <th>Última IP</th>
+                                <th>Estado</th>
+                                <th style="text-align:right;">Operaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaUsuarios">
+                            <tr><td colspan="8" style="text-align:center; padding:36px; color:var(--text-muted);">Cargando directorio de personal...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 1: REGISTRAR / EDITAR COLABORADOR COMPLETO
+     ========================================================================== -->
+<div id="modalUsuario" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:780px; max-height:92vh;">
+        <div class="modal-dialog-header">
+            <div>
+                <div class="modal-dialog-title" id="modalTituloUsuario">Registrar Nuevo Colaborador</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Ficha de identidad, credenciales y asignación de permisos por casillas</div>
+            </div>
+            <button type="button" onclick="cerrarModalUsuario()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        
+        <div class="modal-dialog-body" style="overflow-y:auto; padding:18px 24px;">
+            <form id="formUsuario">
+                <input type="hidden" id="usuarioEditId">
+
+                <!-- SECCIÓN 1: DATOS PERSONALES -->
+                <div style="font-size:12px; font-weight:800; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="user-round" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
+                    <span>1. Datos de Identidad &amp; Contacto</span>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">DNI (8 dígitos) *</label>
+                        <div style="display:flex; gap:6px;">
+                            <input type="text" id="dniPersona" required maxlength="8" placeholder="Ej: 72481923" style="flex:1; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-family:var(--font-mono); outline:none; font-size:13px;">
+                            <button type="button" class="btn btn-outline" style="padding:0 10px; font-size:11.5px; white-space:nowrap;" id="btnConsultarReniec" onclick="consultarReniecDni()">
+                                <span>Consultar RENIEC</span>
+                            </button>
+                        </div>
+                        <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;" id="infoReniecEstado">Validación automática ante RENIEC.</div>
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Teléfono / Celular</label>
+                        <input type="text" id="telefonoPersona" placeholder="Ej: 956123456" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Nombres *</label>
+                        <input type="text" id="nombresPersona" required placeholder="Ej: Karina" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Apellidos *</label>
+                        <input type="text" id="apellidosPersona" required placeholder="Ej: Mamani Alvarez" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: CREDENCIALES DE ACCESO -->
+                <div style="font-size:12px; font-weight:800; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-top:1px solid var(--border-card); padding-top:14px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="key-round" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg>
+                    <span>2. Credenciales de Inicio de Sesión</span>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Correo Institucional (Acceso &amp; 2FA) *</label>
+                        <input type="email" id="correoUsuario" required placeholder="colaborador@dtallesimport.com" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Contraseña de Acceso *</label>
+                        <input type="password" id="claveUsuario" placeholder="••••••••" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-family:var(--font-main); outline:none; font-size:13px;">
+                        <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;" id="ayudaClave">Cifrado BCrypt.</div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: ASIGNACIÓN DE ROLES & CASILLAS RBAC -->
+                <div style="font-size:12px; font-weight:800; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border-card); padding-top:14px;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="shield-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+                        <span>3. Rol &amp; Casillas de Permisos por Módulo</span>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11px; height:26px;" onclick="marcarTodosModal(true)">
+                            <svg class="dt-icon" data-dt-icon="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg> Marcar Todos
+                        </button>
+                        <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11px; height:26px;" onclick="marcarTodosModal(false)">
+                            <svg class="dt-icon" data-dt-icon="square-minus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 12h8" /></svg> Desmarcar Todos
+                        </button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:14px; background:#F8FAFC; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-card); display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:220px;">
+                        <label style="display:block; font-size:11.5px; font-weight:700; color:var(--text-heading); margin-bottom:3px;">Plantilla de Rol Predefinido:</label>
+                        <select id="rolUsuario" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-family:var(--font-main); outline:none; font-size:12.5px; background:#fff;" onchange="aplicarPlantillaRolModal(this.value)">
+                            <option value="administrador">️ Administrador General (Acceso Total)</option>
+                            <option value="almacenero">Encargado de Almacén Central</option>
+                            <option value="jefe_compras">Jefe de Compras &amp; Abastecimiento</option>
+                            <option value="vendedor_pos">Cajero / Ventas Mostrador (POS)</option>
+                            <option value="encargado_filial">Encargado de Tienda / Almacén</option>
+                            <option value="auditor">Auditor Contable / BI</option>
+                            <option value="personalizado">️ Personalizado (Casillas Manuales)</option>
+                        </select>
+                    </div>
+                    <div style="font-size:11.5px; color:var(--text-muted); flex:1.2;" id="descRolModal">
+                        Al seleccionar un rol predefinido se marcarán automáticamente las casillas recomendadas.
+                    </div>
+                </div>
+
+                <!-- CONTENEDOR DINÁMICO DE CASILLAS POR MÓDULO -->
+                <div id="contenedorCasillasRbac" style="max-height:280px; overflow-y:auto; padding-right:4px; margin-bottom:18px;">
+                    <!-- Se genera por JavaScript -->
+                </div>
+
+                <div style="display:flex; gap:10px; border-top:1px solid var(--border-card); padding-top:14px;">
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalUsuario()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1;" id="btnGuardarColaborador">Guardar Colaborador</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 2: ASIGNACIÓN RÁPIDA DE PERMISOS (RBAC)
+     ========================================================================== -->
+<div id="modalPermisosRapidos" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:720px; max-height:90vh;">
+        <div class="modal-dialog-header">
+            <div>
+                <div class="modal-dialog-title" id="modalPermisosTitulo">Asignar Roles &amp; Permisos (RBAC)</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="modalPermisosSub">Colaborador</div>
+            </div>
+            <button type="button" onclick="cerrarModalPermisosRapidos()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+
+        <div class="modal-dialog-body" style="overflow-y:auto; padding:18px 24px;">
+            <input type="hidden" id="permisosRapidosUserId">
+
+            <div style="margin-bottom:14px; background:#F8FAFC; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-card); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <label style="font-size:12px; font-weight:700; color:var(--text-heading);">Rol:</label>
+                    <select id="selectRolRapido" style="padding:6px 10px; border:1px solid var(--border-card); border-radius:var(--radius-sm); font-size:12.5px; background:#fff;" onchange="aplicarPlantillaRolRapido(this.value)">
+                        <option value="administrador">️ Administrador General</option>
+                        <option value="almacenero">Encargado de Almacén</option>
+                        <option value="jefe_compras">Jefe de Compras</option>
+                        <option value="vendedor_pos">Cajero / POS</option>
+                        <option value="encargado_filial">Encargado Filial</option>
+                        <option value="auditor">Auditor Contable</option>
+                        <option value="personalizado">️ Personalizado</option>
+                    </select>
+                </div>
+
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11px; height:26px;" onclick="marcarTodosRapido(true)"><svg class="dt-icon" data-dt-icon="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg> Todos</button>
+                    <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11px; height:26px;" onclick="marcarTodosRapido(false)"><svg class="dt-icon" data-dt-icon="square-minus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 12h8" /></svg> Ninguno</button>
+                </div>
+            </div>
+
+            <div id="contenedorCasillasRapidas" style="max-height:360px; overflow-y:auto; padding-right:4px;">
+                <!-- Dinámico -->
+            </div>
+        </div>
+
+        <div class="modal-dialog-footer">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalPermisosRapidos()">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="guardarPermisosRapidos()">Guardar Permisos</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let usuariosCache = [];
+let miUsuarioId = null;
+let catalogoModulos = [];
+let rolesPredefinidos = {};
+
+// ==========================================================================
+// INICIALIZACIÓN
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    miUsuarioId = usuario.id;
+
+    renderLayout(usuario);
+    await cargarCatalogoPermisos();
+    await cargarUsuarios();
+
+    document.getElementById('formUsuario').addEventListener('submit', guardarUsuario);
+});
+
+async function cargarCatalogoPermisos() {
+    try {
+        const res = await fetch('/api/usuarios/catalogo-permisos');
+        if (res.ok) {
+            const data = await res.json();
+            catalogoModulos = data.modulos || [];
+            rolesPredefinidos = data.rolesPredefinidos || {};
+            
+            const totalP = catalogoModulos.reduce((acc, m) => acc + (m.permisos ? m.permisos.length : 0), 0);
+            document.getElementById('kpiTotalPermisosCatalogo').textContent = `${totalP} Permisos`;
+            
+            renderizarCasillasModalFormulario();
+        }
+    } catch (e) {
+        console.error('Error al cargar catálogo de permisos:', e);
+    }
+}
+
+// Renderizar casillas en el modal principal de usuario
+function renderizarCasillasModalFormulario() {
+    const cont = document.getElementById('contenedorCasillasRbac');
+    if (!cont) return;
+
+    cont.innerHTML = catalogoModulos.map(m => `
+        <div class="rbac-module-box">
+            <div class="rbac-module-header">
+                <span>${m.modulo_nombre}</span>
+                <span style="font-size:11px; font-weight:600; color:var(--text-muted);">${m.permisos.length} opciones</span>
+            </div>
+            <div class="rbac-grid-checks">
+                ${m.permisos.map(p => `
+                    <label class="rbac-check-item" id="lbl_form_${p.id}">
+                        <input type="checkbox" name="permiso_check" value="${p.id}" onchange="onCheckboxChangeForm(this)">
+                        <div>
+                            <div class="rbac-check-label">${p.nombre}</div>
+                            <div class="rbac-check-desc">${p.desc}</div>
+                        </div>
+                    </label>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+function onCheckboxChangeForm(chk) {
+    const lbl = document.getElementById(`lbl_form_${chk.value}`);
+    if (lbl) lbl.classList.toggle('checked', chk.checked);
+    // Cambiar selector a personalizado si difiere
+    const select = document.getElementById('rolUsuario');
+    if (select.value !== 'personalizado') {
+        const checks = Array.from(document.querySelectorAll('input[name="permiso_check"]:checked')).map(c => c.value);
+        const rolActualObj = rolesPredefinidos[select.value];
+        if (rolActualObj) {
+            const iguales = rolActualObj.permisos.length === checks.length && rolActualObj.permisos.every(p => checks.includes(p));
+            if (!iguales) {
+                select.value = 'personalizado';
+                document.getElementById('descRolModal').textContent = 'Configuración manual de casillas personalizada.';
+            }
+        }
+    }
+}
+
+function aplicarPlantillaRolModal(rol) {
+    const descEl = document.getElementById('descRolModal');
+    const checkboxes = document.querySelectorAll('input[name="permiso_check"]');
+
+    if (rol === 'personalizado') {
+        descEl.textContent = 'Selecciona manualmente las casillas de acceso que tendrá este colaborador.';
+        return;
+    }
+
+    const rolObj = rolesPredefinidos[rol];
+    if (!rolObj) return;
+
+    descEl.textContent = `${rolObj.descripcion} (${rolObj.permisos.length} casillas asignadas).`;
+
+    checkboxes.forEach(chk => {
+        const activo = rolObj.permisos.includes(chk.value);
+        chk.checked = activo;
+        const lbl = document.getElementById(`lbl_form_${chk.value}`);
+        if (lbl) lbl.classList.toggle('checked', activo);
+    });
+}
+
+function marcarTodosModal(marcar) {
+    document.querySelectorAll('input[name="permiso_check"]').forEach(chk => {
+        chk.checked = marcar;
+        const lbl = document.getElementById(`lbl_form_${chk.value}`);
+        if (lbl) lbl.classList.toggle('checked', marcar);
+    });
+    document.getElementById('rolUsuario').value = marcar ? 'administrador' : 'personalizado';
+    document.getElementById('descRolModal').textContent = marcar ? 'Todos los permisos asignados.' : 'Ningún permiso asignado.';
+}
+
+// ==========================================================================
+// CARGAR LISTA DE USUARIOS
+// ==========================================================================
+async function cargarUsuarios() {
+    try {
+        const res = await fetch('/api/usuarios');
+        if (!res.ok) throw new Error('Error al cargar colaboradores');
+        usuariosCache = await res.json();
+
+        // Actualizar KPIs
+        document.getElementById('kpiTotalColaboradores').textContent = usuariosCache.length;
+        document.getElementById('kpiTotalAdmins').textContent = usuariosCache.filter(u => u.rol === 'administrador').length;
+        document.getElementById('kpiTotalAlmacen').textContent = usuariosCache.filter(u => u.rol !== 'administrador').length;
+
+        filtrarUsuariosTabla();
+
+    } catch (err) {
+        console.error(err);
+        mostrarToast('Error al cargar la lista de colaboradores.', 'error');
+    }
+}
+
+function parsearPermisos(u) {
+    if (!u.permisos_json) {
+        if (u.rol === 'administrador') return catalogoModulos.flatMap(m => m.permisos.map(p => p.id));
+        return rolesPredefinidos.almacenero ? rolesPredefinidos.almacenero.permisos : ['cat_ver', 'alm_ingreso', 'alm_salida'];
+    }
+    try {
+        return typeof u.permisos_json === 'string' ? JSON.parse(u.permisos_json) : u.permisos_json;
+    } catch (e) {
+        return [];
+    }
+}
+
+function filtrarUsuariosTabla() {
+    const q = (document.getElementById('filtroSearchUsuario').value || '').toLowerCase();
+    const rolFiltro = document.getElementById('filtroRolUsuario').value;
+
+    let lista = usuariosCache;
+
+    if (rolFiltro !== 'TODOS') {
+        lista = lista.filter(u => u.rol === rolFiltro);
+    }
+
+    if (q) {
+        lista = lista.filter(u => 
+            (u.nombre_completo || '').toLowerCase().includes(q) ||
+            (u.nombres || '').toLowerCase().includes(q) ||
+            (u.apellidos || '').toLowerCase().includes(q) ||
+            (u.correo || '').toLowerCase().includes(q) ||
+            (u.dni || '').includes(q)
+        );
+    }
+
+    const tbody = document.getElementById('tablaUsuarios');
+    if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:36px; color:var(--text-muted);">No se encontraron colaboradores con esos filtros.</td></tr>';
+        return;
+    }
+
+    const totalPosibles = catalogoModulos.reduce((acc, m) => acc + m.permisos.length, 0);
+
+    tbody.innerHTML = lista.map(u => {
+        const esMio = u.id === miUsuarioId;
+        const esActivo = Number(u.estado) === 1;
+        const iniciales = (u.nombres ? u.nombres[0] : (u.nombre_completo ? u.nombre_completo[0] : 'U')) + 
+                          (u.apellidos ? u.apellidos[0] : '');
+
+        const dniText = u.dni && u.dni !== 'Sin DNI' ? `DNI: ${u.dni}` : 'Sin DNI';
+        const telefonoText = u.telefono && u.telefono !== '-' ? u.telefono : 'No registrado';
+        const esAdmin = u.rol === 'administrador';
+
+        let rolPillClass = 'role-pill-almacen';
+        let rolNombreVisual = 'Operador Almacén';
+        if (u.rol === 'administrador') { rolPillClass = 'role-pill-admin'; rolNombreVisual = 'Administrador General'; }
+        else if (u.rol === 'jefe_compras') { rolPillClass = 'role-pill-compras'; rolNombreVisual = 'Jefe de Compras'; }
+        else if (u.rol === 'vendedor_pos') { rolPillClass = 'role-pill-pos'; rolNombreVisual = 'Cajero / POS'; }
+        else if (u.rol === 'auditor') { rolPillClass = 'role-pill-auditor'; rolNombreVisual = 'Auditor / BI'; }
+
+        const permisosAsignados = parsearPermisos(u);
+        const cantPermisos = Array.isArray(permisosAsignados) ? permisosAsignados.length : 0;
+
+        let statusHtml = '<span class="status-indicator ok"><span class="dot ok"></span> Activo</span>';
+        if (!esActivo) {
+            statusHtml = '<span class="status-indicator alert"><span class="dot alert"></span> Inactivo</span>';
+        }
+
+        return `
+            <tr>
+                <td>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div class="user-avatar-circle ${esAdmin ? 'admin' : ''}">
+                            ${iniciales.toUpperCase()}
+                        </div>
+                        <div>
+                            <div style="font-weight:700; color:var(--text-heading); font-size:13.5px;">
+                                ${u.nombre_completo || `${u.nombres} ${u.apellidos}`}
+                                ${esMio ? '<span style="font-size:10px; font-weight:800; color:var(--brand-primary); margin-left:6px; font-family:var(--font-mono);">(TÚ)</span>' : ''}
+                            </div>
+                            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
+                                <span class="sku-tag" style="font-size:10.5px;">${dniText}</span>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-weight:600; font-size:12.5px; color:var(--text-heading);">${u.correo}</div>
+                    <div style="font-size:11px; color:var(--status-ok); margin-top:2px;">● 2FA Protegido</div>
+                </td>
+                <td>
+                    <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-body); font-weight:600;">
+                        ${telefonoText}
+                    </span>
+                </td>
+                <td>
+                    <span class="role-pill-badge ${rolPillClass}">
+                        ${rolNombreVisual}
+                    </span>
+                </td>
+                <td>
+                    <button type="button" class="permiso-badge-btn" onclick="abrirModalPermisosRapidos(${u.id})" title="Hacer clic para editar casillas de permisos">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="list-checks" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg>
+                        <span><strong>${cantPermisos}</strong> / ${totalPosibles} Casillas</span>
+                    </button>
+                </td>
+                <td>
+                    ${u.ultimo_login_ip 
+                        ? `<span class="sku-tag" style="font-size:11px;">${u.ultimo_login_ip}</span>` 
+                        : '<span style="font-size:11.5px; color:var(--text-muted);">Sin ingresos</span>'}
+                </td>
+                <td>${statusHtml}</td>
+                <td style="text-align:right;">
+                    <div style="display:inline-flex; gap:5px;">
+                        <button type="button" class="btn btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="abrirModalEditar(${u.id})" title="Editar Ficha">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="pencil" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                            <span style="margin-left:4px;">Editar</span>
+                        </button>
+                        ${!esMio ? `
+                            <button type="button" class="btn btn-outline" style="padding:5px 8px; font-size:11.5px; color:${esActivo ? 'var(--status-alert)' : 'var(--status-ok)'};" onclick="cambiarEstado(${u.id}, ${!esActivo})" title="${esActivo ? 'Desactivar acceso' : 'Activar acceso'}">
+                                ${esActivo ? 'Desactivar' : 'Activar'}
+                            </button>
+                        ` : ''}
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// ==========================================================================
+// MODAL DE REGISTRO & EDICIÓN DE USUARIO
+// ==========================================================================
+function abrirModalNuevoUsuario() {
+    document.getElementById('formUsuario').reset();
+    document.getElementById('usuarioEditId').value = '';
+    document.getElementById('modalTituloUsuario').textContent = 'Registrar Nuevo Colaborador';
+    document.getElementById('claveUsuario').required = true;
+    document.getElementById('ayudaClave').textContent = 'Ingresa la contraseña inicial. Se encriptará con BCrypt.';
+    
+    // Predeterminar rol Operador Almacén
+    document.getElementById('rolUsuario').value = 'almacenero';
+    aplicarPlantillaRolModal('almacenero');
+
+    document.getElementById('modalUsuario').style.display = 'flex';
+}
+
+function abrirModalEditar(id) {
+    const u = usuariosCache.find(it => it.id === id);
+    if (!u) return;
+
+    document.getElementById('usuarioEditId').value = u.id;
+    document.getElementById('dniPersona').value = u.dni && u.dni !== 'Sin DNI' ? u.dni : '';
+    document.getElementById('nombresPersona').value = u.nombres || '';
+    document.getElementById('apellidosPersona').value = u.apellidos || '';
+    document.getElementById('telefonoPersona').value = u.telefono && u.telefono !== '-' ? u.telefono : '';
+    document.getElementById('correoUsuario').value = u.correo;
+    
+    document.getElementById('claveUsuario').value = '';
+    document.getElementById('claveUsuario').required = false;
+    document.getElementById('ayudaClave').textContent = 'Deja este campo vacío si no deseas cambiar la contraseña actual.';
+    document.getElementById('modalTituloUsuario').textContent = `Modificar Colaborador: ${u.nombres || u.nombre_completo}`;
+
+    // Cargar permisos guardados
+    const permisosUsuario = parsearPermisos(u);
+    const select = document.getElementById('rolUsuario');
+    select.value = u.rol || 'almacenero';
+
+    document.querySelectorAll('input[name="permiso_check"]').forEach(chk => {
+        const activo = permisosUsuario.includes(chk.value);
+        chk.checked = activo;
+        const lbl = document.getElementById(`lbl_form_${chk.value}`);
+        if (lbl) lbl.classList.toggle('checked', activo);
+    });
+
+    document.getElementById('modalUsuario').style.display = 'flex';
+}
+
+function cerrarModalUsuario() {
+    document.getElementById('modalUsuario').style.display = 'none';
+}
+
+async function guardarUsuario(e) {
+    e.preventDefault();
+    const id = document.getElementById('usuarioEditId').value;
+    const dni = document.getElementById('dniPersona').value.trim();
+    const nombres = document.getElementById('nombresPersona').value.trim();
+    const apellidos = document.getElementById('apellidosPersona').value.trim();
+    const telefono = document.getElementById('telefonoPersona').value.trim();
+    const correo = document.getElementById('correoUsuario').value.trim();
+    const clave = document.getElementById('claveUsuario').value;
+    const rol = document.getElementById('rolUsuario').value;
+
+    const permisosSeleccionados = Array.from(document.querySelectorAll('input[name="permiso_check"]:checked')).map(c => c.value);
+
+    const payload = { 
+        dni, 
+        nombres, 
+        apellidos, 
+        telefono, 
+        correo, 
+        rol, 
+        permisos_json: permisosSeleccionados 
+    };
+    if (clave) payload.clave = clave;
+
+    const url = id ? `/api/usuarios/${id}` : '/api/usuarios';
+    const method = id ? 'PUT' : 'POST';
+
+    try {
+        const res = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al procesar.');
+
+        mostrarToast(id ? 'Colaborador y permisos actualizados correctamente.' : 'Colaborador registrado exitosamente.');
+        cerrarModalUsuario();
+        cargarUsuarios();
+
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// ==========================================================================
+// MODAL 2: GESTIÓN RÁPIDA DE CASILLAS DE PERMISOS (RBAC)
+// ==========================================================================
+function abrirModalPermisosRapidos(id) {
+    const u = usuariosCache.find(it => it.id === id);
+    if (!u) return;
+
+    document.getElementById('permisosRapidosUserId').value = u.id;
+    document.getElementById('modalPermisosTitulo').textContent = `Matriz de Permisos: ${u.nombre_completo || u.nombres}`;
+    document.getElementById('modalPermisosSub').textContent = `${u.correo} · DNI: ${u.dni || 'Sin DNI'}`;
+
+    const select = document.getElementById('selectRolRapido');
+    select.value = u.rol || 'almacenero';
+
+    const permisosAsignados = parsearPermisos(u);
+    const cont = document.getElementById('contenedorCasillasRapidas');
+
+    cont.innerHTML = catalogoModulos.map(m => `
+        <div class="rbac-module-box">
+            <div class="rbac-module-header">
+                <span>${m.modulo_nombre}</span>
+                <span style="font-size:11px; font-weight:600; color:var(--text-muted);">${m.permisos.length} opciones</span>
+            </div>
+            <div class="rbac-grid-checks">
+                ${m.permisos.map(p => {
+                    const checked = permisosAsignados.includes(p.id);
+                    return `
+                        <label class="rbac-check-item ${checked ? 'checked' : ''}" id="lbl_rapido_${p.id}">
+                            <input type="checkbox" name="permiso_check_rapido" value="${p.id}" ${checked ? 'checked' : ''} onchange="onCheckboxChangeRapido(this)">
+                            <div>
+                                <div class="rbac-check-label">${p.nombre}</div>
+                                <div class="rbac-check-desc">${p.desc}</div>
+                            </div>
+                        </label>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('modalPermisosRapidos').style.display = 'flex';
+}
+
+function onCheckboxChangeRapido(chk) {
+    const lbl = document.getElementById(`lbl_rapido_${chk.value}`);
+    if (lbl) lbl.classList.toggle('checked', chk.checked);
+}
+
+function aplicarPlantillaRolRapido(rol) {
+    const rolObj = rolesPredefinidos[rol];
+    if (!rolObj) return;
+
+    document.querySelectorAll('input[name="permiso_check_rapido"]').forEach(chk => {
+        const activo = rolObj.permisos.includes(chk.value);
+        chk.checked = activo;
+        const lbl = document.getElementById(`lbl_rapido_${chk.value}`);
+        if (lbl) lbl.classList.toggle('checked', activo);
+    });
+}
+
+function marcarTodosRapido(marcar) {
+    document.querySelectorAll('input[name="permiso_check_rapido"]').forEach(chk => {
+        chk.checked = marcar;
+        const lbl = document.getElementById(`lbl_rapido_${chk.value}`);
+        if (lbl) lbl.classList.toggle('checked', marcar);
+    });
+}
+
+function cerrarModalPermisosRapidos() {
+    document.getElementById('modalPermisosRapidos').style.display = 'none';
+}
+
+async function guardarPermisosRapidos() {
+    const id = document.getElementById('permisosRapidosUserId').value;
+    const rol = document.getElementById('selectRolRapido').value;
+    const permisos = Array.from(document.querySelectorAll('input[name="permiso_check_rapido"]:checked')).map(c => c.value);
+
+    try {
+        const res = await fetch(`/api/usuarios/${id}/permisos`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rol, permisos })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al guardar permisos.');
+
+        mostrarToast('Casillas de permisos asignadas exitosamente.');
+        cerrarModalPermisosRapidos();
+        cargarUsuarios();
+
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// ==========================================================================
+// CONSULTA RENIEC
+// ==========================================================================
+async function consultarReniecDni() {
+    const dniInput = document.getElementById('dniPersona');
+    const dni = dniInput.value.trim();
+    const btn = document.getElementById('btnConsultarReniec');
+    const info = document.getElementById('infoReniecEstado');
+
+    if (!dni || dni.length !== 8) {
+        mostrarToast('Ingresa un D.N.I. válido de 8 dígitos.', 'warning');
+        dniInput.focus();
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span> Consultando...</span>';
+    info.innerHTML = '<span style="color:#D97706;">Conectando con RENIEC...</span>';
+
+    try {
+        const res = await fetch(`/api/consultas/dni/${dni}`);
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || 'Error en la consulta');
+
+        const persona = data.data;
+        document.getElementById('nombresPersona').value = persona.nombres || '';
+        document.getElementById('apellidosPersona').value = (persona.apellidoPaterno ? `${persona.apellidoPaterno} ${persona.apellidoMaterno || ''}` : persona.apellidos || '').trim();
+
+        info.innerHTML = `<span style="color:var(--status-ok); font-weight:600;">RENIEC: ${persona.nombreCompleto || persona.nombres}</span>`;
+        mostrarToast(`Identidad verificada: ${persona.nombreCompleto || persona.nombres}`);
+
+    } catch (err) {
+        info.innerHTML = `<span style="color:var(--status-alert);">${err.message}</span>`;
+        mostrarToast(err.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Consultar RENIEC</span>';
+    }
+}
+
+// ==========================================================================
+// CAMBIO DE ESTADO (ACTIVAR / DESACTIVAR)
+// ==========================================================================
+async function cambiarEstado(id, nuevoEstado) {
+    mostrarConfirmacion({
+        titulo: nuevoEstado ? '¿Activar acceso?' : '¿Desactivar acceso?',
+        mensaje: nuevoEstado 
+            ? 'El colaborador podrá volver a ingresar al sistema de inventario.' 
+            : 'El colaborador no podrá iniciar sesión en el sistema.',
+        textoConfirmar: nuevoEstado ? 'Sí, Activar' : 'Sí, Desactivar',
+        tipo: nuevoEstado ? 'success' : 'danger',
+        onConfirm: async () => {
+            try {
+                const res = await fetch(`/api/usuarios/${id}/estado`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estado: nuevoEstado })
+                });
+                if (!res.ok) throw new Error('Error al cambiar estado');
+                mostrarToast(nuevoEstado ? 'Cuenta activada.' : 'Cuenta desactivada.');
+                cargarUsuarios();
+            } catch (err) {
+                mostrarToast(err.message, 'error');
+            }
+        }
+    });
+}
+</script>
+</body>
+</html>
+

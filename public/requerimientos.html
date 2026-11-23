@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requerimientos de Abastecimiento &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ESTILOS ESPECÍFICOS Y MODERNOS PARA REQUERIMIENTOS */
+        .req-tabs-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            background: #FFFFFF;
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+            flex-wrap: wrap;
+        }
+        .req-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748B;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .req-tab-btn:hover {
+            color: #0F172A;
+            background: #F1F5F9;
+        }
+        .req-tab-btn.active {
+            color: #FFFFFF;
+            background: #0F172A;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+        .req-tab-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: #E2E8F0;
+            color: #475569;
+        }
+        .req-tab-btn.active .req-tab-badge {
+            background: #2563EB;
+            color: #FFFFFF;
+        }
+
+        /* CARD DE FORMULARIO MODERNO */
+        .req-form-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        }
+        .req-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .req-card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .req-form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px 20px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 900px) {
+            .req-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .req-field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .req-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .req-input, .req-select {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 9px 14px;
+            color: #0F172A;
+            font-size: 13.5px;
+            height: 42px;
+            outline: none;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .req-input:focus, .req-select:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        .req-input[readonly] {
+            background: #F8FAFC;
+            color: #2563EB;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            border-color: #E2E8F0;
+        }
+
+        /* FILTRO DE CATÁLOGO */
+        .req-catalog-filter-bar {
+            display: grid;
+            grid-template-columns: 220px 180px 1fr auto;
+            gap: 12px;
+            align-items: flex-end;
+            background: #F8FAFC;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 960px) {
+            .req-catalog-filter-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* TABLA DE PRODUCTOS */
+        .req-table-input {
+            width: 84px;
+            padding: 7px 10px;
+            text-align: center;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .req-table-input:focus {
+            border-color: #2563EB;
+            background: #EFF6FF;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+
+        /* BADGES DE ESTADO */
+        .badge-req-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .badge-req-pill.PENDIENTE, .badge-req-pill.REGISTRADA {
+            background: #FEF3C7;
+            color: #B45309;
+            border: 1px solid #FDE68A;
+        }
+        .badge-req-pill.APROBADO, .badge-req-pill.APROBADA {
+            background: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
+        }
+        .badge-req-pill.ATENDIDO, .badge-req-pill.ATENDIDA {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+        }
+        .badge-req-pill.RECHAZADO, .badge-req-pill.RECHAZADA {
+            background: #FEE2E2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+        }
+
+        /* FOOTER ACTIONS BAR */
+        .req-footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: #F8FAFC;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            margin-top: 20px;
+        }
+
+        .radio-pills-filter {
+            display: inline-flex;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 3px;
+            gap: 4px;
+        }
+        .radio-pills-filter label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748B;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+        .radio-pills-filter input[type="radio"] {
+            display: none;
+        }
+        .radio-pills-filter label.active {
+            background: #0F172A;
+            color: #FFFFFF;
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- ENCABEZADO PRINCIPAL ESTILO ENTERPRISE -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Logística Interna &amp; Abastecimiento</div>
+                    <h1 class="inv-header-title">Requerimientos de Abastecimiento</h1>
+                    <div class="inv-header-desc">Solicitudes internas para compra de nueva mercadería y abastecimiento de almacén.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="exportarExcelReqs()" title="Exportar requerimientos a Excel">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                        <span>Excel</span>
+                    </button>
+
+                    <button type="button" class="btn-yellow-hero" onclick="nuevoRequerimiento()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 14h6" /><path d="M12 17v-6" /></svg>
+                        <span>Nuevo Requerimiento</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS WITH SPARKLINES -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1: TOTAL REQUERIMIENTOS -->
+                <div class="inv-kpi-card" onclick="cambiarVistaERP('revision')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-list" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Requerimientos Totales</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotalReqs">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Registro acumulado consolidado</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: PENDIENTES DE APROBACIÓN -->
+                <div class="inv-kpi-card" onclick="cambiarVistaERP('revision')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clock" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Pendientes de Aprobación</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiPendientes" style="color:#D97706;">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Requieren autorización gerencial</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: APROBADOS PARA DESPACHO -->
+                <div class="inv-kpi-card" onclick="cambiarVistaERP('atencion')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon purple">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Aprobados para Compra</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiAprobados" style="color:#059669;">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Listos para emitir O/C</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: ATENDIDOS & DESPACHADOS -->
+                <div class="inv-kpi-card" onclick="cambiarVistaERP('atencion')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue" style="background:#ECFDF5; color:#059669;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Órdenes Emitidas</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiAtendidos" style="color:#0F172A;">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Procesados con éxito</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAVEGACIÓN MODULAR DE 3 PASOS MODERNA -->
+            <div class="req-tabs-container">
+                <button type="button" class="req-tab-btn active" id="btnTab1" onclick="cambiarVistaERP('ingreso')">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 14h6" /><path d="M12 17v-6" /></svg>
+                    <span>1. Ingreso de Requerimiento</span>
+                </button>
+                <button type="button" class="req-tab-btn" id="btnTab2" onclick="cambiarVistaERP('revision')">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>
+                    <span>2. Revisión &amp; Aprobación</span>
+                    <span class="req-tab-badge" id="kpiTabPendientesBadge">0</span>
+                </button>
+                <button type="button" class="req-tab-btn" id="btnTab3" onclick="cambiarVistaERP('atencion')">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                    <span>3. Generación O/C</span>
+                    <span class="req-tab-badge" id="kpiTabAprobBadge">0</span>
+                </button>
+            </div>
+
+            <!-- VISTA 1: INGRESO DE REQUERIMIENTO -->
+            <div id="vista1_Ingreso" style="display:block;">
+                <div class="req-form-card">
+                    <div class="req-card-header">
+                        <div class="req-card-title">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-text" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>
+                            <span>Datos Generales de la Solicitud</span>
+                        </div>
+                        <span class="badge-req-pill REGISTRADA" id="formBadgeEstado">NUEVO BORRADOR</span>
+                    </div>
+
+                    <!-- DATOS PRINCIPALES DE LA ORDEN -->
+                    <div class="req-form-grid">
+                        <div class="req-field-group">
+                            <label class="req-label">N° Requerimiento</label>
+                            <input type="text" id="formNroReq" class="req-input" readonly value="REQ-2026-0001">
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Área Solicitante</label>
+                            <select id="formArea" class="req-select" onchange="renderizarTablaIngreso()">
+                                <option value="Almacén Principal">Almacén Principal</option><option value="Área de Ventas">Área de Ventas</option>
+                                
+                                
+                                
+                                
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Fecha de Solicitud</label>
+                            <input type="text" id="formFechaReq" class="req-input" readonly value="21/09/2026">
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Tipo de Requerimiento</label>
+                            <select id="formTipoReq" class="req-select">
+                                <option value="MERCADERÍA PARA VENTA & BAZAR" selected>MERCADERÍA PARA VENTA &amp; BAZAR</option>
+                                <option value="SUMINISTROS, PACKAGING Y EMBALAJE">SUMINISTROS, PACKAGING Y EMBALAJE</option>
+                                <option value="ÚTILES DE ESCRITORIO Y LIMPIEZA">ÚTILES DE ESCRITORIO Y LIMPIEZA</option>
+                                <option value="HERRAMIENTAS Y EQUIPAMIENTO DE TIENDA">HERRAMIENTAS Y EQUIPAMIENTO DE TIENDA</option>
+                            </select>
+                        </div>
+
+                        <div class="req-field-group" style="grid-column: span 2;">
+                            <label class="req-label">Motivo de Solicitud</label>
+                            <select id="formMotivoReq" class="req-select">
+                                <option value="CONSUMO MENSUAL" selected>CONSUMO MENSUAL REGULAR</option>
+                                <option value="REPOSICIÓN POR PUNTO DE REORDEN (ROP)">REPOSICIÓN POR PUNTO DE REORDEN (ROP)</option>
+                                <option value="QUIEBRE DE STOCK INMINENTE">QUIEBRE DE STOCK INMINENTE</option>
+                                <option value="CAMPAÑA ESPECIAL (DÍA DE LA MADRE / NAVIDAD)">CAMPAÑA ESPECIAL (DÍA DE LA MADRE / NAVIDAD)</option>
+                                <option value="PEDIDO ESPECIAL DE CLIENTE MAYORISTA">PEDIDO ESPECIAL DE CLIENTE MAYORISTA</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- BÚSQUEDA Y FILTRADO DEL CATÁLOGO -->
+                    <div class="req-card-header" style="margin-top:10px;">
+                        <div class="req-card-title">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /><circle cx="18.5" cy="15.5" r="2.5" /><path d="M20.27 17.27 22 19" /></svg>
+                            <span>Seleccionar Artículos del Catálogo</span>
+                        </div>
+                        <span style="font-size:12.5px; font-weight:800; color:#2563EB;" id="txtTotalItemsIngreso">0 artículo(s) solicitados</span>
+                    </div>
+
+                    <div class="req-catalog-filter-bar">
+                        <div class="req-field-group">
+                            <label class="req-label">Grupo / Familia</label>
+                            <select id="filtroIngresoGrupo" class="req-select" onchange="renderizarTablaIngreso()" style="height:38px; font-size:13px;">
+                                <option value="">-- Todos los Grupos --</option>
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Cód. SKU / Ref.</label>
+                            <input type="text" id="filtroIngresoSku" class="req-input" placeholder="Ej: PM-01..." oninput="renderizarTablaIngreso()" style="height:38px; font-size:13px;">
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Buscar Producto / Nombre</label>
+                            <input type="text" id="filtroIngresoTexto" class="req-input" placeholder="Nombre o descripción del artículo..." oninput="renderizarTablaIngreso()" style="height:38px; font-size:13px;">
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Vista de Lista</label>
+                            <div class="radio-pills-filter">
+                                <label id="lblRadioTodos" class="active" onclick="cambiarFiltroRadio('todos')">
+                                    <input type="radio" name="radioMostrarIngreso" value="todos" checked onchange="renderizarTablaIngreso()"> Todos
+                                </label>
+                                <label id="lblRadioReq" onclick="cambiarFiltroRadio('requeridos')">
+                                    <input type="radio" name="radioMostrarIngreso" value="requeridos" onchange="renderizarTablaIngreso()"> Solo Solicitados
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABLA DE ARTÍCULOS -->
+                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; overflow:hidden; margin-bottom:18px;">
+                        <div style="overflow-x:auto; max-height:440px;">
+                            <table class="custom-table" style="margin:0; width:100%; font-size:12.5px;">
+                                <thead>
+                                    <tr style="background:#F8FAFC; position:sticky; top:0; z-index:5;">
+                                        <th style="width:110px;">CÓDIGO SKU</th>
+                                        <th>MATERIAL / ARTÍCULO</th>
+                                        <th>GRUPO / CATEGORÍA</th>
+                                        <th style="text-align:center; width:90px;">UNIDAD</th>
+                                        <th style="text-align:center; width:140px;">CANT. A COMPRAR *</th>
+                                        <th style="text-align:center; width:120px;">STOCK ACTUAL</th>
+                                        <th style="text-align:right; width:120px;">COSTO REF.</th>
+                                        <th style="text-align:right; width:130px;">SUBTOTAL EST.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyMaterialesIngreso">
+                                    <tr><td colspan="8" style="text-align:center; padding:30px; color:#64748B;">Cargando catálogo de materiales...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER RESUMEN & ACCIONES -->
+                    <div class="req-footer-bar">
+                        <div id="alertaValIngreso" style="color:#64748B; font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:8px;">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="info" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+                            <span>Ingresa la cantidad que necesitas en los productos requeridos para generar la solicitud.</span>
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:16px; margin-left:auto;">
+                            <div style="text-align:right; padding-right:8px;">
+                                <div style="font-size:11px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.5px;">Presupuesto Estimado</div>
+                                <div style="font-size:22px; font-weight:800; color:#0F172A; font-family:var(--font-mono);" id="txtTotalEstimadoIngreso">S/ 0.00</div>
+                            </div>
+
+                            <button type="button" class="btn btn-outline" style="border-radius:10px; height:42px; font-weight:700; font-size:13px;" onclick="limpiarFormularioIngreso()">
+                                Limpiar Formulario
+                            </button>
+
+                            <button type="button" class="btn btn-primary" id="btnGrabarReq" onclick="grabarNuevoRequerimiento()" style="border-radius:10px; height:42px; padding:0 20px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:8px;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="send" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg>
+                                <span>Guardar y Enviar Requerimiento</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 2: REVISIÓN Y APROBACIÓN DE REQUERIMIENTOS -->
+            <div id="vista2_Revision" style="display:none;">
+                <div class="req-form-card">
+                    <div class="req-card-header">
+                        <div class="req-card-title">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="list-filter" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18" /><path d="M7 12h10" /><path d="M10 18h4" /></svg>
+                            <span>Bandeja de Requerimientos &bull; Filtros de Búsqueda</span>
+                        </div>
+                        <span style="font-size:12.5px; font-weight:800; color:#2563EB;" id="txtTotalRegistrosRevision">Total: 0 registros</span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:18px; background:#F8FAFC; padding:16px; border-radius:12px; border:1px solid #E2E8F0;">
+                        <div class="req-field-group">
+                            <label class="req-label">Área Solicitante</label>
+                            <select id="filtroRevArea" class="req-select" onchange="aplicarFiltrosRevision()" style="height:38px; font-size:13px;">
+                                <option value="">-- Todas las Áreas --</option>
+                                <option value="Almacén Principal">Almacén Principal</option><option value="Área de Ventas">Área de Ventas</option>
+                                
+                                
+                                
+                                
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Tipo</label>
+                            <select id="filtroRevTipo" class="req-select" onchange="aplicarFiltrosRevision()" style="height:38px; font-size:13px;">
+                                <option value="">-- Todos los Tipos --</option>
+                                <option value="MERCADERÍA PARA VENTA & BAZAR">MERCADERÍA</option>
+                                <option value="SUMINISTROS, PACKAGING Y EMBALAJE">SUMINISTROS</option>
+                                <option value="ÚTILES DE ESCRITORIO Y LIMPIEZA">ÚTILES</option>
+                                <option value="HERRAMIENTAS Y EQUIPAMIENTO DE TIENDA">HERRAMIENTAS</option>
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Motivo</label>
+                            <select id="filtroRevMotivo" class="req-select" onchange="aplicarFiltrosRevision()" style="height:38px; font-size:13px;">
+                                <option value="">-- Todos los Motivos --</option>
+                                <option value="CONSUMO MENSUAL">CONSUMO MENSUAL</option>
+                                <option value="REPOSICIÓN POR PUNTO DE REORDEN (ROP)">REPOSICIÓN ROP</option>
+                                <option value="QUIEBRE DE STOCK INMINENTE">QUIEBRE INMINENTE</option>
+                                <option value="CAMPAÑA ESPECIAL (DÍA DE LA MADRE / NAVIDAD)">CAMPAÑA ESPECIAL</option>
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Estado</label>
+                            <select id="filtroRevEstado" class="req-select" onchange="aplicarFiltrosRevision()" style="height:38px; font-size:13px;">
+                                <option value="">-- Todos los Estados --</option>
+                                <option value="PENDIENTE">PENDIENTES / POR APROBAR</option>
+                                <option value="APROBADO">APROBADAS</option>
+                                <option value="ATENDIDO">ATENDIDAS / DESPACHADAS</option>
+                                <option value="RECHAZADO">RECHAZADAS</option>
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">N° Requerimiento</label>
+                            <input type="text" id="filtroRevNumReq" class="req-input" placeholder="Ej: REQ-2026..." oninput="aplicarFiltrosRevision()" style="height:38px; font-size:13px;">
+                        </div>
+                    </div>
+
+                    <!-- TABLA BANDEJA -->
+                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; overflow:hidden; margin-bottom:18px;">
+                        <div style="overflow-x:auto;">
+                            <table class="custom-table" style="margin:0; width:100%; font-size:12.5px;">
+                                <thead>
+                                    <tr style="background:#F8FAFC;">
+                                        <th style="width:44px; text-align:center;">SEL</th>
+                                        <th style="width:120px;">N° REQ</th>
+                                        <th>ÁREA SOLICITANTE</th>
+                                        <th>SOLICITANTE</th>
+                                        <th>TIPO</th>
+                                        <th>MOTIVO</th>
+                                        <th style="text-align:center;">FECHA</th>
+                                        <th style="text-align:right;">MONTO EST.</th>
+                                        <th style="text-align:center; width:130px;">ESTADO</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyRevisionReq">
+                                    <tr><td colspan="9" style="text-align:center; padding:30px; color:#64748B;">Cargando requerimientos...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- BOTONERA DE ACCIONES DE REVISIÓN -->
+                    <div class="req-footer-bar">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12.5px;" onclick="nuevoRequerimiento()">
+                                + Nuevo Requerimiento
+                            </button>
+                            <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12.5px;" onclick="consultarSeleccionadoRevision()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="eye" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                                <span>Ver Detalle</span>
+                            </button>
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:8px; margin-left:auto;">
+                            <button type="button" class="btn btn-outline" style="border-color:#DC2626; color:#DC2626; border-radius:10px; font-weight:700; font-size:12.5px;" onclick="anularSeleccionadoRevision()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="circle-x" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>
+                                <span>Rechazar</span>
+                            </button>
+                            <button type="button" class="btn btn-primary" style="background:#059669; border-color:#059669; color:#fff; border-radius:10px; font-weight:700; font-size:12.5px;" onclick="aprobarSeleccionadoRevision()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>
+                                <span>Aprobar Requerimiento</span>
+                            </button>
+                            <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12.5px;" onclick="imprimirSeleccionadoRevision()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                                <span>Imprimir</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 3: ATENCIÓN & TRANSFERENCIA DE MATERIAL -->
+            <div id="vista3_Atencion" style="display:none;">
+                <div class="req-form-card">
+                    <div class="req-card-header">
+                        <div class="req-card-title">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                            <span>Atención de Requerimiento &bull; Despacho &amp; Transferencia</span>
+                        </div>
+                        <span style="font-size:12.5px; font-weight:800; color:#059669;" id="txtTotalAtencion">0 ítems listos para despacho</span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:18px; background:#F8FAFC; padding:16px; border-radius:12px; border:1px solid #E2E8F0;">
+                        <div class="req-field-group">
+                            <label class="req-label">Área Destino</label>
+                            <select id="filtroAtencionArea" class="req-select" onchange="renderizarTablaAtencion()" style="height:38px; font-size:13px;">
+                                <option value="">-- Todas las Áreas --</option>
+                                <option value="Almacén Principal">Almacén Principal</option><option value="Área de Ventas">Área de Ventas</option>
+                                
+                                
+                                
+                                
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Requerimiento Aprobado</label>
+                            <select id="filtroAtencionNroReq" class="req-select" onchange="renderizarTablaAtencion()" style="height:38px; font-size:13px;">
+                                <option value="">-- Selecciona requerimiento --</option>
+                            </select>
+                        </div>
+
+                        <div class="req-field-group">
+                            <label class="req-label">Modalidad de Atención</label>
+                            <select id="filtroAtencionModalidad" class="req-select" style="height:38px; font-size:13px;">
+                                <option value="TRANSFERENCIA INTERNA (ALMACÉN CENTRAL ->FILIAL)">TRANSFERENCIA INTERNA (CENTRAL -> FILIAL)</option>
+                                <option value="RECEPCIÓN DE COMPRA EXTERNA CON FACTURA">RECEPCIÓN DE COMPRA DIRECTA</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- GRILLA DE STOCK COMPARATIVO -->
+                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; overflow:hidden; margin-bottom:18px;">
+                        <div style="overflow-x:auto;">
+                            <table class="custom-table" style="margin:0; width:100%; font-size:12.5px;">
+                                <thead>
+                                    <tr style="background:#F8FAFC;">
+                                        <th style="width:44px; text-align:center;">SEL</th>
+                                        <th>N° REQ</th>
+                                        <th>CÓDIGO SKU</th>
+                                        <th>MATERIAL / PRODUCTO</th>
+                                        <th style="text-align:center; color:#2563EB;">CANT. SOLICITADA</th>
+                                        <th style="text-align:center; color:#059669;">A COMPRAR</th>
+                                        <th style="text-align:center;">STOCK ACTUAL</th>
+                                        <th style="text-align:center;">STOCK ACTUAL</th>
+                                        <th style="text-align:center;">DISPONIBILIDAD</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAtencionGrid">
+                                    <tr><td colspan="9" style="text-align:center; padding:30px; color:#64748B;">Selecciona un requerimiento aprobado para gestionar el despacho físico.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- BOTONERA DESPACHO -->
+                    <div class="req-footer-bar">
+                        <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12.5px;" onclick="imprimirGuiaTransferencia()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                            <span>Imprimir Guía de Traslado</span>
+                        </button>
+
+                        <button type="button" class="btn btn-primary" style="background:#059669; border-color:#059669; color:#fff; border-radius:10px; font-weight:700; font-size:13px; margin-left:auto; display:inline-flex; align-items:center; gap:8px;" onclick="ejecutarTransferenciaAtencion()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="arrow-left-right" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></svg>
+                            <span>Ejecutar Despacho &amp; Transferir Stock</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- MODAL DE DETALLE / CONSULTA DE REQUERIMIENTO -->
+<div class="modal-backdrop" id="modalDetalleReq" style="display:none;">
+    <div class="modal-dialog" style="max-width:740px;">
+        <div class="modal-dialog-header">
+            <div>
+                <span class="badge-req-pill" id="modalBadgeEstado">ESTADO</span>
+                <h2 style="font-size:18px; font-weight:800; color:#0F172A; margin:6px 0 2px;" id="modalCodigoReq">REQ-2026-0001</h2>
+                <div style="font-size:12.5px; color:#64748B;" id="modalSubInfo">Almacén Principal &bull; Solicitante</div>
+            </div>
+            <button type="button" style="background:none; border:none; font-size:24px; color:#94A3B8; cursor:pointer;" onclick="cerrarModalDetalle()">&times;</button>
+        </div>
+
+        <div class="modal-dialog-body">
+            <div id="modalInfoGrid" style="background:#F8FAFC; padding:14px 18px; border-radius:10px; border:1px solid #E2E8F0; font-size:13px; margin-bottom:16px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            </div>
+
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; overflow:hidden; margin-bottom:16px;">
+                <div style="overflow-x:auto; max-height:280px;">
+                    <table class="custom-table" style="margin:0; width:100%; font-size:12px;">
+                        <thead>
+                            <tr style="background:#F8FAFC;">
+                                <th>CÓDIGO SKU</th>
+                                <th>MATERIAL / PRODUCTO</th>
+                                <th style="text-align:center;">CANT. SOLICITADA</th>
+                                <th style="text-align:center;">STOCK ACTUAL</th>
+                                <th style="text-align:right;">COSTO UNIT.</th>
+                                <th style="text-align:right;">SUBTOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalItemsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-dialog-footer" style="display:flex; justify-content:space-between; align-items:center;">
+            <button type="button" class="btn btn-outline" style="border-radius:8px; font-size:12.5px; font-weight:700;" onclick="imprimirFichaRequerimientoActual()">
+                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                <span>Imprimir Ficha PDF</span>
+            </button>
+
+            <div id="modalAccionesDinamicas" style="display:flex; gap:8px;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let productosMemoria = [];
+let categoriasMemoria = [];
+let requerimientosMemoria = [];
+let cantidadesIngreso = {};
+let reqSeleccionadoRadio = null;
+let reqDetalleActual = null;
+let usuarioSesion = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+    usuarioSesion = await protegerPagina();
+    if (!usuarioSesion) return;
+
+    // Inicializar fecha legible
+    const ahora = new Date();
+    const fechaStr = ahora.toLocaleDateString('es-PE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+    const fechaCap = fechaStr.charAt(0).toUpperCase() + fechaStr.slice(1);
+    const dateEl = document.getElementById('currentDateFormatted');
+    if (dateEl) dateEl.textContent = fechaCap;
+
+    const fechaInput = document.getElementById('formFechaReq');
+    if (fechaInput) {
+        fechaInput.value = ahora.toLocaleDateString('es-PE', { day:'2-digit', month:'2-digit', year:'numeric' });
+    }
+
+    await cargarSiguienteCodigo();
+    await cargarCategorias();
+    await cargarProductos();
+    await cargarListaRequerimientos();
+
+    const params = new URLSearchParams(window.location.search);
+    const vistaParam = params.get('vista');
+    if (vistaParam && ['ingreso', 'revision', 'atencion'].includes(vistaParam)) {
+        cambiarVistaERP(vistaParam);
+    }
+});
+
+function nuevoRequerimiento() {
+    limpiarFormularioIngreso();
+    cambiarVistaERP('ingreso');
+}
+
+function cambiarFiltroRadio(modo) {
+    const lblTodos = document.getElementById('lblRadioTodos');
+    const lblReq = document.getElementById('lblRadioReq');
+    if (modo === 'todos') {
+        lblTodos.classList.add('active');
+        lblReq.classList.remove('active');
+        document.querySelector('input[name="radioMostrarIngreso"][value="todos"]').checked = true;
+    } else {
+        lblReq.classList.add('active');
+        lblTodos.classList.remove('active');
+        document.querySelector('input[name="radioMostrarIngreso"][value="requeridos"]').checked = true;
+    }
+    renderizarTablaIngreso();
+}
+
+function cambiarVistaERP(vista) {
+    document.getElementById('btnTab1').classList.toggle('active', vista === 'ingreso');
+    document.getElementById('btnTab2').classList.toggle('active', vista === 'revision');
+    document.getElementById('btnTab3').classList.toggle('active', vista === 'atencion');
+
+    document.getElementById('vista1_Ingreso').style.display = vista === 'ingreso' ? 'block' : 'none';
+    document.getElementById('vista2_Revision').style.display = vista === 'revision' ? 'block' : 'none';
+    document.getElementById('vista3_Atencion').style.display = vista === 'atencion' ? 'block' : 'none';
+
+    if (vista === 'revision') {
+        aplicarFiltrosRevision();
+    } else if (vista === 'atencion') {
+        actualizarSelectAtencionReqs();
+        renderizarTablaAtencion();
+    }
+}
+
+async function cargarSiguienteCodigo() {
+    try {
+        const res = await fetch('/api/requerimientos/siguiente-codigo');
+        const data = await res.json();
+        if (data.codigo) document.getElementById('formNroReq').value = data.codigo;
+    } catch (e) {}
+}
+
+async function cargarCategorias() {
+    try {
+        const res = await fetch('/api/categorias');
+        categoriasMemoria = await res.json();
+        const sel = document.getElementById('filtroIngresoGrupo');
+        sel.innerHTML = '<option value="">-- Todos los Grupos --</option>';
+        categoriasMemoria.forEach(c => {
+            sel.innerHTML += `<option value="${c.id}">${c.nombre}</option>`;
+        });
+    } catch (e) {}
+}
+
+async function cargarProductos() {
+    try {
+        const res = await fetch('/api/productos');
+        productosMemoria = await res.json();
+        renderizarTablaIngreso();
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+async function cargarListaRequerimientos() {
+    try {
+        const res = await fetch('/api/requerimientos');
+        requerimientosMemoria = await res.json();
+        actualizarKpisHeader();
+        aplicarFiltrosRevision();
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+function actualizarKpisHeader() {
+    const total = requerimientosMemoria.length;
+    const pend = requerimientosMemoria.filter(r => (r.estado || '').toUpperCase().includes('PEND') || (r.estado || '').toUpperCase().includes('REGIS')).length;
+    const aprob = requerimientosMemoria.filter(r => (r.estado || '').toUpperCase() === 'APROBADO' || (r.estado || '').toUpperCase() === 'APROBADA').length;
+    const atend = requerimientosMemoria.filter(r => (r.estado || '').toUpperCase() === 'ATENDIDO' || (r.estado || '').toUpperCase() === 'ATENDIDA').length;
+
+    if (document.getElementById('kpiTotalReqs')) document.getElementById('kpiTotalReqs').textContent = total;
+    if (document.getElementById('kpiPendientes')) document.getElementById('kpiPendientes').textContent = pend;
+    if (document.getElementById('kpiAprobados')) document.getElementById('kpiAprobados').textContent = aprob;
+    if (document.getElementById('kpiAtendidos')) document.getElementById('kpiAtendidos').textContent = atend;
+
+    if (document.getElementById('kpiTabPendientesBadge')) document.getElementById('kpiTabPendientesBadge').textContent = pend;
+    if (document.getElementById('kpiTabAprobBadge')) document.getElementById('kpiTabAprobBadge').textContent = aprob;
+}
+
+// ----------------------------------------------------
+// VISTA 1: INGRESO DE REQUERIMIENTOS
+// ----------------------------------------------------
+function renderizarTablaIngreso() {
+    const tbody = document.getElementById('tbodyMaterialesIngreso');
+    const catId = document.getElementById('filtroIngresoGrupo').value;
+    const sku = (document.getElementById('filtroIngresoSku').value || '').trim().toLowerCase();
+    const texto = (document.getElementById('filtroIngresoTexto').value || '').trim().toLowerCase();
+    const mostrar = document.querySelector('input[name="radioMostrarIngreso"]:checked')?.value || 'todos';
+
+    let filtrados = productosMemoria.filter(p => {
+        if (catId && String(p.categoria_id) !== String(catId)) return false;
+        if (sku && !(p.codigo || '').toLowerCase().includes(sku)) return false;
+        if (texto && !(p.nombre || '').toLowerCase().includes(texto)) return false;
+        if (mostrar === 'requeridos' && (!cantidadesIngreso[p.id] || cantidadesIngreso[p.id] <= 0)) return false;
+        return true;
+    });
+
+    if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:32px; color:#64748B;">No se encontraron artículos con los filtros aplicados.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtrados.map(p => {
+        const cant = cantidadesIngreso[p.id] || '';
+        const costo = parseFloat(p.precio_compra || p.costo || 0);
+        const subtotal = cant ? (parseFloat(cant) * costo).toFixed(2) : '0.00';
+        const stockActual = p.stock !== undefined ? p.stock : 0;
+
+        return `
+            <tr>
+                <td><strong style="color:#2563EB; font-family:var(--font-mono);">${p.codigo || 'PM-' + p.id}</strong></td>
+                <td><strong style="color:#0F172A; font-size:13px;">${p.nombre}</strong></td>
+                <td><span class="sku-tag">${p.categoria_nombre || 'General'}</span></td>
+                <td style="text-align:center;"><span style="font-size:11px; font-weight:700; color:#64748B;">${p.unidad_medida || 'UND'}</span></td>
+                <td style="text-align:center;">
+                    <input type="number" min="0" class="req-table-input" value="${cant}" placeholder="0" oninput="actualizarCantidadItemIngreso(${p.id}, this.value, ${costo})">
+                </td>
+                <td style="text-align:center; font-family:var(--font-mono); font-weight:700; color:${stockActual <= 5 ? '#DC2626' : '#0F172A'};">
+                    ${stockActual} und
+                </td>
+                <td style="text-align:right; font-family:var(--font-mono); color:#475569;">S/ ${costo.toFixed(2)}</td>
+                <td style="text-align:right; font-family:var(--font-mono); font-weight:800; color:#0F172A;" id="subtotal_item_${p.id}">S/ ${subtotal}</td>
+            </tr>
+        `;
+    }).join('');
+
+    recalcularTotalesIngreso();
+}
+
+function actualizarCantidadItemIngreso(id, valor, costo) {
+    const v = parseFloat(valor);
+    if (!isNaN(v) && v > 0) {
+        cantidadesIngreso[id] = v;
+        const subEl = document.getElementById(`subtotal_item_${id}`);
+        if (subEl) subEl.textContent = `S/ ${(v * costo).toFixed(2)}`;
+    } else {
+        delete cantidadesIngreso[id];
+        const subEl = document.getElementById(`subtotal_item_${id}`);
+        if (subEl) subEl.textContent = 'S/ 0.00';
+    }
+    recalcularTotalesIngreso();
+}
+
+function recalcularTotalesIngreso() {
+    let totalItems = 0;
+    let totalDinero = 0;
+
+    for (let id in cantidadesIngreso) {
+        const cant = cantidadesIngreso[id];
+        if (cant > 0) {
+            totalItems++;
+            const prod = productosMemoria.find(p => String(p.id) === String(id));
+            if (prod) {
+                const costo = parseFloat(prod.precio_compra || prod.costo || 0);
+                totalDinero += (cant * costo);
+            }
+        }
+    }
+
+    document.getElementById('txtTotalItemsIngreso').textContent = `${totalItems} artículo(s) solicitados`;
+    document.getElementById('txtTotalEstimadoIngreso').textContent = `S/ ${totalDinero.toFixed(2)}`;
+
+    const alerta = document.getElementById('alertaValIngreso');
+    const btn = document.getElementById('btnGrabarReq');
+
+    if (totalItems > 0) {
+        alerta.innerHTML = `<svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="circle-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg><span style="color:#059669; font-weight:700;">${totalItems} artículos listos para registrar en el requerimiento.</span>`;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+    } else {
+        alerta.innerHTML = `<svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="info" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg><span style="color:#64748B;">Ingresa la cantidad que necesitas en los productos requeridos para generar la solicitud.</span>`;
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+    }
+}
+
+function limpiarFormularioIngreso() {
+    cantidadesIngreso = {};
+    document.getElementById('filtroIngresoSku').value = '';
+    document.getElementById('filtroIngresoTexto').value = '';
+    document.getElementById('filtroIngresoGrupo').value = '';
+    cambiarFiltroRadio('todos');
+    cargarSiguienteCodigo();
+    renderizarTablaIngreso();
+}
+
+async function grabarNuevoRequerimiento() {
+    const items = [];
+    for (let id in cantidadesIngreso) {
+        const cant = parseFloat(cantidadesIngreso[id]);
+        if (!isNaN(cant) && cant > 0) {
+            const prod = productosMemoria.find(p => String(p.id) === String(id));
+            items.push({
+                producto_id: parseInt(id, 10),
+                cantidad: cant,
+                cantidad_requerida: cant,
+                costo_unitario: parseFloat(prod?.precio_compra || prod?.costo || 0),
+                costo_estimado: parseFloat(prod?.precio_compra || prod?.costo || 0)
+            });
+        }
+    }
+
+    if (items.length === 0) {
+        mostrarToast('Debes ingresar la cantidad de al menos un producto.', 'error');
+        return;
+    }
+
+    const areaVal = document.getElementById('formArea').value;
+    const nroReqVal = document.getElementById('formNroReq').value;
+
+    const payload = {
+        codigo: nroReqVal,
+        codigo_req: nroReqVal,
+        area_solicitante: areaVal,
+        sede: areaVal,
+        tipo_requerimiento: document.getElementById('formTipoReq').value,
+        motivo: document.getElementById('formMotivoReq').value,
+        items: items
+    };
+
+    try {
+        const res = await fetch('/api/requerimientos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al guardar');
+
+        mostrarToast(`Requerimiento ${data.codigo || payload.codigo} registrado exitosamente.`);
+        limpiarFormularioIngreso();
+        await cargarListaRequerimientos();
+        cambiarVistaERP('revision');
+    } catch (e) {
+        mostrarToast(e.message, 'error');
+    }
+}
+
+// ----------------------------------------------------
+// VISTA 2: REVISIÓN Y APROBACIÓN
+// ----------------------------------------------------
+function aplicarFiltrosRevision() {
+    const filial = document.getElementById('filtroRevArea')?.value || '';
+    const tipo = document.getElementById('filtroRevTipo')?.value || '';
+    const motivo = document.getElementById('filtroRevMotivo')?.value || '';
+    const estado = document.getElementById('filtroRevEstado')?.value || '';
+    const numReq = (document.getElementById('filtroRevNumReq')?.value || '').trim().toLowerCase();
+
+    let lista = requerimientosMemoria.filter(r => {
+        if (filial && r.area_solicitante !== filial) return false;
+        if (tipo && r.tipo_requerimiento !== tipo) return false;
+        if (motivo && r.motivo !== motivo) return false;
+        if (estado && !(r.estado || '').toUpperCase().includes(estado)) return false;
+        if (numReq && !(r.codigo || '').toLowerCase().includes(numReq)) return false;
+        return true;
+    });
+
+    document.getElementById('txtTotalRegistrosRevision').textContent = `Total: ${lista.length} registro(s)`;
+    const tbody = document.getElementById('tbodyRevisionReq');
+    if (!tbody) return;
+
+    if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:32px; color:#64748B;">No se encontraron requerimientos con los filtros seleccionados.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = lista.map((r, index) => {
+        const estClass = (r.estado || 'PENDIENTE').toUpperCase().includes('PEND') ? 'PENDIENTE' : 
+                         (r.estado || '').toUpperCase().includes('APROB') ? 'APROBADO' :
+                         (r.estado || '').toUpperCase().includes('ATEND') ? 'ATENDIDO' : 'RECHAZADO';
+
+        const checked = reqSeleccionadoRadio === r.id || (reqSeleccionadoRadio === null && index === 0) ? 'checked' : '';
+        if (checked && reqSeleccionadoRadio === null) reqSeleccionadoRadio = r.id;
+
+        const totalMonto = parseFloat(r.total_estimado || r.total || 0).toFixed(2);
+        const fechaFormat = r.creado_en ? new Date(r.creado_en).toLocaleDateString('es-PE', { day:'2-digit', month:'2-digit', year:'numeric' }) : (r.fecha || '-');
+
+        return `
+            <tr style="cursor:pointer;" onclick="seleccionarRadioReq(${r.id})">
+                <td style="text-align:center;">
+                    <input type="radio" name="radioReqRevision" value="${r.id}" ${checked} onclick="event.stopPropagation(); seleccionarRadioReq(${r.id})">
+                </td>
+                <td><strong style="color:#2563EB; font-family:var(--font-mono);">${r.codigo}</strong></td>
+                <td><strong style="color:#0F172A;">${r.area_solicitante || 'Almacén Principal'}</strong></td>
+                <td><span style="font-size:12px; color:#475569;">${r.usuario_nombre || 'Administrador D\'Talles'}</span></td>
+                <td><span style="font-size:11px; font-weight:700; color:#64748B;">${r.tipo_requerimiento || 'MERCADERÍA'}</span></td>
+                <td><span style="font-size:12px; color:#475569;">${r.motivo || 'CONSUMO MENSUAL'}</span></td>
+                <td style="text-align:center; font-family:var(--font-mono); font-size:12px;">${fechaFormat}</td>
+                <td style="text-align:right; font-family:var(--font-mono); font-weight:800; color:#0F172A;">S/ ${totalMonto}</td>
+                <td style="text-align:center;"><span class="badge-req-pill ${estClass}">${r.estado}</span></td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function seleccionarRadioReq(id) {
+    reqSeleccionadoRadio = id;
+    const radio = document.querySelector(`input[name="radioReqRevision"][value="${id}"]`);
+    if (radio) radio.checked = true;
+}
+
+async function consultarSeleccionadoRevision() {
+    if (!reqSeleccionadoRadio) {
+        mostrarToast('Selecciona un requerimiento de la tabla.', 'warning');
+        return;
+    }
+    const r = requerimientosMemoria.find(it => it.id === reqSeleccionadoRadio);
+    if (!r) return;
+    abrirModalDetalleReq(r);
+}
+
+async function aprobarSeleccionadoRevision() {
+    if (!reqSeleccionadoRadio) {
+        mostrarToast('Selecciona un requerimiento para aprobar.', 'warning');
+        return;
+    }
+    const r = requerimientosMemoria.find(it => it.id === reqSeleccionadoRadio);
+    if (!r) return;
+
+    if (r.estado === 'APROBADO' || r.estado === 'APROBADA') {
+        mostrarToast('Este requerimiento ya se encuentra APROBADO.', 'warning');
+        return;
+    }
+    if (r.estado === 'ATENDIDO' || r.estado === 'ATENDIDA') {
+        mostrarToast('Este requerimiento ya fue ATENDIDO.', 'warning');
+        return;
+    }
+
+    try {
+        const res = await fetch(`/api/requerimientos/${r.id}/estado`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ estado: 'APROBADO' })
+        });
+        if (!res.ok) throw new Error('Error al aprobar');
+        mostrarToast(`Requerimiento ${r.codigo} APROBADO con éxito.`);
+        await cargarListaRequerimientos();
+    } catch (e) {
+        mostrarToast(e.message, 'error');
+    }
+}
+
+async function anularSeleccionadoRevision() {
+    if (!reqSeleccionadoRadio) {
+        mostrarToast('Selecciona un requerimiento para anular.', 'warning');
+        return;
+    }
+    const r = requerimientosMemoria.find(it => it.id === reqSeleccionadoRadio);
+    if (!r) return;
+
+    mostrarConfirmacion({
+        titulo: `Rechazar Requerimiento ${r.codigo}`,
+        mensaje: '¿Estás seguro de que deseas rechazar este requerimiento de materiales?',
+        textoConfirmar: 'Sí, Rechazar',
+        tipo: 'danger',
+        onConfirm: async () => {
+            try {
+                const res = await fetch(`/api/requerimientos/${r.id}/estado`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estado: 'RECHAZADO' })
+                });
+                if (!res.ok) throw new Error('Error al rechazar');
+                mostrarToast(`Requerimiento ${r.codigo} RECHAZADO.`);
+                await cargarListaRequerimientos();
+            } catch (e) {
+                mostrarToast(e.message, 'error');
+            }
+        }
+    });
+}
+
+function imprimirSeleccionadoRevision() {
+    if (!reqSeleccionadoRadio) {
+        mostrarToast('Selecciona un requerimiento para imprimir.', 'warning');
+        return;
+    }
+    consultarSeleccionadoRevision();
+}
+
+// ----------------------------------------------------
+// VISTA 3: ATENCIÓN & TRANSFERENCIA
+// ----------------------------------------------------
+function actualizarSelectAtencionReqs() {
+    const sel = document.getElementById('filtroAtencionNroReq');
+    const aprobados = requerimientosMemoria.filter(r => (r.estado || '').toUpperCase().includes('APROB'));
+    sel.innerHTML = '<option value="">-- Selecciona requerimiento aprobado --</option>';
+    aprobados.forEach(r => {
+        sel.innerHTML += `<option value="${r.id}">[${r.codigo}] - ${r.area_solicitante} (S/ ${(r.total_estimado || r.total || 0)})</option>`;
+    });
+}
+
+async function renderizarTablaAtencion() {
+    const reqId = document.getElementById('filtroAtencionNroReq').value;
+    const tbody = document.getElementById('tbodyAtencionGrid');
+    const txtTotal = document.getElementById('txtTotalAtencion');
+
+    if (!reqId) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:32px; color:#64748B;">Selecciona un requerimiento aprobado para gestionar la atención física.</td></tr>';
+        txtTotal.textContent = '0 ítems listos para despacho';
+        return;
+    }
+
+    try {
+        const res = await fetch(`/api/requerimientos/${reqId}`);
+        const data = await res.json();
+        const items = data.items || [];
+
+        txtTotal.textContent = `${items.length} ítems listos para despacho`;
+
+        tbody.innerHTML = items.map(it => {
+            const stockCentral = it.stock_central !== undefined ? it.stock_central : (it.stock || 120);
+            const stockFilial = it.stock_filial !== undefined ? it.stock_filial : 15;
+            const cantSol = it.cantidad || 0;
+            const tieneStock = stockCentral >= cantSol;
+
+            return `
+                <tr>
+                    <td style="text-align:center;"><input type="checkbox" checked disabled></td>
+                    <td><strong style="color:#2563EB; font-family:var(--font-mono);">${data.codigo}</strong></td>
+                    <td><span class="sku-tag">${it.codigo || 'PM-' + it.producto_id}</span></td>
+                    <td><strong style="color:#0F172A;">${it.nombre || it.producto_nombre}</strong></td>
+                    <td style="text-align:center; font-family:var(--font-mono); font-weight:700; color:#2563EB;">${cantSol}</td>
+                    <td style="text-align:center; font-family:var(--font-mono); font-weight:700; color:#059669;">${cantSol}</td>
+                    <td style="text-align:center; font-family:var(--font-mono); font-weight:700; color:${tieneStock ? '#0F172A' : '#DC2626'};">${stockCentral}</td>
+                    <td style="text-align:center; font-family:var(--font-mono);">${stockFilial}</td>
+                    <td style="text-align:center;">
+                        <span class="badge-req-pill ${tieneStock ? 'APROBADO' : 'RECHAZADO'}">
+                            ${tieneStock ? 'DISPONIBLE EN CENTRAL' : 'STOCK INSUFICIENTE'}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:30px; color:#DC2626;">Error al cargar detalle del requerimiento.</td></tr>';
+    }
+}
+
+async function ejecutarTransferenciaAtencion() {
+    const reqId = document.getElementById('filtroAtencionNroReq').value;
+    if (!reqId) {
+        mostrarToast('Selecciona un requerimiento aprobado para despachar.', 'warning');
+        return;
+    }
+
+    try {
+        const res = await fetch(`/api/requerimientos/${reqId}/transferir`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ modalidad: document.getElementById('filtroAtencionModalidad').value })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al despachar');
+
+        mostrarToast('Orden de compra generada exitosamente.');
+        await cargarListaRequerimientos();
+        actualizarSelectAtencionReqs();
+        renderizarTablaAtencion();
+    } catch (e) {
+        mostrarToast(e.message, 'error');
+    }
+}
+
+function imprimirGuiaTransferencia() {
+    const reqId = document.getElementById('filtroAtencionNroReq').value;
+    if (!reqId) {
+        mostrarToast('Selecciona un requerimiento para imprimir.', 'warning');
+        return;
+    }
+    window.print();
+}
+
+function exportarExcelReqs() {
+    if (requerimientosMemoria.length === 0) {
+        mostrarToast('No hay requerimientos para exportar.', 'warning');
+        return;
+    }
+    let csvContent = "data:text/csv;charset=utf-8,";
+    csvContent += "NRO_REQ,AREA_SOLICITANTE,SOLICITANTE,TIPO,MOTIVO,FECHA,MONTO_ESTIMADO,ESTADO\n";
+    requerimientosMemoria.forEach(r => {
+        const fecha = r.creado_en ? new Date(r.creado_en).toLocaleDateString('es-PE') : (r.fecha || '');
+        const total = parseFloat(r.total_estimado || r.total || 0).toFixed(2);
+        csvContent += `"${r.codigo}","${r.area_solicitante || 'Almacén Principal'}","${r.usuario_nombre || 'Admin'}","${r.tipo_requerimiento || ''}","${r.motivo || ''}","${fecha}","${total}","${r.estado || ''}"\n`;
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `Requerimientos_DTalles_${new Date().toISOString().slice(0,10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// ----------------------------------------------------
+// MODAL DE DETALLE
+// ----------------------------------------------------
+async function abrirModalDetalleReq(r) {
+    reqDetalleActual = r;
+    document.getElementById('modalCodigoReq').textContent = r.codigo;
+    document.getElementById('modalSubInfo').textContent = `${r.area_solicitante} · Solicitado el ${new Date(r.creado_en || Date.now()).toLocaleDateString('es-PE')}`;
+
+    const badge = document.getElementById('modalBadgeEstado');
+    badge.className = `badge-req-pill ${(r.estado || 'PENDIENTE').toUpperCase()}`;
+    badge.textContent = r.estado;
+
+    document.getElementById('modalInfoGrid').innerHTML = `
+        <div><strong style="color:#64748B;">Tipo Requerimiento:</strong> <span style="font-weight:700; color:#0F172A;">${r.tipo_requerimiento || 'MERCADERÍA'}</span></div>
+        <div><strong style="color:#64748B;">Motivo:</strong> <span style="font-weight:700; color:#0F172A;">${r.motivo || 'CONSUMO MENSUAL'}</span></div>
+        <div><strong style="color:#64748B;">Solicitado Por:</strong> <span style="font-weight:700; color:#0F172A;">${r.usuario_nombre || 'Administrador D\'Talles'}</span></div>
+        <div><strong style="color:#64748B;">Presupuesto Estimado:</strong> <span style="font-weight:800; color:#2563EB; font-family:var(--font-mono);">S/ ${parseFloat(r.total_estimado || r.total || 0).toFixed(2)}</span></div>
+    `;
+
+    try {
+        const res = await fetch(`/api/requerimientos/${r.id}`);
+        const data = await res.json();
+        const items = data.items || [];
+        const table = document.getElementById('modalItemsTable');
+
+        table.innerHTML = items.map(it => `
+            <tr>
+                <td><strong style="color:#2563EB; font-family:var(--font-mono);">${it.codigo || 'PM-' + it.producto_id}</strong></td>
+                <td><strong style="color:#0F172A;">${it.nombre || it.producto_nombre}</strong></td>
+                <td style="text-align:center; font-weight:700; font-family:var(--font-mono);">${it.cantidad}</td>
+                <td style="text-align:center; font-family:var(--font-mono);">${it.stock || 0}</td>
+                <td style="text-align:right; font-family:var(--font-mono);">S/ ${parseFloat(it.costo_unitario || 0).toFixed(2)}</td>
+                <td style="text-align:right; font-family:var(--font-mono); font-weight:800; color:#0F172A;">S/ ${(it.cantidad * (it.costo_unitario || 0)).toFixed(2)}</td>
+            </tr>
+        `).join('');
+
+        const acciones = document.getElementById('modalAccionesDinamicas');
+        if (r.estado === 'PENDIENTE' || r.estado === 'REGISTRADA') {
+            acciones.innerHTML = `
+                <button type="button" class="btn btn-outline" style="border-color:#DC2626; color:#DC2626; border-radius:8px; font-weight:700; font-size:12.5px;" onclick="anularDesdeModal(${r.id})">Rechazar</button>
+                <button type="button" class="btn btn-primary" style="background:#059669; border-color:#059669; color:#fff; border-radius:8px; font-weight:700; font-size:12.5px;" onclick="aprobarDesdeModal(${r.id})">Aprobar</button>
+            `;
+        } else {
+            acciones.innerHTML = `<button type="button" class="btn btn-outline" style="border-radius:8px; font-size:12.5px;" onclick="cerrarModalDetalle()">Cerrar</button>`;
+        }
+
+        document.getElementById('modalDetalleReq').style.display = 'flex';
+    } catch (e) {
+        mostrarToast('Error al abrir detalle.', 'error');
+    }
+}
+
+function cerrarModalDetalle() {
+    document.getElementById('modalDetalleReq').style.display = 'none';
+}
+
+async function aprobarDesdeModal(id) {
+    cerrarModalDetalle();
+    reqSeleccionadoRadio = id;
+    await aprobarSeleccionadoRevision();
+}
+
+async function anularDesdeModal(id) {
+    cerrarModalDetalle();
+    reqSeleccionadoRadio = id;
+    await anularSeleccionadoRevision();
+}
+
+function imprimirFichaRequerimientoActual() {
+    window.print();
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salidas de Almacén &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @media print {
+            body * { visibility: hidden !important; }
+            #modalTicket, #modalTicket * { visibility: visible !important; }
+            #modalTicket {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            .modal-dialog {
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                max-width: 80mm !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                background: transparent !important;
+            }
+            #ticketTermico80mm {
+                visibility: visible !important;
+                width: 74mm !important;
+                max-width: 80mm !important;
+                margin: 0 auto !important;
+                padding: 2mm !important;
+                background: #fff !important;
+                color: #000 !important;
+                border: none !important;
+                box-shadow: none !important;
+                font-family: 'Courier New', Courier, monospace !important;
+            }
+            .no-print { display: none !important; }
+        }
+        @page {
+            size: 80mm auto;
+            margin: 0;
+        }
+        /* ======= PREMIUM POS PRODUCT CARD ======= */
+        .pos-card-product {
+            background: #FFFFFF;
+            border: 1px solid #E8ECF0;
+            border-radius: 16px;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.22s cubic-bezier(.4,0,.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+            position: relative;
+        }
+        .pos-card-product:hover {
+            border-color: #F5C518;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+        }
+        .pos-card-product:active { transform: translateY(-1px); }
+        .pos-card-img-wrap {
+            width: 100%;
+            height: 160px;
+            background: #F8FAFC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .pos-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .pos-card-product:hover .pos-card-img-wrap img { transform: scale(1.05); }
+        .pos-card-badge-discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #DC2626;
+            color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 20px;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(220,38,38,0.35);
+        }
+        .pos-card-badge-discount.media { background: #D97706; box-shadow: 0 2px 6px rgba(217,119,6,0.35); }
+        .pos-card-badge-agotado {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(100,116,139,0.85);
+            color: #FFFFFF;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+        .pos-card-body {
+            padding: 11px 13px 6px 13px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 5px;
+        }
+        .pos-card-sku {
+            font-family: 'Courier New', monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #94A3B8;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .pos-card-nombre {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1E293B;
+            line-height: 1.3;
+            min-height: 32px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .pos-price-scales {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .pos-price-scale-pill {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .pos-price-scale-pill.media { background: #FEF3C7; color: #92400E; }
+        .pos-price-scale-pill.docena { background: #DCFCE7; color: #166534; }
+        .pos-card-footer {
+            padding: 8px 13px 0 13px;
+            border-top: 1px solid #F1F5F9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .pos-precio-label {
+            font-size: 9.5px;
+            color: #94A3B8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .pos-precio-valor {
+            font-size: 18px;
+            font-weight: 900;
+            color: #DC2626;
+            font-family: 'Courier New', monospace;
+            line-height: 1;
+        }
+        .pos-card-stock {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #64748B;
+            text-align: right;
+        }
+        .pos-card-stock.bajo { color: #DC2626; }
+        .pos-card-btn-agregar {
+            margin: 8px 13px 12px 13px;
+            width: calc(100% - 26px);
+            padding: 9px 0;
+            background: #F5C518;
+            color: #1A1A1A;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .pos-card-btn-agregar:hover {
+            background: #E6B800;
+            box-shadow: 0 4px 14px rgba(245,197,24,0.45);
+            transform: translateY(-1px);
+        }
+        .pos-card-btn-agregar:disabled {
+            background: #E2E8F0;
+            color: #94A3B8;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        .nav-tabs-modern {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+        }
+        .nav-tab-btn {
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #64748B;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .nav-tab-btn:hover {
+            color: #0F172A;
+        }
+        .nav-tab-btn.active {
+            background: #FFFFFF;
+            color: #2563EB;
+            box-shadow: 0 1px 4px rgba(15,23,42,0.1);
+        }
+        .receipt-paper {
+            background: #FFFFFF;
+            color: #111827;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            line-height: 1.35;
+            padding: 20px 16px;
+            border: 1px dashed #CBD5E1;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        .receipt-divider {
+            border-top: 1px dashed #475569;
+            margin: 8px 0;
+        }
+        .receipt-divider-double {
+            border-top: 2px double #1E293B;
+            margin: 8px 0;
+        }
+        .badge-escala-docena {
+            background: #DCFCE7;
+            color: #166534;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .badge-escala-media {
+            background: #FEF3C7;
+            color: #92400E;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .badge-escala-retail {
+            background: #F1F5F9;
+            color: #475569;
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .ahorro-banner-box {
+            background: #ECFDF5;
+            border: 1px dashed #059669;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            color: #065F46;
+            font-weight: 700;
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Punto de Venta &amp; Facturación Rápida</div>
+                    <h1 class="inv-header-title">Salidas de Almacén &amp; Despachos</h1>
+                    <div class="inv-header-desc">Emisión de notas de salida, boletas, facturas y control de caja mostrador en tiempo real.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Fecha actual</span>
+                    </div>
+
+                    <div class="nav-tabs-modern">
+                        <button type="button" class="nav-tab-btn active" id="tabNuevaSalida" onclick="cambiarPestana('nueva')">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="shopping-bag" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                            <span>Nueva Venta (POS)</span>
+                        </button>
+                        <button type="button" class="nav-tab-btn" id="tabHistorialSalidas" onclick="cambiarPestana('historial')">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="history" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg>
+                            <span>Historial Despachos</span>
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12px; padding:7px 12px;" onclick="window.location.href='envios.html'" title="Ver y registrar envíos por Shalom / Marvisur">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                        <span> Envíos y Despachos</span>
+                    </button>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12px; padding:7px 12px;" onclick="cambiarPestana('caja')" title="Ir a Arqueo y Cierre de Caja en Finanzas">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="wallet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>
+                        <span> Control de Caja</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA 1: NUEVA SALIDA / DESPACHO -->
+            <div id="vistaNuevaSalida" style="display:grid; grid-template-columns: 1fr 390px; gap:20px; align-items:flex-start;">
+                <!-- CATÁLOGO CON MINIATURAS VISUALES -->
+                <div>
+                    <div style="margin-bottom:16px; position:relative;">
+                        <input type="text" id="buscarProducto" placeholder="Buscar artículo por descripción o código SKU..." style="width:100%; padding:10px 14px 10px 38px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                        <svg viewBox="0 0 24 24" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-subtle);" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    </div>
+
+                    
+                    <!-- OVERLAY DE BLOQUEO CAJA -->
+                    <div id="cajaLockOverlay" style="display:none; position:absolute; left:0; right:0; top:0; bottom:0; background:rgba(255,255,255,0.92); backdrop-filter:blur(4px); z-index:50; flex-direction:column; align-items:center; justify-content:center; text-align:center; border-radius:12px; border:2px dashed #CBD5E1;">
+                        <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <h2 style="font-size:26px; color:#0F172A; margin:0 0 8px 0; font-weight:900;">Turno de Caja Cerrado</h2>
+                        <p style="color:#475569; max-width:340px; margin:0 0 24px 0; font-size:14.5px; line-height:1.5;">El catálogo está bloqueado. Debes aperturar tu turno y declarar tu fondo inicial de sencillo para procesar ventas.</p>
+                        <button type="button" class="btn btn-yellow-hero" onclick="cambiarPestana('caja')" style="padding:14px 24px; font-size:15px;">Ir a Aperturar Turno</button>
+                    </div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px;" id="listaProductos">
+                        <p style="color:var(--text-muted); font-size:13px; grid-column:1/-1; text-align:center; padding:40px 0;">Cargando existencias para despacho...</p>
+                    </div>
+                </div>
+
+                <!-- PANEL DE CONTROL DE SALIDA / DESPACHO -->
+                <div class="panel-card" style="position:sticky; top:80px; padding:20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border-card); margin-bottom:16px;">
+                        <div>
+                            <span style="font-family:var(--font-serif); font-size:16px; font-weight:700; color:var(--text-heading);">Orden de Salida</span>
+                            <div style="font-size:11px; color:var(--text-muted);">Almacén Central</div>
+                        </div>
+                        <span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); font-weight:600;" id="cartCountBadge">0 artículos</span>
+                    </div>
+
+                    <div style="margin-bottom:12px;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Destinatario / Cliente / Solicitante *</label>
+                        <datalist id="clientesFrecuentesPOS">
+                        <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                        <option value="Comercial Los Andes S.A.C."></option>
+                        <option value="Distribuidora San Juan"></option>
+                        <option value="Juan Perez"></option>
+                        <option value="karina mamani alvarez"></option>
+                        <option value="Maria Perez C."></option>
+                    </datalist>
+                    <input type="text" id="cliente" list="clientesFrecuentesPOS" required placeholder="Boutique D'Luz / Cliente Mostrador" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;" autocomplete="off">
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 2fr; gap:10px; margin-bottom:12px;">
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">DNI / RUC *</label>
+                            <input type="text" id="clienteRucDni" placeholder="Ej: 206022..." style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-mono); outline:none; font-size:12px;" required>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Dirección / Ciudad</label>
+                            <input type="text" id="clienteDireccion" placeholder="LIMA" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:12px;">
+                        </div>
+                    </div>
+
+                    <!-- NUEVO: TARIFA / PERFIL DE CLIENTE -->
+                    <div style="margin-bottom:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <label style="font-size:12px; font-weight:700; color:var(--text-heading);">Perfil / Tarifa Comercial</label>
+                            <span style="font-size:10.5px; color:#D97706; font-weight:700;" id="badgeTarifaDesc">Tarifa Estándar</span>
+                        </div>
+                        <select id="tarifaCliente" onchange="renderCarrito()" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:12px; background:#fff; font-weight:600;">
+                            <option value="0">Cliente Minorista / Final (Tarifa Normal)</option>
+                            <option value="5">Mayorista Frecuente Mesa Redonda (5% desc. extra)</option>
+                            <option value="10">Distribuidor VIP / Importador Aliado (10% desc. extra)</option>
+                            <option value="7">Cliente Provincias / Shalom Carga (7% desc. extra)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom:12px;">
+    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Método de Pago *</label>
+    <select id="metodoPago" required style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:12px; background:#fff;">
+        <option value="Efectivo">Efectivo Soles</option>
+        <option value="Yape/Plin">Yape / Plin (Billetera Digital)</option>
+        <option value="Tarjeta">Tarjeta Débito/Crédito (POS Izipay/Niubiz)</option>
+        <option value="Transferencia">Transferencia Bancaria (BCP/BBVA)</option>
+    </select>
+</div>
+
+                    <!-- NUEVO: CUPÓN DE CAMPAÑA PROMOCIONAL -->
+                    <div style="margin-bottom:14px; background:#F8FAFC; border:1px dashed #CBD5E1; border-radius:8px; padding:8px 10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <label style="font-size:11px; font-weight:700; color:#475569;">Cupón Promocional / Campaña</label>
+                            <span style="font-size:10px; color:#64748B;">Ej: CASERO2026, DTALLES10, BIENVENIDA</span>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <input type="text" id="inputCupon" placeholder="Código cupón..." onkeydown="if(event.key==='Enter'){event.preventDefault(); aplicarCupon();}" style="flex:1; padding:6px 10px; border:1px solid var(--border-card); border-radius:6px; font-size:11.5px; text-transform:uppercase; font-weight:700; font-family:var(--font-mono);">
+                            <button type="button" class="btn btn-outline" style="padding:0 10px; height:32px; font-size:11px; font-weight:700; border-radius:6px; cursor:pointer;" onclick="aplicarCupon()">Aplicar</button>
+                        </div>
+                        <div id="cuponMsg" style="font-size:10.5px; margin-top:4px; display:none;"></div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Artículos &amp; Escalas</div>
+                        <span style="font-size:10px; color:#059669; font-weight:700;">6u: -15% | 12u: -30%</span>
+                    </div>
+
+                    <div id="carritoItems" style="max-height:200px; overflow-y:auto; margin-bottom:12px;">
+                        <div style="text-align:center; padding:24px 0; color:var(--text-subtle); font-size:12px;">Sin artículos seleccionados. Haz clic en un producto para añadirlo.</div>
+                    </div>
+
+                    <!-- DESGLOSE FINANCIERO CON AHORRO DETALLADO -->
+                    <div id="desgloseAhorroBox" style="display:none; flex-direction:column; gap:4px; background:#F8FAFC; border:1px solid var(--border-card); border-radius:8px; padding:10px 12px; margin-bottom:10px; font-size:11.5px;">
+                        <div style="display:flex; justify-content:space-between; color:#64748B;">
+                            <span>Subtotal Base (Precio Lista):</span>
+                            <span id="resumenSubtotalBruto" style="font-family:var(--font-mono); font-weight:600;">S/ 0.00</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; color:#059669;" id="rowAhorroVolumen">
+                            <span>Ahorro Escala Mayorista:</span>
+                            <span id="resumenAhorroVolumen" style="font-family:var(--font-mono); font-weight:700;">-S/ 0.00</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; color:#059669; display:none;" id="rowAhorroTarifa">
+                            <span id="labelAhorroTarifa">Tarifa Comercial:</span>
+                            <span id="resumenAhorroTarifa" style="font-family:var(--font-mono); font-weight:700;">-S/ 0.00</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; color:#059669; display:none;" id="rowAhorroCupon">
+                            <span id="labelAhorroCupon">Cupón de Descuento:</span>
+                            <span id="resumenAhorroCupon" style="font-family:var(--font-mono); font-weight:700;">-S/ 0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- BANNER VERDE DE AHORRO TOTAL -->
+                    <div id="bannerAhorroTotal" class="ahorro-banner-box" style="display:none;">
+                        <span> ¡Ahorro Total en la Compra!</span>
+                        <strong id="montoAhorroTotal" style="font-family:var(--font-mono); font-size:12.5px;">S/ 0.00</strong>
+                    </div>
+
+                    <div style="background:var(--bg-surface); border-radius:var(--radius-md); padding:12px 16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; border:1.5px solid #0F172A;">
+                        <span style="font-size:12.5px; font-weight:800; color:var(--text-heading);">Total Neto a Pagar:</span>
+                        <span style="font-size:22px; font-weight:900; color:#0F172A; font-family:var(--font-mono);" id="totalVenta">S/ 0.00</span>
+                    </div>
+
+                    <button class="btn btn-gold" style="width:100%; padding:12px 0; font-size:13.5px;" id="btnFinalizar" disabled onclick="finalizarSalida()">
+                        Confirmar Salida y Generar Nota
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA 2: HISTORIAL DE NOTAS DE SALIDA -->
+            <div id="vistaHistorialSalidas" style="display:none;">
+                <!-- FICHA TÉCNICA KPI STRIP DE HISTORIAL -->
+                <div class="kpi-editorial-strip" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px;">
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Notas Emitidas</div>
+                        <div class="kpi-spec-value" id="kpiSalidasTotal">0</div>
+                        <div class="kpi-spec-sub">Despachos completados</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Unidades Despachadas</div>
+                        <div class="kpi-spec-value" id="kpiUnidadesSalidas">0 und.</div>
+                        <div class="kpi-spec-sub">Piezas egresadas del almacén</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Valorización de Salidas</div>
+                        <div class="kpi-spec-value" id="kpiMontoSalidas">S/ 0.00</div>
+                        <div class="kpi-spec-sub">Total facturado en notas</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Ticket Promedio</div>
+                        <div class="kpi-spec-value" id="kpiTicketPromedio">S/ 0.00</div>
+                        <div class="kpi-spec-sub">Valor medio por orden</div>
+                    </div>
+                </div>
+
+                <!-- TABLA HISTORIAL SALIDAS ERES -->
+                <div class="eres-table-card">
+                    <div class="eres-table-card-header" style="flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <span style="font-weight:800; font-size:14.5px; color:var(--text-heading);">Historial de Notas de Salida</span>
+                            <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Despachos y egresos auditados</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <div class="eres-search-pill" style="min-width:240px; max-width:320px;">
+                                <input type="text" id="busquedaSalidas" placeholder="Buscar por N° Nota o cliente..." oninput="filtrarHistorialSalidasTabla()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            </div>
+                            <span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;" id="totalSalidasBadge">0 notas</span>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>N° Nota</th>
+                                    <th>Fecha &amp; Hora</th>
+                                    <th>Destinatario / Solicitante</th>
+                                    <th>Concepto / Modalidad</th>
+                                    <th>Artículos Despachados</th>
+                                    <th>Monto Total</th>
+                                    <th>Despachador</th>
+                                    <th style="text-align:right;">Comprobante</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaHistorialSalidas">
+                                <tr><td colspan="8" style="text-align:center; padding:30px; color:var(--text-muted);">Cargando historial de salidas...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 3: REPORTE DE RENTABILIDAD & GANANCIAS POR PRODUCTO -->
+            <div id="vistaRentabilidad" style="display:none;">
+                <!-- FICHA TÉCNICA KPI STRIP DE RENTABILIDAD -->
+                <div class="kpi-editorial-strip" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px;">
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Ganancia Neta Total</div>
+                        <div class="kpi-spec-value" id="kpiGananciaTotal" style="color:var(--status-success-text);">S/ 0.00</div>
+                        <div class="kpi-spec-sub">Margen líquido generado</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Margen Contable Promedio</div>
+                        <div class="kpi-spec-value" id="kpiMargenPromedio">0.0%</div>
+                        <div class="kpi-spec-sub">Rentabilidad sobre ventas</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Ingresos por Ventas</div>
+                        <div class="kpi-spec-value" id="kpiIngresoTotalRent">S/ 0.00</div>
+                        <div class="kpi-spec-sub">Facturación neta acumulada</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Producto Estrella / Top</div>
+                        <div class="kpi-spec-value" id="kpiTopProducto" style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
+                        <div class="kpi-spec-sub">Mayor utilidad generada</div>
+                    </div>
+                </div>
+
+                <!-- FILTROS AVANZADOS Y BOTONERA DE EXPORTACIÓN -->
+                <div class="panel-card" style="padding:14px 20px; margin-bottom:18px;">
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
+                        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                            <div style="flex:1 1 220px; position:relative;">
+                                <input type="text" id="busquedaRentabilidad" placeholder="Buscar por SKU, producto o código..." style="width:100%; padding:9px 14px 9px 36px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;" oninput="filtrarTablaRentabilidad()">
+                                <svg viewBox="0 0 24 24" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-subtle);" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Desde:</span>
+                                <input type="date" id="filtroRentDesde" style="padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px; background:#fff;" onchange="cargarReporteRentabilidad()">
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Hasta:</span>
+                                <input type="date" id="filtroRentHasta" style="padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px; background:#fff;" onchange="cargarReporteRentabilidad()">
+                            </div>
+                            <select id="filtroRentCategoria" style="padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px; background:#fff;" onchange="cargarReporteRentabilidad()">
+                                <option value="">Todas las categorías</option>
+                            </select>
+                        </div>
+
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <button type="button" class="btn btn-outline" style="font-size:12px; display:inline-flex; align-items:center; gap:6px;" onclick="exportarExcelRentabilidad()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                                <span>Excel</span>
+                            </button>
+                            <button type="button" class="btn btn-primary" style="font-size:12px; display:inline-flex; align-items:center; gap:6px;" onclick="imprimirInformeRentabilidadPDF()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                                <span>Informe PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLA PRINCIPAL DE RENTABILIDAD -->
+                <div class="table-panel">
+                    <div class="table-panel-header" style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px;">
+                        <div>
+                            <span style="font-family:var(--font-serif); font-weight:700; font-size:15px; color:var(--text-heading);">Análisis de Márgenes de Ganancia &amp; Utilidad por SKU</span>
+                            <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Cálculo contable (Venta vs. Costo Ponderado)</span>
+                        </div>
+                        <span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); font-weight:600;" id="totalRentSkusBadge">0 productos analizados</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Código SKU</th>
+                                    <th>Descripción del Artículo</th>
+                                    <th>Categoría</th>
+                                    <th>Und. Vendidas</th>
+                                    <th>Precio Venta</th>
+                                    <th>Costo Unit.</th>
+                                    <th>Ingreso Total (S/)</th>
+                                    <th>Costo Total (S/)</th>
+                                    <th>Ganancia Neta (S/)</th>
+                                    <th style="text-align:right;">Margen %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaRentabilidadTbody">
+                                <tr><td colspan="10" style="text-align:center; padding:30px; color:var(--text-muted);">Cargando reporte de rentabilidad...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 4: SUBMÓDULO ENVÍOS A PROVINCIAS (SHALOM / MARVISUR) -->
+            <div id="vistaEnviosProvincias" style="display:none;">
+                <!-- KPI STRIP PROVINCIAS -->
+                <div class="kpi-editorial-strip" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px;">
+                    <div class="kpi-spec-item" style="border-left: 4px solid #0284C7;">
+                        <div class="kpi-spec-label">Envíos a Provincias</div>
+                        <div class="kpi-spec-value" id="kpiProvTotalEnvios" style="color:#0284C7;">0</div>
+                        <div class="kpi-spec-sub">Despachos por agencias terrestres</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Bultos Despachados</div>
+                        <div class="kpi-spec-value" id="kpiProvBultos">0 cjs.</div>
+                        <div class="kpi-spec-sub">Cajas y sacos embalados</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Agencia Principal</div>
+                        <div class="kpi-spec-value" id="kpiProvAgenciaTop" style="font-size:16px; font-weight:800; color:#059669;">Shalom Carga</div>
+                        <div class="kpi-spec-sub">65% de envíos nacionales</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Destino Top / Frecuente</div>
+                        <div class="kpi-spec-value" id="kpiProvDestinoTop" style="font-size:15px; font-weight:800; color:#7E22CE;">Arequipa / Cusco</div>
+                        <div class="kpi-spec-sub">Mayor flujo de mercadería</div>
+                    </div>
+                </div>
+
+                <!-- BARRA DE CONTROL Y REGISTRO DE ENVÍOS -->
+                <div class="eres-table-card">
+                    <div class="eres-table-card-header" style="flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <span style="font-weight:800; font-size:14.5px; color:var(--text-heading);">Despachos a Provincias &amp; Guías de Carga</span>
+                            <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Shalom Empresarial, Marvisur, Flores Carga y agencias aliadas</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <div class="eres-search-pill" style="min-width:220px;">
+                                <input type="text" id="busquedaEnviosProv" placeholder="Buscar por cliente, ciudad o clave..." oninput="filtrarTablaEnviosProvincias()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            </div>
+                            <select id="filtroProvAgencia" style="padding:7px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px; background:#fff;" onchange="filtrarTablaEnviosProvincias()">
+                                <option value="">Todas las agencias</option>
+                                <option value="Shalom">Shalom Carga</option>
+                                <option value="Marvisur">Marvisur</option>
+                                <option value="Flores">Flores Carga</option>
+                                <option value="Movil">Móvil Bus</option>
+                                <option value="Olva">Olva Courier</option>
+                            </select>
+                            <button type="button" class="btn btn-yellow-hero" style="font-size:12.5px; height:36px; padding:0 14px;" onclick="abrirModalNuevoEnvioProv()">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                                <span>Nuevo Envío Provincia</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>N° Despacho</th>
+                                    <th>Fecha</th>
+                                    <th>Consignatario / Destinatario</th>
+                                    <th>DNI / RUC &amp; Teléfono</th>
+                                    <th>Agencia &amp; Ciudad Destino</th>
+                                    <th>Clave / Guía Agencia</th>
+                                    <th>Bultos</th>
+                                    <th>Flete</th>
+                                    <th>Estado</th>
+                                    <th style="text-align:right;">Rótulo de Caja</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaEnviosProvinciasTbody">
+                                <tr><td colspan="10" style="text-align:center; padding:30px; color:var(--text-muted);">Cargando envíos a provincia...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 5: SUBMÓDULO ARQUEO & CIERRE DE CAJA DIARIO (TURNOS POS) -->
+            <div id="vistaCierreCaja" style="display:none;">
+                <!-- KPI STRIP CIERRE DE CAJA -->
+                <div class="kpi-editorial-strip" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px;">
+                    <div class="kpi-spec-item" style="border-left: 4px solid #D97706;">
+                        <div class="kpi-spec-label">Estado del Turno</div>
+                        <div class="kpi-spec-value" id="kpiCajaEstado" style="color:#D97706; font-size:18px;">Consultando...</div>
+                        <div class="kpi-spec-sub" id="kpiCajaTurnoCodigo">Turno actual</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Ventas en Efectivo</div>
+                        <div class="kpi-spec-value" id="kpiCajaEfectivoVentas" style="color:#059669;">S/ 0.00</div>
+                        <div class="kpi-spec-sub">Dinero ingresado por mostrador</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Ventas Digitales / Tarjeta</div>
+                        <div class="kpi-spec-value" id="kpiCajaDigitalVentas" style="color:#2563EB;">S/ 0.00</div>
+                        <div class="kpi-spec-sub">Yape, Plin, Transferencias BCP</div>
+                    </div>
+
+                    <div class="kpi-spec-item">
+                        <div class="kpi-spec-label">Efectivo Esperado en Caja</div>
+                        <div class="kpi-spec-value" id="kpiCajaEfectivoEsperado" style="font-weight:900; color:#0F172A;">S/ 0.00</div>
+                        <div class="kpi-spec-sub">Fondo inicial + Ventas - Egresos</div>
+                    </div>
+                </div>
+
+                <!-- PANEL 1: CUANDO NO HAY TURNO ABIERTO (APERTURA) -->
+                <div id="cajaPanelSinTurno" class="panel-card" style="display:none; padding:24px; max-width:540px; margin:0 auto 24px auto; text-align:center;">
+                    <div style="width:64px; height:64px; background:#FEF3C7; color:#D97706; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 14px auto;">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="wallet" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>
+                    </div>
+                    <div style="font-weight:800; font-size:16px; color:var(--text-heading); margin-bottom:6px;">No hay un turno de caja abierto</div>
+                    <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:20px;">
+                        Para iniciar las ventas del día y registrar salidas en efectivo, abre un turno de caja indicando el fondo inicial de sencillo.
+                    </div>
+
+                    <form id="formAperturaCaja" onsubmit="ejecutarAperturaCaja(event)" style="text-align:left;">
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Sede Comercial / Punto de Venta *</label>
+                            <select id="aperturaSedeSelect" required style="width:100%; padding:10px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:13px; background:#fff; font-weight:600;">
+                                <option value="Tienda Jr. Cusco (Mesa Redonda)">Tienda Jr. Cusco 626 (Mesa Redonda)</option>
+                                <option value="Tienda Jr. Andahuaylas (Barrios Altos)">Tienda Jr. Andahuaylas 284 (Barrios Altos)</option>
+                                <option value="Almacén Central (Breña)">Almacén Central (Breña)</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom:20px;">
+                            <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Fondo Inicial de Sencillo (Efectivo S/) *</label>
+                            <input type="number" step="0.10" min="0" id="aperturaMontoInicial" value="100.00" required style="width:100%; padding:10px 12px; border:1.5px solid #0F172A; border-radius:var(--radius-md); font-family:var(--font-mono); font-size:16px; font-weight:800; outline:none;">
+                            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Monto físico en monedas y billetes entregado al cajero al inicio del turno.</div>
+                        </div>
+                        <button type="submit" class="btn btn-yellow-hero" style="width:100%; padding:12px 0; font-size:14px; justify-content:center;">
+                            Abrir Turno de Caja POS
+                        </button>
+                    </form>
+                </div>
+
+                <!-- PANEL 2: CUANDO HAY UN TURNO ACTIVO (ARQUEO Y CIERRE) -->
+                <div id="cajaPanelConTurno" style="display:none; grid-template-columns: 1fr 380px; gap:20px; align-items:flex-start; margin-bottom:24px;">
+                    <!-- COLUMNA IZQUIERDA: RESUMEN DE VENTAS Y CAJA CHICA -->
+                    <div>
+                        <!-- FICHA DEL TURNO ACTIVO -->
+                        <div class="panel-card" style="padding:18px 20px; margin-bottom:16px; border-left:4px solid #10B981;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                                <div>
+                                    <span style="font-family:var(--font-mono); font-weight:800; font-size:14px; color:#059669;" id="cajaActivaCodigo">TUR-2026-0001</span>
+                                    <span style="background:#ECFDF5; color:#047857; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-left:8px;">TURNO ABIERTO</span>
+                                </div>
+                                <span style="font-size:12px; color:var(--text-muted);" id="cajaActivaFecha">Apertura: 28/09/2026 08:30 AM</span>
+                            </div>
+                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; font-size:12px;">
+                                <div><span style="color:#64748B;">Cajero:</span> <strong id="cajaActivaUsuario">Admin</strong></div>
+                                <div><span style="color:#64748B;">Sede:</span> <strong id="cajaActivaSede">Mesa Redonda</strong></div>
+                                <div><span style="color:#64748B;">Fondo Inicial:</span> <strong id="cajaActivaFondo" style="font-family:var(--font-mono);">S/ 100.00</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- DESGLOSE POR MEDIOS DE PAGO -->
+                        <div class="panel-card" style="padding:18px 20px; margin-bottom:16px;">
+                            <div style="font-weight:800; font-size:13.5px; color:var(--text-heading); margin-bottom:14px;">
+                                 Desglose de Ventas del Turno por Medio de Pago
+                            </div>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                                <div style="background:#F8FAFC; border:1px solid var(--border-card); border-radius:8px; padding:12px;">
+                                    <div style="font-size:11.5px; color:#64748B;"> Ventas en Efectivo (Mostrador):</div>
+                                    <div style="font-size:18px; font-weight:900; font-family:var(--font-mono); color:#0F172A; margin-top:2px;" id="cajaDesgloseEfectivo">S/ 0.00</div>
+                                </div>
+                                <div style="background:#F8FAFC; border:1px solid var(--border-card); border-radius:8px; padding:12px;">
+                                    <div style="font-size:11.5px; color:#64748B;"> Yape / Plin (Billeteras Digitales):</div>
+                                    <div style="font-size:18px; font-weight:900; font-family:var(--font-mono); color:#7E22CE; margin-top:2px;" id="cajaDesgloseYape">S/ 0.00</div>
+                                </div>
+                                <div style="background:#F8FAFC; border:1px solid var(--border-card); border-radius:8px; padding:12px;">
+                                    <div style="font-size:11.5px; color:#64748B;"> Tarjetas (POS Niubiz/Izipay):</div>
+                                    <div style="font-size:18px; font-weight:900; font-family:var(--font-mono); color:#2563EB; margin-top:2px;" id="cajaDesgloseTarjeta">S/ 0.00</div>
+                                </div>
+                                <div style="background:#F8FAFC; border:1px solid var(--border-card); border-radius:8px; padding:12px;">
+                                    <div style="font-size:11.5px; color:#64748B;"> Transferencias BCP / Interbank:</div>
+                                    <div style="font-size:18px; font-weight:900; font-family:var(--font-mono); color:#D97706; margin-top:2px;" id="cajaDesgloseTransf">S/ 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MOVIMIENTOS DE CAJA CHICA (INGRESOS / EGRESOS) -->
+                        <div class="panel-card" style="padding:18px 20px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                                <div style="font-weight:800; font-size:13.5px; color:var(--text-heading);">
+                                     Movimientos de Caja Chica (Gastos &amp; Ingresos Menores)
+                                </div>
+                                <button type="button" class="btn btn-outline" style="font-size:11.5px; padding:4px 10px;" onclick="abrirModalMovimientoCaja()">
+                                    + Registrar Gasto / Ingreso
+                                </button>
+                            </div>
+                            <div style="max-height:160px; overflow-y:auto;">
+                                <table class="custom-table" style="font-size:12px;">
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Motivo / Concepto</th>
+                                            <th>Ref.</th>
+                                            <th style="text-align:right;">Monto (S/)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cajaMovimientosTbody">
+                                        <tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:16px;">Sin gastos ni ingresos menores en este turno.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: FORMULARIO DE ARQUEO Y CIERRE DEFINITIVO -->
+                    <div class="panel-card" style="padding:20px; position:sticky; top:80px; border:1.5px solid #0F172A;">
+                        <div style="font-weight:800; font-size:15px; color:var(--text-heading); margin-bottom:4px;">
+                             Arqueo y Cierre del Turno
+                        </div>
+                        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:16px;">
+                            Ingresa el conteo físico de dinero en efectivo que tienes en gaveta.
+                        </div>
+
+                        <div style="background:#F8FAFC; border:1px solid var(--border-card); border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:12px;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#64748B;">
+                                <span>Fondo Inicial:</span>
+                                <strong style="font-family:var(--font-mono);" id="arqFondoInicial">S/ 0.00</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#059669;">
+                                <span>+ Ventas Efectivo:</span>
+                                <strong style="font-family:var(--font-mono);" id="arqVentasEfectivo">+S/ 0.00</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#DC2626;">
+                                <span>- Egresos Caja Chica:</span>
+                                <strong style="font-family:var(--font-mono);" id="arqEgresosCaja">-S/ 0.00</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding-top:6px; border-top:1px solid #CBD5E1; font-weight:800; color:#0F172A; font-size:13px;">
+                                <span>Efectivo Esperado:</span>
+                                <strong style="font-family:var(--font-mono); font-size:14px;" id="arqEfectivoEsperado">S/ 0.00</strong>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:12px; font-weight:800; color:var(--text-heading); margin-bottom:4px;">
+                                Total Efectivo Físico Contado (S/) *
+                            </label>
+                            <input type="number" step="0.10" min="0" id="arqEfectivoContado" placeholder="0.00" oninput="calcularDiferenciaArqueoCaja()" style="width:100%; padding:10px 12px; border:2px solid #0284C7; border-radius:var(--radius-md); font-family:var(--font-mono); font-size:18px; font-weight:900; outline:none; text-align:right;">
+                        </div>
+
+                        <!-- RESULTADO DEL CUADRE (DIFERENCIA) -->
+                        <div id="boxDiferenciaArqueo" style="padding:10px 12px; border-radius:8px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; font-size:12px; background:#F1F5F9;">
+                            <span style="font-weight:700;" id="labelDiferenciaArqueo">Diferencia:</span>
+                            <strong style="font-family:var(--font-mono); font-size:14px; font-weight:900;" id="montoDiferenciaArqueo">S/ 0.00</strong>
+                        </div>
+
+                        <div style="margin-bottom:16px;">
+                            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Observaciones del Cierre (Opcional):</label>
+                            <textarea id="arqObservaciones" rows="2" placeholder="Ej: Cuadre exacto conforme / Sencillo en monedas de S/ 2" style="width:100%; padding:8px 10px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12px; font-family:var(--font-main); outline:none; resize:none;"></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-yellow-hero" style="width:100%; padding:12px 0; font-size:13.5px; justify-content:center;" onclick="ejecutarCierreDeCaja()">
+                             Cerrar y Generar Acta de Cierre
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLA HISTORIAL DE TURNOS DE CAJA ANTERIORES -->
+                <div class="eres-table-card">
+                    <div class="eres-table-card-header">
+                        <div>
+                            <span style="font-weight:800; font-size:14.5px; color:var(--text-heading);">Historial de Turnos de Caja &amp; Arqueos Anteriores</span>
+                            <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Auditoría de cierres y recaudaciones</span>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Código Turno</th>
+                                    <th>Apertura</th>
+                                    <th>Cierre</th>
+                                    <th>Cajero / Sede</th>
+                                    <th>Fondo Inicial</th>
+                                    <th>Efectivo Esperado</th>
+                                    <th>Efectivo Contado</th>
+                                    <th>Diferencia</th>
+                                    <th>Estado</th>
+                                    <th style="text-align:right;">Ticket Cierre</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaHistorialCajasTbody">
+                                <tr><td colspan="10" style="text-align:center; padding:30px; color:var(--text-muted);">Cargando historial de turnos...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- MODAL NUEVO ENVÍO A PROVINCIA -->
+<div id="modalNuevoEnvioProv" class="modal-backdrop" style="display:none; align-items:center; justify-content:center;">
+    <div class="modal-dialog" style="max-width:540px; width:95%;">
+        <div class="modal-dialog-header">
+            <div class="modal-dialog-title">Registrar Despacho a Provincia</div>
+            <button type="button" onclick="cerrarModalNuevoEnvioProv()" style="background:none; border:none; font-size:22px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <form id="formNuevoEnvioProv" onsubmit="guardarNuevoEnvioProvincia(event)">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">N° Nota de Salida / Venta</label>
+                        <input type="text" id="provVentaId" placeholder="Ej: #NS-0042 o Venta POS" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-mono); font-size:12.5px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Agencia de Carga *</label>
+                        <select id="provAgencia" required style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px; background:#fff; font-weight:700;">
+                            <option value="Shalom Carga">Shalom Carga (Empresarial)</option>
+                            <option value="Marvisur Carga">Marvisur Carga</option>
+                            <option value="Flores Carga">Flores Carga</option>
+                            <option value="Móvil Bus">Móvil Bus / Cargo</option>
+                            <option value="Expreso Ancash">Expreso Ancash</option>
+                            <option value="Olva Courier">Olva Courier</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Destinatario / Consignatario *</label>
+                        <input type="text" id="provDestinatario" required placeholder="Nombre completo o Empresa" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">DNI / RUC *</label>
+                        <input type="text" id="provDocumento" required placeholder="Ej: 44892104" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-mono); font-size:12.5px;">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Ciudad &amp; Agencia Destino *</label>
+                        <input type="text" id="provCiudad" required placeholder="Ej: Arequipa - Agencia Parque Industrial" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Celular de Contacto *</label>
+                        <input type="text" id="provCelular" required placeholder="Ej: 994 821 034" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-mono); font-size:12.5px;">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Bultos (Cajas) *</label>
+                        <input type="number" min="1" id="provBultos" value="1" required style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-weight:700; font-size:12.5px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Clave / Rastreo</label>
+                        <input type="text" id="provClaveRastreo" placeholder="Ej: SH-89210" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-mono); font-size:12.5px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Modalidad Flete</label>
+                        <select id="provTipoFlete" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px; background:#fff;">
+                            <option value="PAGO EN DESTINO">Pago en Destino</option>
+                            <option value="PAGADO EN ORIGEN">Pagado en Origen</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalNuevoEnvioProv()">Cancelar</button>
+                    <button type="submit" class="btn btn-yellow-hero" style="flex:1; justify-content:center;">Guardar y Generar Rótulo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL REGISTRAR MOVIMIENTO CAJA CHICA -->
+<div id="modalMovimientoCaja" class="modal-backdrop" style="display:none; align-items:center; justify-content:center;">
+    <div class="modal-dialog" style="max-width:440px; width:95%;">
+        <div class="modal-dialog-header">
+            <div class="modal-dialog-title">Registrar Gasto / Ingreso de Caja Chica</div>
+            <button type="button" onclick="cerrarModalMovimientoCaja()" style="background:none; border:none; font-size:22px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <form id="formMovimientoCaja" onsubmit="ejecutarGuardarMovimientoCaja(event)">
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Tipo de Movimiento *</label>
+                    <select id="movTipo" required style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:13px; font-weight:700;">
+                        <option value="EGRESO">Egreso / Gasto Menor (Resta a la caja)</option>
+                        <option value="INGRESO">Ingreso Adicional de Efectivo (Suma a la caja)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Monto en Soles (S/) *</label>
+                    <input type="number" step="0.10" min="0.10" id="movMonto" required placeholder="0.00" style="width:100%; padding:8px 12px; border:1.5px solid #0F172A; border-radius:var(--radius-md); font-family:var(--font-mono); font-size:16px; font-weight:800;">
+                </div>
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Motivo / Concepto del Gasto *</label>
+                    <input type="text" id="movMotivo" required placeholder="Ej: Compra de cinta de embalaje, pasaje de entrega" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px;">
+                </div>
+                <div style="margin-bottom:18px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">N° Comprobante / Recibo Ref. (Opcional)</label>
+                    <input type="text" id="movRef" placeholder="Ej: Bol-0012 o Recibo N° 45" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px;">
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalMovimientoCaja()">Cancelar</button>
+                    <button type="submit" class="btn btn-yellow-hero" style="flex:1; justify-content:center;">Registrar Movimiento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TICKET TÉRMICO 80MM (PUNTO DE VENTA / SALIDA) -->
+<div id="modalTicket" class="modal-backdrop" style="display:none; align-items:center; justify-content:center;">
+    <div class="modal-dialog" style="max-width:440px; width:95%; background:#FFFFFF; border-radius:12px; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden;">
+        <div class="modal-dialog-header no-print" style="background:#161B30; color:#FFFFFF; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-weight:700; font-size:13.5px; display:flex; align-items:center; gap:8px;">
+                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                <span>Ticket Térmico POS 80mm</span>
+            </div>
+            <button type="button" onclick="cerrarTicket()" style="background:none; border:none; font-size:22px; color:#94A3B8; cursor:pointer; line-height:1;">&times;</button>
+        </div>
+        
+        <div class="modal-dialog-body" style="padding:16px; background:#F8FAFC; max-height:80vh; overflow-y:auto;">
+            <!-- LIENZO DE PAPEL TÉRMICO 80MM -->
+            <div id="ticketTermico80mm" class="receipt-paper">
+                <!-- ENCABEZADO CORPORATIVO -->
+                <div style="text-align:center;">
+                    <div style="font-weight:900; font-size:14.5px; color:#000000; letter-spacing:0.5px;">D'TALLES IMPORT S.A.C.</div>
+                    <div style="font-weight:800; font-size:11.5px; margin-top:2px;">R.U.C. N° 20602278043</div>
+                    <div style="font-size:10px; color:#333; margin-top:3px; line-height:1.25;">
+                        SEDE CENTRAL: Av. España 782 Dpto 701, Breña<br>
+                        TIENDA: Jr. Cusco 626 Int. E38, Mesa Redonda<br>
+                        TIENDA: Jr. Andahuaylas 284, Barrios Altos<br>
+                        TELF: (01) 428-1920 / 994 821 034
+                    </div>
+                </div>
+
+                <div class="receipt-divider-double"></div>
+
+                <!-- TIPO DE DOCUMENTO Y NÚMERO -->
+                <div style="text-align:center;">
+                    <div style="font-weight:900; font-size:12.5px; letter-spacing:0.5px;" id="tckTituloDoc">BOLETA DE VENTA ELECTRÓNICA</div>
+                    <div style="font-weight:900; font-size:14px; color:#000;" id="tckNumero">B001 - 000042</div>
+                </div>
+
+                <div class="receipt-divider"></div>
+
+                <!-- DATOS DEL CLIENTE Y CAJA -->
+                <div style="font-size:10.5px; line-height:1.4;">
+                    <div><strong>FECHA EMISIÓN:</strong> <span id="tckFecha">13/09/2026 15:30</span></div>
+                    <div><strong>CAJERO / EMISOR:</strong> <span id="tckCajero">Admin General</span></div>
+                    <div><strong>CLIENTE:</strong> <span id="tckCliente">Cliente Mostrador</span></div>
+                    <div><strong>FORMA DE PAGO:</strong> <span id="tckPago">EFECTIVO</span></div>
+                    <div><strong>MONEDA:</strong> SOLES (PEN)</div>
+                </div>
+
+                <div class="receipt-divider"></div>
+
+                <!-- CABECERA DE ARTÍCULOS -->
+                <div style="display:grid; grid-template-columns: 28px 1fr 50px 58px; font-weight:800; font-size:10px; text-transform:uppercase; padding-bottom:3px;">
+                    <span>Cant</span>
+                    <span>Descripción</span>
+                    <span style="text-align:right;">P.Unit</span>
+                    <span style="text-align:right;">Total</span>
+                </div>
+                <div class="receipt-divider" style="margin:2px 0 6px 0;"></div>
+
+                <!-- LISTA DE ARTÍCULOS -->
+                <div id="tckItems" style="font-size:10.5px; line-height:1.35;"></div>
+
+                <div class="receipt-divider"></div>
+
+                <!-- TOTALES Y DESGLOSE IGV -->
+                <div style="font-size:11px; line-height:1.45;">
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>OP. GRAVADA:</span>
+                        <span id="tckOpGravada">S/ 0.00</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>I.G.V. (18%):</span>
+                        <span id="tckIgv">S/ 0.00</span>
+                    </div>
+                    <div class="receipt-divider" style="margin:4px 0;"></div>
+                    <div style="display:flex; justify-content:space-between; font-weight:900; font-size:13.5px; color:#000;">
+                        <span>IMPORTE TOTAL:</span>
+                        <span id="tckTotal">S/ 0.00</span>
+                    </div>
+                </div>
+
+                <div class="receipt-divider"></div>
+
+                <!-- PAGO Y VUELTO -->
+                <div style="font-size:10.5px; line-height:1.4;" id="tckPagoDetalle">
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>IMPORTE RECIBIDO:</span>
+                        <span id="tckImporteRecibido">S/ 0.00</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-weight:700;">
+                        <span>VUELTO:</span>
+                        <span id="tckVuelto">S/ 0.00</span>
+                    </div>
+                </div>
+
+                <div class="receipt-divider-double"></div>
+
+                <!-- PIE SUNAT / CÓDIGO QR -->
+                <div style="text-align:center; font-size:9.5px; line-height:1.3; color:#333;">
+                    <div style="margin:8px auto; width:80px; height:80px; background:#FFF; border:1px solid #000; padding:4px; display:flex; align-items:center; justify-content:center;">
+                        <!-- QR SVG SIMULADO -->
+                        <svg data-dt-keep="true" viewBox="0 0 100 100" width="72" height="72" fill="#000">
+                            <rect x="0" y="0" width="30" height="30" fill="#000"/>
+                            <rect x="5" y="5" width="20" height="20" fill="#fff"/>
+                            <rect x="10" y="10" width="10" height="10" fill="#000"/>
+                            <rect x="70" y="0" width="30" height="30" fill="#000"/>
+                            <rect x="75" y="5" width="20" height="20" fill="#fff"/>
+                            <rect x="80" y="10" width="10" height="10" fill="#000"/>
+                            <rect x="0" y="70" width="30" height="30" fill="#000"/>
+                            <rect x="5" y="75" width="20" height="20" fill="#fff"/>
+                            <rect x="10" y="80" width="10" height="10" fill="#000"/>
+                            <rect x="40" y="10" width="10" height="30" fill="#000"/>
+                            <rect x="55" y="20" width="10" height="20" fill="#000"/>
+                            <rect x="40" y="55" width="20" height="10" fill="#000"/>
+                            <rect x="40" y="70" width="10" height="20" fill="#000"/>
+                            <rect x="70" y="45" width="25" height="10" fill="#000"/>
+                            <rect x="65" y="65" width="10" height="25" fill="#000"/>
+                            <rect x="85" y="75" width="15" height="15" fill="#000"/>
+                        </svg>
+                    </div>
+                    <div style="font-weight:700;">Código Hash: e4a8c991b52f7810</div>
+                    <div style="margin-top:2px;">Representación impresa del Comprobante Electrónico</div>
+                    <div style="font-weight:800; margin-top:4px;">¡GRACIAS POR SU PREFERENCIA!</div>
+                    <div>Conserve su ticket para cambios dentro de los 7 días.</div>
+                </div>
+            </div>
+
+            <!-- BOTONERA DE ACCIONES DE IMPRESIÓN (DISEÑO LIMPIO Y ORDENADO) -->
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;" class="no-print">
+                <!-- ACCIÓN PRINCIPAL: IMPRIMIR TICKET -->
+                <button type="button" class="btn btn-gold" style="width:100%; padding:11px 0; font-size:13.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:8px;" onclick="imprimirTicketTermico80mm()">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                    <span>Imprimir Ticket Térmico 80mm</span>
+                </button>
+
+                <!-- ACCIÓN LOGÍSTICA: DESPACHAR POR SHALOM (DISEÑO CORPORATIVO) -->
+                <button type="button" class="btn" style="width:100%; padding:10px 0; font-size:13px; font-weight:800; color:#FFFFFF; background:#0F172A; border:1.5px solid #1E293B; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; transition:all 0.15s ease;" onmouseover="this.style.background='#1E293B'" onmouseout="this.style.background='#0F172A'" onclick="despacharVentaPorShalom()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+                    <span>Despachar por Shalom (Provincia)</span>
+                </button>
+
+                <!-- ACCIONES SECUNDARIAS (FILA 2 BOTONES) -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <button type="button" class="btn btn-outline" style="padding:9px 0; font-size:12px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:8px;" onclick="imprimirFacturaBoletaSUNAT()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="receipt-text" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M13 16H8" /></svg>
+                        <span>Comprobante A4</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" style="padding:9px 0; font-size:12px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:8px;" onclick="nuevaVentaRapida()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                        <span>Nueva Venta</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let catalogo = [];
+let carrito = {};
+let historialVentasCache = [];
+
+function cambiarPestana(pestana) {
+    const btnNueva = document.getElementById('tabNuevaSalida');
+    const btnHist = document.getElementById('tabHistorialSalidas');
+    const btnRent = document.getElementById('tabRentabilidad');
+    const btnProv = document.getElementById('tabEnviosProvincias');
+    const btnCaja = document.getElementById('tabCierreCaja');
+
+    const vNueva = document.getElementById('vistaNuevaSalida');
+    const vHist = document.getElementById('vistaHistorialSalidas');
+    const vRent = document.getElementById('vistaRentabilidad');
+    const vProv = document.getElementById('vistaEnviosProvincias');
+    const vCaja = document.getElementById('vistaCierreCaja');
+
+    [btnNueva, btnHist, btnRent, btnProv, btnCaja].forEach(b => b?.classList.remove('active'));
+    [vNueva, vHist, vRent, vProv, vCaja].forEach(v => { if (v) v.style.display = 'none'; });
+
+    if (pestana === 'nueva') {
+        btnNueva?.classList.add('active');
+        if (vNueva) vNueva.style.display = 'grid';
+    } else if (pestana === 'historial') {
+        btnHist?.classList.add('active');
+        if (vHist) vHist.style.display = 'block';
+        cargarHistorialSalidas();
+    } else if (pestana === 'rentabilidad') {
+        btnRent?.classList.add('active');
+        if (vRent) vRent.style.display = 'block';
+        cargarCategoriasRentabilidad();
+        cargarReporteRentabilidad();
+    } else if (pestana === 'provincias') {
+        btnProv?.classList.add('active');
+        if (vProv) vProv.style.display = 'block';
+        cargarEnviosProvincias();
+    } else if (pestana === 'caja') {
+        btnCaja?.classList.add('active');
+        if (vCaja) vCaja.style.display = 'block';
+        cargarEstadoCaja();
+    }
+}
+
+async function cargarCatalogo() {
+    try {
+        const res = await fetch('/api/productos');
+        catalogo = await res.json();
+        renderCatalogo(catalogo);
+    } catch (e) {
+        console.error(e);
+        mostrarToast('Error al cargar catálogo.', 'error');
+    }
+}
+
+// CONFIGURACIÓN DE CUPONES PROMOCIONALES VÁLIDOS (Sincronizado con Módulo Cupones)
+const CUPONES_SISTEMA = {
+    'CASERO2026': { tipo: 'porcentaje', valor: 15, label: '15% Descuento Casero Frecuente', estado: 'Activo' },
+    'BIENVENIDA': { tipo: 'fijo', valor: 20, min: 50, label: 'S/ 20 Cupón Bienvenida (Mín S/50)', estado: 'Activo' },
+    'DTALLES10': { tipo: 'porcentaje', valor: 10, label: '10% Campaña D\'Talles', estado: 'Activo' },
+    'MAYORISTA50': { tipo: 'fijo', valor: 50, min: 300, label: 'S/ 50 Desc. Mayorista (Min S/300)', estado: 'Activo' },
+    'PROVINCIA5': { tipo: 'porcentaje', valor: 5, label: '5% Bono Provincias Shalom', estado: 'Activo' }
+};
+let cuponActivo = null;
+
+function buscarCupon(codigoBuscado) {
+    const cod = (codigoBuscado || '').trim().toUpperCase();
+    if (!cod) return null;
+
+    // 1. Revisar cupones guardados dinámicamente en localStorage (desde cupones.html)
+    try {
+        const raw = localStorage.getItem('dtalles_cupones');
+        if (raw) {
+            const list = JSON.parse(raw);
+            if (Array.isArray(list)) {
+                const found = list.find(c => c.codigo && c.codigo.toUpperCase() === cod);
+                if (found) {
+                    const tipoNormalizado = (found.tipo || 'porcentaje').toLowerCase().includes('porc') ? 'porcentaje' : 'fijo';
+                    return {
+                        codigo: found.codigo.toUpperCase(),
+                        tipo: tipoNormalizado,
+                        valor: Number(found.valor || 0),
+                        min: Number(found.min || 0),
+                        estado: found.estado || 'Activo',
+                        label: found.label || (tipoNormalizado === 'porcentaje' ? `${found.valor}% Descuento Promocional` : `S/ ${Number(found.valor).toFixed(2)} Descuento Promocional`)
+                    };
+                }
+            }
+        }
+    } catch (e) {
+        console.warn('Error leyendo cupones de localStorage:', e);
+    }
+
+    // 2. Si no está en localStorage o este está vacío, usar cupones predeterminados
+    if (CUPONES_SISTEMA[cod]) {
+        return {
+            codigo: cod,
+            ...CUPONES_SISTEMA[cod]
+        };
+    }
+
+    return null;
+}
+
+function calcularPrecioItem(basePrecio, cantidad) {
+    const pLista = Number(basePrecio);
+    let pUnit = pLista;
+    let escala = 'retail';
+    let badgeHtml = '<span class="badge-escala-retail">1-5u Regular</span>';
+
+    if (cantidad >= 12) {
+        pUnit = Math.round(pLista * 0.70 * 100) / 100; // -30%
+        escala = 'docena';
+        badgeHtml = '<span class="badge-escala-docena"> 12u+ Docena (-30%)</span>';
+    } else if (cantidad >= 6) {
+        pUnit = Math.round(pLista * 0.85 * 100) / 100; // -15%
+        escala = 'media';
+        badgeHtml = '<span class="badge-escala-media"> 6u+ Media (-15%)</span>';
+    }
+
+    return {
+        precioUnitario: pUnit,
+        precioLista: pLista,
+        escala,
+        badgeHtml,
+        ahorroUnitario: Math.max(0, pLista - pUnit)
+    };
+}
+
+function renderCatalogo(prods) {
+    const container = document.getElementById('listaProductos');
+    if (prods.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:13px; grid-column:1/-1; text-align:center; padding:30px 0;">No se encontraron artículos.</p>';
+        return;
+    }
+
+    container.innerHTML = prods.map(p => {
+        const fotoUrl = obtenerFotoProducto(p.codigo, p.categoria_nombre);
+        const agotado = Number(p.stock) <= 0;
+        const p6 = (p.precio * 0.85).toFixed(2);
+        const p12 = (p.precio * 0.70).toFixed(2);
+        const stockBajo = Number(p.stock) <= Number(p.stock_minimo || 5);
+
+        const badgeDescuento = `
+            <span class="pos-card-badge-discount media">-15% x6u</span>
+            <span class="pos-card-badge-discount" style="top:38px;">-30% x12u</span>
+        `;
+
+        return `
+            <div class="pos-card-product" style="${agotado ? 'opacity:0.55; filter:grayscale(0.5);' : ''}" onclick="${agotado ? '' : `agregarAlCarrito(${p.id})`}">
+                <!-- Imagen -->
+                <div class="pos-card-img-wrap">
+                    <img src="${fotoUrl}" alt="${p.nombre}" onerror="this.onerror=null; this.src='img/Logo_detalles_import.png';">
+                    ${!agotado ? badgeDescuento : `<span class="pos-card-badge-agotado">SIN STOCK</span>`}
+                </div>
+
+                <!-- Cuerpo -->
+                <div class="pos-card-body">
+                    <span class="pos-card-sku">${p.codigo}</span>
+                    <div class="pos-card-nombre">${p.nombre}</div>
+                    <!-- Escalas de precio -->
+                    <div class="pos-price-scales">
+                        <span class="pos-price-scale-pill media">6u+ S/${p6}</span>
+                        <span class="pos-price-scale-pill docena">12u+ S/${p12}</span>
+                    </div>
+                </div>
+
+                <!-- Footer: precio + stock -->
+                <div class="pos-card-footer">
+                    <div>
+                        <div class="pos-precio-label">Precio unit.</div>
+                        <div class="pos-precio-valor">${money(p.precio)}</div>
+                    </div>
+                    <div class="pos-card-stock ${stockBajo ? 'bajo' : ''}">
+                        <div style="font-size:9px; color:#94A3B8; font-weight:600;">STOCK</div>
+                        ${p.stock} und.
+                    </div>
+                </div>
+
+                <!-- Botón Agregar -->
+                <button class="pos-card-btn-agregar" ${agotado ? 'disabled' : `onclick="event.stopPropagation(); agregarAlCarrito(${p.id})"`}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    ${agotado ? 'Sin Stock' : 'Agregar'}
+                </button>
+            </div>
+        `;
+    }).join('');
+}
+
+function agregarAlCarrito(prodId) {
+    const prod = catalogo.find(p => p.id === prodId);
+    if (!prod) return;
+
+    if (!carrito[prodId]) {
+        carrito[prodId] = { ...prod, cantidad: 1 };
+    } else {
+        if (carrito[prodId].cantidad < prod.stock) {
+            carrito[prodId].cantidad += 1;
+        } else {
+            mostrarToast('Stock máximo alcanzado para este producto.', 'error');
+            return;
+        }
+    }
+    renderCarrito();
+}
+
+function modificarCantidad(prodId, delta) {
+    if (!carrito[prodId]) return;
+    const nuevaCant = carrito[prodId].cantidad + delta;
+    if (nuevaCant <= 0) {
+        delete carrito[prodId];
+    } else if (nuevaCant > carrito[prodId].stock) {
+        mostrarToast('Stock insuficiente.', 'error');
+    } else {
+        carrito[prodId].cantidad = nuevaCant;
+    }
+    renderCarrito();
+}
+
+function cambiarCantidadDirecta(prodId, valor) {
+    const cant = parseInt(valor, 10);
+    if (!carrito[prodId]) return;
+    if (isNaN(cant) || cant <= 0) {
+        delete carrito[prodId];
+    } else if (cant > carrito[prodId].stock) {
+        mostrarToast(`Stock máximo disponible: ${carrito[prodId].stock} und.`, 'error');
+        carrito[prodId].cantidad = carrito[prodId].stock;
+    } else {
+        carrito[prodId].cantidad = cant;
+    }
+    renderCarrito();
+}
+
+function aplicarCupon() {
+    const input = document.getElementById('inputCupon');
+    const msg = document.getElementById('cuponMsg');
+    if (!input || !msg) return;
+
+    const codigo = input.value.trim().toUpperCase();
+    if (!codigo) {
+        cuponActivo = null;
+        msg.style.display = 'none';
+        renderCarrito();
+        return;
+    }
+
+    const c = buscarCupon(codigo);
+    if (!c) {
+        msg.style.display = 'block';
+        msg.style.color = '#EF4444';
+        msg.innerHTML = `✕ Cupón <strong>"${codigo}"</strong> no encontrado o inexistente.`;
+        cuponActivo = null;
+        renderCarrito();
+        return;
+    }
+
+    if (c.estado === 'Inactivo' || c.estado === 'Vencido') {
+        msg.style.display = 'block';
+        msg.style.color = '#EF4444';
+        msg.innerHTML = `✕ El cupón <strong>"${codigo}"</strong> está ${c.estado.toLowerCase()}.`;
+        cuponActivo = null;
+        renderCarrito();
+        return;
+    }
+
+    cuponActivo = c;
+    msg.style.display = 'block';
+    msg.style.color = '#059669';
+    msg.innerHTML = `✓ Cupón <strong>"${codigo}"</strong> aplicado: ${c.label} <span onclick="removerCupon()" style="cursor:pointer; color:#EF4444; font-weight:700; margin-left:6px; font-size:11px;" title="Quitar cupón">[✕ Quitar]</span>`;
+    renderCarrito();
+    if (typeof mostrarToast === 'function') {
+        mostrarToast(`Cupón "${codigo}" aplicado correctamente`, 'success');
+    }
+}
+
+function removerCupon() {
+    cuponActivo = null;
+    const input = document.getElementById('inputCupon');
+    const msg = document.getElementById('cuponMsg');
+    if (input) input.value = '';
+    if (msg) msg.style.display = 'none';
+    renderCarrito();
+}
+
+function renderCarrito() {
+    const container = document.getElementById('carritoItems');
+    const items = Object.values(carrito);
+    const desgloseBox = document.getElementById('desgloseAhorroBox');
+    const bannerTotal = document.getElementById('bannerAhorroTotal');
+    const badgeTarifa = document.getElementById('badgeTarifaDesc');
+
+    // Tarifa seleccionada
+    const tarifaSelect = document.getElementById('tarifaCliente');
+    const tarifaPorcentaje = Number(tarifaSelect?.value || 0);
+    if (badgeTarifa) {
+        badgeTarifa.textContent = tarifaPorcentaje > 0 ? `-${tarifaPorcentaje}% Descuento Activo` : 'Tarifa Estándar';
+    }
+
+    if (items.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:24px 0; color:var(--text-subtle); font-size:12px;">Sin artículos seleccionados. Haz clic en un producto para añadirlo.</div>';
+        document.getElementById('totalVenta').textContent = 'S/ 0.00';
+        document.getElementById('btnFinalizar').disabled = true;
+        document.getElementById('cartCountBadge').textContent = '0 artículos';
+        if (desgloseBox) desgloseBox.style.display = 'none';
+        if (bannerTotal) bannerTotal.style.display = 'none';
+        return;
+    }
+
+    let subtotalBruto = 0;      // Precio de lista * cantidad
+    let subtotalEscalado = 0;   // Precio escalonado (1-5u, 6u, 12u) * cantidad
+    let totalUnidades = 0;
+
+    container.innerHTML = items.map(item => {
+        const calculo = calcularPrecioItem(item.precio, item.cantidad);
+        const subItemBruto = Number(item.precio) * item.cantidad;
+        const subItemEscalado = Number(calculo.precioUnitario) * item.cantidad;
+
+        subtotalBruto += subItemBruto;
+        subtotalEscalado += subItemEscalado;
+        totalUnidades += item.cantidad;
+
+        const hayDescuentoItem = calculo.escala !== 'retail';
+
+        return `
+            <div style="padding:8px 0; border-bottom:1px solid var(--border-card);">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
+                    <div style="flex:1; padding-right:8px;">
+                        <div style="font-weight:700; font-size:12px; color:var(--text-heading);">${item.nombre}</div>
+                        <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+                            <span style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">${item.codigo}</span>
+                            ${calculo.badgeHtml}
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-weight:800; font-size:13px; color:var(--text-heading); font-family:var(--font-mono);">${money(subItemEscalado)}</div>
+                        ${hayDescuentoItem ? `<div style="font-size:10.5px; color:var(--text-muted); text-decoration:line-through; font-family:var(--font-mono);">${money(subItemBruto)}</div>` : ''}
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="font-size:11px; color:var(--text-muted);">
+                        P.Unit: <strong style="font-family:var(--font-mono); color:${hayDescuentoItem ? '#059669' : 'var(--text-heading)'};">${money(calculo.precioUnitario)}</strong>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <button type="button" onclick="modificarCantidad(${item.id}, -1)" style="width:24px; height:24px; border-radius:4px; border:1px solid var(--border-card); background:#fff; cursor:pointer; font-weight:700; font-size:13px; line-height:1;">-</button>
+                        <input type="number" min="1" max="${item.stock}" value="${item.cantidad}" onchange="cambiarCantidadDirecta(${item.id}, this.value)" style="width:38px; height:24px; text-align:center; font-weight:800; font-size:12px; border:1px solid var(--border-card); border-radius:4px; font-family:var(--font-mono); padding:0;">
+                        <button type="button" onclick="modificarCantidad(${item.id}, 1)" style="width:24px; height:24px; border-radius:4px; border:1px solid var(--border-card); background:#fff; cursor:pointer; font-weight:700; font-size:13px; line-height:1;">+</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    // Cálculo de Ahorros
+    const ahorroVolumen = Math.max(0, subtotalBruto - subtotalEscalado);
+    const ahorroTarifa = Math.round((subtotalEscalado * (tarifaPorcentaje / 100)) * 100) / 100;
+    const montoTrasTarifa = subtotalEscalado - ahorroTarifa;
+
+    let ahorroCupon = 0;
+    if (cuponActivo) {
+        if (cuponActivo.tipo === 'porcentaje') {
+            ahorroCupon = Math.round((montoTrasTarifa * (cuponActivo.valor / 100)) * 100) / 100;
+        } else if (cuponActivo.tipo === 'fijo') {
+            if (montoTrasTarifa >= (cuponActivo.min || 0)) {
+                ahorroCupon = Math.min(montoTrasTarifa, cuponActivo.valor);
+            } else {
+                mostrarToast(`Cupón requiere compra mínima de S/ ${cuponActivo.min}`, 'error');
+            }
+        }
+    }
+
+    const totalNeto = Math.max(0, Number((montoTrasTarifa - ahorroCupon).toFixed(2)));
+    const ahorroTotal = Number((ahorroVolumen + ahorroTarifa + ahorroCupon).toFixed(2));
+
+    // Desglose UI
+    if (desgloseBox) {
+        if (ahorroTotal > 0) {
+            desgloseBox.style.display = 'flex';
+            document.getElementById('resumenSubtotalBruto').textContent = money(subtotalBruto);
+
+            // Ahorro por Escala de Volumen
+            const rowVolumen = document.getElementById('rowAhorroVolumen');
+            if (rowVolumen) {
+                rowVolumen.style.display = ahorroVolumen > 0 ? 'flex' : 'none';
+                document.getElementById('resumenAhorroVolumen').textContent = `-${money(ahorroVolumen)}`;
+            }
+
+            // Ahorro por Tarifa Cliente
+            const rowTarifa = document.getElementById('rowAhorroTarifa');
+            if (rowTarifa) {
+                rowTarifa.style.display = ahorroTarifa > 0 ? 'flex' : 'none';
+                document.getElementById('resumenAhorroTarifa').textContent = `-${money(ahorroTarifa)}`;
+            }
+
+            // Ahorro por Cupón
+            const rowCupon = document.getElementById('rowAhorroCupon');
+            if (rowCupon) {
+                rowCupon.style.display = ahorroCupon > 0 ? 'flex' : 'none';
+                document.getElementById('resumenAhorroCupon').textContent = `-${money(ahorroCupon)}`;
+            }
+        } else {
+            desgloseBox.style.display = 'none';
+        }
+    }
+
+    // Banner Ahorro Total
+    if (bannerTotal) {
+        if (ahorroTotal > 0) {
+            bannerTotal.style.display = 'flex';
+            document.getElementById('montoAhorroTotal').textContent = money(ahorroTotal);
+        } else {
+            bannerTotal.style.display = 'none';
+        }
+    }
+
+    document.getElementById('totalVenta').textContent = money(totalNeto);
+    document.getElementById('btnFinalizar').disabled = false;
+    document.getElementById('cartCountBadge').textContent = `${totalUnidades} und.`;
+}
+
+async function finalizarSalida() {
+    const items = Object.values(carrito).map(i => {
+        const calculo = calcularPrecioItem(i.precio, i.cantidad);
+        return {
+            producto_id: i.id,
+            cantidad: i.cantidad,
+            precio_unitario: calculo.precioUnitario
+        };
+    });
+
+    const cliente = document.getElementById('cliente').value.trim();
+    const metodo_pago = document.getElementById('metodoPago').value;
+    const tarifaSelect = document.getElementById('tarifaCliente');
+    const tarifaPorcentaje = Number(tarifaSelect?.value || 0);
+
+    // Calcular montos de descuento extra aplicados (Tarifa + Cupón)
+    let subtotalEscalado = items.reduce((acc, it) => acc + (it.precio_unitario * it.cantidad), 0);
+    let ahorroTarifa = (subtotalEscalado * (tarifaPorcentaje / 100));
+    let montoTrasTarifa = subtotalEscalado - ahorroTarifa;
+    let ahorroCupon = 0;
+    if (cuponActivo) {
+        if (cuponActivo.tipo === 'porcentaje') {
+            ahorroCupon = (montoTrasTarifa * (cuponActivo.valor / 100));
+        } else if (cuponActivo.tipo === 'fijo' && montoTrasTarifa >= (cuponActivo.min || 0)) {
+            ahorroCupon = Math.min(montoTrasTarifa, cuponActivo.valor);
+        }
+    }
+    const descuento_monto = Number((ahorroTarifa + ahorroCupon).toFixed(2));
+
+    if (!cliente) {
+        alert('Por favor, ingresa el destinatario o cliente solicitante.');
+        document.getElementById('cliente').focus();
+        return;
+    }
+
+    const btn = document.getElementById('btnFinalizar');
+    btn.disabled = true;
+    btn.textContent = 'Procesando salida...';
+
+    try {
+        const res = await fetch('/api/ventas', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                cliente,
+                metodo_pago,
+                items,
+                descuento_monto
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al procesar la salida');
+
+        mostrarNotaSalidaModal(data);
+        mostrarToast('¡Salida de almacén registrada con precios mayoristas y nota generada!');
+
+        carrito = {};
+        cuponActivo = null;
+        if (document.getElementById('inputCupon')) document.getElementById('inputCupon').value = '';
+        if (document.getElementById('cuponMsg')) document.getElementById('cuponMsg').style.display = 'none';
+        renderCarrito();
+        // document.getElementById('cliente').value = ''; // Preservado para despacho
+        await cargarEstadoCaja();
+    await cargarCatalogo();
+
+    } catch (err) {
+        alert(err.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Confirmar Salida y Generar Nota';
+    }
+}
+
+let notaSalidaActualImprimible = null;
+
+function mostrarNotaSalidaModal(venta) {
+    notaSalidaActualImprimible = venta;
+    window.notaSalidaActualImprimible = venta;
+    const usuarioNombre = document.querySelector('.user-header-name')?.textContent || 'Admin General';
+
+    const esBoleta = (venta.metodo_pago || '').toLowerCase().includes('venta') || (venta.metodo_pago || '').toLowerCase().includes('mostrador') || (venta.metodo_pago || '').toLowerCase().includes('pos');
+    
+    document.getElementById('tckTituloDoc').textContent = esBoleta ? 'BOLETA DE VENTA ELECTRÓNICA' : 'NOTA DE SALIDA & DESPACHO POS';
+    document.getElementById('tckNumero').textContent = esBoleta ? `B001 - ${String(venta.id).padStart(6, '0')}` : `#NS-${String(venta.id).padStart(4, '0')}`;
+    
+    const d = new Date(venta.fecha || Date.now());
+    const fechaFormatted = d.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById('tckFecha').textContent = fechaFormatted;
+    document.getElementById('tckCajero').textContent = venta.vendedor || usuarioNombre;
+    document.getElementById('tckCliente').textContent = venta.cliente || 'CLIENTE MOSTRADOR';
+    document.getElementById('tckPago').textContent = (venta.metodo_pago || 'EFECTIVO (CONTADO)').toUpperCase();
+
+    const items = venta.items || [];
+    const itemsHtml = items.map(item => {
+        const cant = Number(item.cantidad);
+        const pu = Number(item.precio_unitario || (item.subtotal / Math.max(1, cant)));
+        const tot = Number(item.subtotal);
+        const nombreCorto = item.nombre.length > 22 ? item.nombre.substring(0, 20) + '..' : item.nombre;
+
+        return `
+            <div style="display:grid; grid-template-columns: 28px 1fr 50px 58px; margin-bottom:4px; font-family:'Courier New', Courier, monospace;">
+                <span>${cant}x</span>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${item.nombre}">${nombreCorto}</span>
+                <span style="text-align:right;">${pu.toFixed(2)}</span>
+                <span style="text-align:right; font-weight:700;">${tot.toFixed(2)}</span>
+            </div>
+        `;
+    }).join('');
+
+    document.getElementById('tckItems').innerHTML = itemsHtml;
+
+    const totalVenta = Number(venta.total || 0);
+    const opGravada = totalVenta / 1.18;
+    const igv = totalVenta - opGravada;
+
+    document.getElementById('tckOpGravada').textContent = `S/ ${opGravada.toFixed(2)}`;
+    document.getElementById('tckIgv').textContent = `S/ ${igv.toFixed(2)}`;
+    document.getElementById('tckTotal').textContent = `S/ ${totalVenta.toFixed(2)}`;
+
+    // Manejo de pago en efectivo y vuelto
+    const pagoDiv = document.getElementById('tckPagoDetalle');
+    if ((venta.metodo_pago || '').toLowerCase().includes('efectivo') || (venta.metodo_pago || '').toLowerCase().includes('mostrador')) {
+        const pagado = Math.ceil(totalVenta / 10) * 10 || totalVenta; // Ejemplo o monto exacto
+        const vuelto = pagado - totalVenta;
+        document.getElementById('tckImporteRecibido').textContent = `S/ ${pagado.toFixed(2)}`;
+        document.getElementById('tckVuelto').textContent = `S/ ${vuelto.toFixed(2)}`;
+        pagoDiv.style.display = 'block';
+    } else {
+        document.getElementById('tckImporteRecibido').textContent = `S/ ${totalVenta.toFixed(2)}`;
+        document.getElementById('tckVuelto').textContent = `S/ 0.00`;
+        pagoDiv.style.display = 'block';
+    }
+
+    document.getElementById('modalTicket').style.display = 'flex';
+}
+
+function imprimirTicketTermico80mm() {
+    window.print();
+}
+
+function nuevaVentaRapida() {
+    cerrarTicket();
+    document.getElementById('buscarProducto').value = '';
+    document.getElementById('buscarProducto').focus();
+    renderCatalogo(catalogo);
+}
+
+function imprimirFacturaBoletaSUNAT() {
+    if (!notaSalidaActualImprimible) {
+        mostrarToast('No hay nota de salida para imprimir.', 'error');
+        return;
+    }
+    const v = notaSalidaActualImprimible;
+    const usuarioNombre = document.querySelector('.user-header-name')?.textContent || 'Administrador General';
+
+    const rucDni = document.getElementById('clienteRucDni')?.value || '00000000';
+    const esFactura = rucDni.startsWith('20') && rucDni.length === 11;
+    const direccion = document.getElementById('clienteDireccion')?.value || 'LIMA - PERÚ';
+    const tipoDocStr = esFactura ? 'FACTURA ELECTRÓNICA' : 'BOLETA DE VENTA ELECTRÓNICA';
+    const serieDoc = esFactura ? 'E001' : 'EB01';
+    
+    // Formato de filas estilo Yiwu Express
+    const filas = (v.items || []).map(item => [
+        `<strong>${item.cantidad}.00</strong>`,
+        `UNIDAD`,
+        `${item.codigo || '-'}`,
+        `<strong>${item.nombre}</strong>`,
+        money(item.precio_unitario || (item.subtotal / Math.max(1, item.cantidad))).replace('S/ ', ''),
+        '0.00',
+        `<strong>${money(item.subtotal).replace('S/ ', '')}</strong>`
+    ]);
+
+    imprimirDocumentoCorporativo({
+        titulo: 'D\'TALLES IMPORT S.A.C.',
+        subtitulo: 'PROLONGACIÓN ANDAHUAYLAS 284 A.F. MIGUEL GRAU\nLA VICTORIA - LIMA - LIMA',
+        tipoDocumento: tipoDocStr,
+        codigoDoc: `${serieDoc}-${String(v.id).padStart(4, '0')}`,
+        usuarioEmisor: v.vendedor || usuarioNombre,
+        kpis: [
+            { label: 'Fecha de Emisión', val: new Date().toLocaleDateString('es-PE') },
+            { label: 'Señor(es)', val: v.cliente || 'CLIENTE MOSTRADOR VARIOS' },
+            { label: esFactura ? 'RUC' : 'DNI', val: rucDni },
+            { label: 'Dirección del Cliente', val: direccion.toUpperCase() },
+            { label: 'Tipo de Moneda', val: 'SOLES' },
+            { label: 'Observación', val: '-' },
+            { label: 'Forma de pago', val: 'Contado' },
+            { label: 'Importe Total', val: money(v.total) } // To force totalNum calculation inside common.js
+        ],
+        columnas: ['CANTIDAD', 'UNIDAD MEDIDA', 'CÓDIGO', 'DESCRIPCIÓN', 'VALOR UNITARIO', 'DESCUENTO', 'IMPORTE DE VENTA'],
+        filas: filas,
+        mostrarFirmas: false,
+        notaPie: 'Esta es una representación impresa de la ' + tipoDocStr.toLowerCase() + ', generada en el Sistema de la SUNAT. El Emisor Electrónico puede verificarla utilizando su clave SOL, el Adquirente o Usuario puede consultar su validez en SUNAT Virtual: www.sunat.gob.pe, en Opciones sin Clave SOL/ Consulta de Validez del CPE.'
+    });
+}
+
+
+    // Autocompletado inteligente de clientes en el Punto de Venta (POS)
+    const bdClientesPOS = {
+        "Bazar & Novedades Arequipa E.I.R.L.": { doc: "20492817263", ciudad: "Arequipa", tarifa: "5" },
+        "Comercial Los Andes S.A.C.": { doc: "20123456789", ciudad: "Cusco", tarifa: "10" },
+        "Distribuidora San Juan": { doc: "20987654321", ciudad: "Huancayo", tarifa: "5" },
+        "Juan Perez": { doc: "41234567", ciudad: "Lima", tarifa: "0" },
+        "karina mamani alvarez": { doc: "72316835", ciudad: "Ica", tarifa: "7" },
+        "Maria Perez C.": { doc: "45678912", ciudad: "Ica", tarifa: "7" }
+    };
+
+    document.getElementById('cliente').addEventListener('input', function(e) {
+        const val = e.target.value.trim();
+        if (bdClientesPOS[val]) {
+            const c = bdClientesPOS[val];
+            document.getElementById('clienteRucDni').value = c.doc;
+            document.getElementById('clienteDireccion').value = c.ciudad;
+            const tarifaSelect = document.getElementById('tarifaCliente');
+            if (tarifaSelect && c.tarifa !== undefined) {
+                tarifaSelect.value = c.tarifa;
+                if (typeof renderCarrito === 'function') renderCarrito();
+            }
+        }
+    });
+
+    function despacharVentaPorShalom() {
+        const v = window.notaSalidaActualImprimible || notaSalidaActualImprimible || {};
+        const cli = v.cliente || document.getElementById('cliente')?.value || 'karina mamani alvarez';
+        const doc = document.getElementById('clienteRucDni')?.value || '72316835';
+        const dir = document.getElementById('clienteDireccion')?.value || 'Ica';
+        const ref = v.id ? `#NS-${String(v.id).padStart(4, '0')}` : '#NS-0042';
+        
+        const params = new URLSearchParams({
+            cliente: cli,
+            doc: doc,
+            ciudad: dir,
+            ref: ref
+        });
+        window.location.href = `envios.html?${params.toString()}`;
+    }
+
+function cerrarTicket() {
+    document.getElementById('modalTicket').style.display = 'none';
+}
+
+async function cargarHistorialSalidas() {
+    const search = document.getElementById('busquedaSalidas')?.value || '';
+    const desde = document.getElementById('filtroHistorialDesde')?.value || '';
+    const hasta = document.getElementById('filtroHistorialHasta')?.value || '';
+
+    const params = new URLSearchParams();
+    if (search) params.append('search', search);
+    if (desde) params.append('fecha_inicio', desde);
+    if (hasta) params.append('fecha_fin', hasta);
+
+    try {
+        const res = await fetch(`/api/ventas?${params.toString()}`);
+        historialVentasCache = await res.json();
+        actualizarKpisSalidas(historialVentasCache);
+        filtrarHistorialSalidasTabla();
+    } catch (e) {
+        console.error(e);
+        mostrarToast('Error al cargar historial de notas.', 'error');
+    }
+}
+
+function limpiarFiltrosHistorial() {
+    if (document.getElementById('busquedaSalidas')) document.getElementById('busquedaSalidas').value = '';
+    if (document.getElementById('filtroHistorialDesde')) document.getElementById('filtroHistorialDesde').value = '';
+    if (document.getElementById('filtroHistorialHasta')) document.getElementById('filtroHistorialHasta').value = '';
+    cargarHistorialSalidas();
+}
+
+function actualizarKpisSalidas(ventas) {
+    document.getElementById('kpiSalidasTotal').textContent = ventas.length;
+    document.getElementById('totalSalidasBadge').textContent = `${ventas.length} notas`;
+
+    const montoTotal = ventas.reduce((acc, v) => acc + Number(v.total || 0), 0);
+    const unidades = ventas.reduce((acc, v) => {
+        const u = v.items ? v.items.reduce((s, it) => s + Number(it.cantidad || 0), 0) : 0;
+        return acc + u;
+    }, 0);
+    const avg = ventas.length > 0 ? montoTotal / ventas.length : 0;
+
+    document.getElementById('kpiUnidadesSalidas').textContent = `${unidades.toLocaleString()} und.`;
+    document.getElementById('kpiMontoSalidas').textContent = safeMoney(montoTotal);
+    document.getElementById('kpiTicketPromedio').textContent = safeMoney(avg);
+}
+
+function filtrarHistorialSalidasTabla() {
+    const q = (document.getElementById('busquedaSalidas').value || '').toLowerCase();
+    let lista = historialVentasCache;
+
+    if (q) {
+        lista = lista.filter(v => 
+            String(v.id).includes(q) ||
+            `#ns-${String(v.id).padStart(4, '0')}`.toLowerCase().includes(q) ||
+            (v.cliente || '').toLowerCase().includes(q) ||
+            (v.metodo_pago || '').toLowerCase().includes(q)
+        );
+    }
+
+    const tbody = document.getElementById('tablaHistorialSalidas');
+    if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:30px; color:var(--text-muted);">No se encontraron salidas con ese criterio.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = lista.map(v => {
+        const fecha = new Date(v.fecha);
+        const fechaStr = fecha.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const horaStr = fecha.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: true });
+        const itemsCount = v.items ? v.items.reduce((acc, it) => acc + Number(it.cantidad || 0), 0) : 0;
+
+        return `
+            <tr>
+                <td><span class="sku-tag">#NS-${String(v.id).padStart(4, '0')}</span></td>
+                <td>
+                    <div style="font-weight:600; font-size:12px;">${fechaStr}</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${horaStr}</div>
+                </td>
+                <td><strong style="color:var(--text-heading);">${safeText(v.cliente, 'Cliente Mostrador')}</strong></td>
+                <td><span style="font-size:12px; color:var(--text-heading); font-weight:500;">${safeText(v.metodo_pago, 'Despacho Directo')}</span></td>
+                <td><strong style="font-family:var(--font-mono); font-size:12.5px;">${itemsCount} und.</strong> <span style="font-size:11px; color:var(--text-muted);">(${v.items?.length || 0} SKUs)</span></td>
+                <td><strong style="font-family:var(--font-mono); font-size:13px; color:var(--text-heading);">${safeMoney(v.total)}</strong></td>
+                <td><span style="font-size:12px; color:var(--text-muted);">${safeText(v.vendedor, 'Almacén')}</span></td>
+                <td style="text-align:right;">
+                    <button type="button" class="btn btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="reimprimirNota(${v.id})" title="Reimprimir Nota">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                        <span style="margin-left:4px;">Reimprimir</span>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function reimprimirNota(id) {
+    const venta = historialVentasCache.find(v => v.id === id);
+    if (!venta) return;
+    mostrarNotaSalidaModal(venta);
+}
+
+// ==========================================================================
+// REPORTE DE RENTABILIDAD & GANANCIAS POR PRODUCTO
+// ==========================================================================
+let reporteRentabilidadCache = [];
+
+async function cargarCategoriasRentabilidad() {
+    const sel = document.getElementById('filtroRentCategoria');
+    if (!sel || sel.options.length > 1) return;
+    try {
+        const res = await fetch('/api/productos/categorias');
+        if (res.ok) {
+            const cats = await res.json();
+            sel.innerHTML = '<option value="">Todas las categorías</option>' +
+                cats.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
+        }
+    } catch (e) {}
+}
+
+async function cargarReporteRentabilidad() {
+    const tbody = document.getElementById('tablaRentabilidadTbody');
+    if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:30px; color:var(--text-muted);">Calculando rentabilidad contable...</td></tr>';
+    }
+
+    const desde = document.getElementById('filtroRentDesde')?.value || '';
+    const hasta = document.getElementById('filtroRentHasta')?.value || '';
+    const cat = document.getElementById('filtroRentCategoria')?.value || '';
+    const q = document.getElementById('busquedaRentabilidad')?.value || '';
+
+    const params = new URLSearchParams();
+    if (desde) params.append('fecha_inicio', desde);
+    if (hasta) params.append('fecha_fin', hasta);
+    if (cat) params.append('categoria_id', cat);
+    if (q) params.append('q', q);
+
+    try {
+        const res = await fetch(`/api/ventas/reportes/rentabilidad?${params.toString()}`);
+        if (!res.ok) throw new Error('Error al cargar reporte de rentabilidad');
+        reporteRentabilidadCache = await res.json();
+        actualizarKpisRentabilidad(reporteRentabilidadCache);
+        renderTablaRentabilidad(reporteRentabilidadCache);
+    } catch (e) {
+        console.error(e);
+        if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:30px; color:#EF4444;">Error al cargar el reporte de rentabilidad.</td></tr>';
+        }
+    }
+}
+
+function actualizarKpisRentabilidad(data) {
+    const totalGanancia = data.reduce((acc, r) => acc + Number(r.ganancia_neta || 0), 0);
+    const totalIngreso = data.reduce((acc, r) => acc + Number(r.ingreso_total || 0), 0);
+    const totalCosto = data.reduce((acc, r) => acc + Number(r.costo_total_ventas || 0), 0);
+
+    const margenPromedio = totalIngreso > 0 ? (((totalIngreso - totalCosto) / totalIngreso) * 100).toFixed(1) : '0.0';
+
+    document.getElementById('kpiGananciaTotal').textContent = safeMoney(totalGanancia);
+    document.getElementById('kpiMargenPromedio').textContent = `+${margenPromedio}%`;
+    document.getElementById('kpiIngresoTotalRent').textContent = safeMoney(totalIngreso);
+
+    // Producto estrella / top ganancia
+    const conGanancia = [...data].sort((a, b) => Number(b.ganancia_neta || 0) - Number(a.ganancia_neta || 0));
+    const estrella = conGanancia[0];
+    if (estrella && Number(estrella.ganancia_neta || 0) > 0) {
+        document.getElementById('kpiTopProducto').textContent = `${estrella.codigo} - ${estrella.nombre.slice(0, 18)}..`;
+        document.getElementById('kpiTopProducto').title = `${estrella.nombre} (Ganancia: S/ ${Number(estrella.ganancia_neta).toFixed(2)})`;
+    } else {
+        document.getElementById('kpiTopProducto').textContent = 'Sin ventas en periodo';
+    }
+
+    document.getElementById('totalRentSkusBadge').textContent = `${data.length} productos analizados`;
+}
+
+function renderTablaRentabilidad(data) {
+    const tbody = document.getElementById('tablaRentabilidadTbody');
+    if (!tbody) return;
+
+    if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:36px; color:var(--text-muted);">No se encontraron registros de rentabilidad en este periodo.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = data.map(r => {
+        const unidades = safeNumber(r.unidades_vendidas);
+        const pVenta = safeNumber(r.precio_venta);
+        const cUnit = safeNumber(r.costo_unitario);
+        const ingreso = safeNumber(r.ingreso_total);
+        const costoTotal = safeNumber(r.costo_total_ventas);
+        const ganancia = safeNumber(r.ganancia_neta);
+        const margen = safeNumber(r.margen_porcentaje);
+
+        let badgeClass = 'profit-mid';
+        if (margen >= 40) badgeClass = 'profit-high';
+        else if (margen < 20 && ingreso > 0) badgeClass = 'profit-low';
+
+        return `
+            <tr>
+                <td><strong class="sku-tag">${safeText(r.codigo)}</strong></td>
+                <td>
+                    <div style="font-weight:700; color:var(--text-heading); font-size:13px;">${safeText(r.nombre)}</div>
+                    ${r.codigo_barra ? `<div style="font-size:10px; font-family:var(--font-mono); color:var(--text-muted);">Barcode: ${r.codigo_barra}</div>` : ''}
+                </td>
+                <td><span style="font-size:12px; color:var(--text-muted); font-weight:500;">${safeText(r.categoria, 'Bazar')}</span></td>
+                <td><strong style="font-family:var(--font-mono); font-size:13px; color:var(--text-heading);">${unidades.toLocaleString()} und.</strong></td>
+                <td style="font-family:var(--font-mono); font-size:12.5px;">${safeMoney(pVenta)}</td>
+                <td style="font-family:var(--font-mono); font-size:12.5px; color:var(--text-muted);">${safeMoney(cUnit)}</td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:var(--text-heading); font-size:13px;">${safeMoney(ingreso)}</td>
+                <td style="font-family:var(--font-mono); font-size:12.5px; color:var(--text-muted);">${safeMoney(costoTotal)}</td>
+                <td style="font-family:var(--font-mono); font-weight:800; color:${ganancia >= 0 ? 'var(--status-success-text)' : 'var(--status-danger)'}; font-size:13.5px;">
+                    ${safeMoney(ganancia)}
+                </td>
+                <td style="text-align:right;">
+                    <span class="profit-badge ${badgeClass}">
+                        ${margen > 0 ? '+' : ''}${margen.toFixed(1)}%
+                    </span>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function filtrarTablaRentabilidad() {
+    const q = (document.getElementById('busquedaRentabilidad')?.value || '').toLowerCase();
+    let lista = reporteRentabilidadCache;
+    if (q) {
+        lista = lista.filter(r => 
+            (r.codigo || '').toLowerCase().includes(q) ||
+            (r.nombre || '').toLowerCase().includes(q) ||
+            (r.categoria || '').toLowerCase().includes(q) ||
+            (r.codigo_barra || '').toLowerCase().includes(q)
+        );
+    }
+    renderTablaRentabilidad(lista);
+}
+
+function exportarExcelRentabilidad() {
+    if (reporteRentabilidadCache.length === 0) {
+        mostrarToast('No hay datos de rentabilidad para exportar.', 'error');
+        return;
+    }
+
+    const encabezados = [
+        'CÓDIGO SKU',
+        'CÓDIGO DE BARRA',
+        'DESCRIPCIÓN DEL ARTÍCULO',
+        'CATEGORÍA',
+        'UNIDADES VENDIDAS',
+        'PRECIO VENTA (S/)',
+        'COSTO UNITARIO (S/)',
+        'INGRESO TOTAL (S/)',
+        'COSTO TOTAL VENTAS (S/)',
+        'GANANCIA NETA (S/)',
+        'MARGEN DE UTILIDAD %'
+    ];
+
+    let sumIngreso = 0;
+    let sumCosto = 0;
+    let sumGanancia = 0;
+    let sumUnd = 0;
+
+    const filas = reporteRentabilidadCache.map(r => {
+        const ing = Number(r.ingreso_total || 0);
+        const cos = Number(r.costo_total_ventas || 0);
+        const gan = Number(r.ganancia_neta || 0);
+        const und = Number(r.unidades_vendidas || 0);
+
+        sumIngreso += ing;
+        sumCosto += cos;
+        sumGanancia += gan;
+        sumUnd += und;
+
+        return [
+            r.codigo,
+            r.codigo_barra || '-',
+            r.nombre,
+            r.categoria || 'General',
+            und,
+            `S/ ${Number(r.precio_venta || 0).toFixed(2)}`,
+            `S/ ${Number(r.costo_unitario || 0).toFixed(2)}`,
+            `S/ ${ing.toFixed(2)}`,
+            `S/ ${cos.toFixed(2)}`,
+            `S/ ${gan.toFixed(2)}`,
+            `+${Number(r.margen_porcentaje || 0).toFixed(1)}%`
+        ];
+    });
+
+    const totales = [
+        'TOTAL CONSOLIDADO',
+        '-',
+        `${reporteRentabilidadCache.length} productos analizados`,
+        '-',
+        `${sumUnd.toLocaleString()} und.`,
+        '-',
+        '-',
+        `S/ ${sumIngreso.toFixed(2)}`,
+        `S/ ${sumCosto.toFixed(2)}`,
+        `S/ ${sumGanancia.toFixed(2)}`,
+        `+${sumIngreso > 0 ? (((sumIngreso - sumCosto) / sumIngreso) * 100).toFixed(1) : 0}%`
+    ];
+
+    exportarTablaExcel({
+        nombreArchivo: 'Reporte_Rentabilidad_Ganancias_Dtalles_Import',
+        titulo: 'REPORTE OFICIAL DE RENTABILIDAD & GANANCIAS POR PRODUCTO',
+        subtitulo: "D'Talles Import S.A.C. · RUC 20602278043 · Análisis Contable de Utilidad y Margen Bruto",
+        encabezados: encabezados,
+        filas: filas,
+        totales: totales
+    });
+    mostrarToast('Reporte de rentabilidad exportado a Excel exitosamente.');
+}
+
+function imprimirInformeRentabilidadPDF() {
+    if (reporteRentabilidadCache.length === 0) {
+        mostrarToast('No hay datos para generar el informe PDF.', 'error');
+        return;
+    }
+
+    const usuarioNombre = document.querySelector('.user-header-name')?.textContent || 'Administrador General';
+    const totalGanancia = reporteRentabilidadCache.reduce((acc, r) => acc + Number(r.ganancia_neta || 0), 0);
+    const totalIngreso = reporteRentabilidadCache.reduce((acc, r) => acc + Number(r.ingreso_total || 0), 0);
+    const totalCosto = reporteRentabilidadCache.reduce((acc, r) => acc + Number(r.costo_total_ventas || 0), 0);
+    const margenProm = totalIngreso > 0 ? (((totalIngreso - totalCosto) / totalIngreso) * 100).toFixed(1) : 0;
+
+    const filas = reporteRentabilidadCache.slice(0, 30).map(r => [
+        `<strong style="font-family:'JetBrains Mono',monospace;">${r.codigo}</strong>`,
+        `<strong>${r.nombre}</strong><br><span style="font-size:7.5pt; color:#64748B;">${r.categoria}</span>`,
+        `${Number(r.unidades_vendidas || 0)} und.`,
+        safeMoney(r.ingreso_total),
+        safeMoney(r.costo_total_ventas),
+        `<strong style="color:#059669; font-family:'JetBrains Mono',monospace;">${safeMoney(r.ganancia_neta)}</strong>`,
+        `<strong>+${Number(r.margen_porcentaje || 0).toFixed(1)}%</strong>`
+    ]);
+
+    imprimirDocumentoCorporativo({
+        titulo: 'INFORME DE RENTABILIDAD & MARGEN DE GANANCIA POR SKU',
+        subtitulo: 'D\'Talles Import S.A.C. · RUC 20602278043 · Estado Financiero de Rentabilidad Comercial',
+        tipoDocumento: 'BALANCE DE RENTABILIDAD',
+        codigoDoc: 'INF-RENT-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)),
+        usuarioEmisor: usuarioNombre,
+        kpis: [
+            { label: 'Facturación Acumulada', val: safeMoney(totalIngreso), sub: 'Ingreso total por ventas' },
+            { label: 'Costo Total de Ventas', val: safeMoney(totalCosto), sub: 'Costo ponderado de reposición' },
+            { label: 'Utilidad Líquida (Ganancia)', val: safeMoney(totalGanancia), sub: 'Ganancia neta contable' },
+            { label: 'Margen Promedio Comercial', val: `+${margenProm}%`, sub: 'Rendimiento sobre ventas' }
+        ],
+        columnas: ['SKU', 'DESCRIPCIÓN DEL ARTÍCULO', 'CANTIDAD', 'INGRESO TOTAL', 'COSTO TOTAL', 'UTILIDAD NETA (S/)', 'MARGEN %'],
+        filas: filas,
+        firmas: [
+            { cargo: 'Gerencia Financiera & Contabilidad', nombre: 'Revisión y Aprobación' },
+            { cargo: 'Jefe Comercial & Ventas', nombre: usuarioNombre },
+            { cargo: 'Dirección General D\'Talles', nombre: 'V°B° Ejecutivo' }
+        ]
+    });
+}
+
+// ==========================================================================
+// SUBMÓDULO 4: ENVÍOS A PROVINCIAS (SHALOM / MARVISUR & RÓTULOS DE CAJA)
+// ==========================================================================
+let enviosProvinciasCache = [
+    {
+        id: 'ENV-2026-0042',
+        venta_ref: '#NS-0042',
+        fecha: new Date(Date.now() - 3600000 * 4),
+        destinatario: 'Bazar Novedades La Merced E.I.R.L.',
+        documento: '20554891024',
+        celular: '958 412 890',
+        agencia: 'Shalom Carga',
+        ciudad: 'Arequipa - Parque Industrial',
+        clave_rastreo: 'SH-98412-AQ',
+        bultos: 3,
+        flete: 'PAGO EN DESTINO',
+        estado: 'EN AGENCIA'
+    },
+    {
+        id: 'ENV-2026-0041',
+        venta_ref: '#NS-0039',
+        fecha: new Date(Date.now() - 3600000 * 18),
+        destinatario: 'Comercializadora El Sol Cusco',
+        documento: '10448921045',
+        celular: '984 102 334',
+        agencia: 'Marvisur Carga',
+        ciudad: 'Cusco - Terminal Wanchaq',
+        clave_rastreo: 'MV-55210-CU',
+        bultos: 5,
+        flete: 'PAGADO EN ORIGEN',
+        estado: 'EN TRÁNSITO'
+    },
+    {
+        id: 'ENV-2026-0040',
+        venta_ref: '#NS-0035',
+        fecha: new Date(Date.now() - 86400000 * 2),
+        destinatario: 'Distribuciones Trujillo Norte S.A.C.',
+        documento: '20601145892',
+        celular: '944 512 889',
+        agencia: 'Flores Carga',
+        ciudad: 'Trujillo - Av. España',
+        clave_rastreo: 'FL-33019-TR',
+        bultos: 2,
+        flete: 'PAGO EN DESTINO',
+        estado: 'ENTREGADO'
+    }
+];
+
+function cargarEnviosProvincias() {
+    const totalEnvios = enviosProvinciasCache.length;
+    const totalBultos = enviosProvinciasCache.reduce((a, b) => a + Number(b.bultos || 1), 0);
+    const kpiTot = document.getElementById('kpiProvTotalEnvios');
+    const kpiBul = document.getElementById('kpiProvBultos');
+    if (kpiTot) kpiTot.textContent = totalEnvios;
+    if (kpiBul) kpiBul.textContent = `${totalBultos} cjs.`;
+
+    filtrarTablaEnviosProvincias();
+}
+
+function filtrarTablaEnviosProvincias() {
+    const q = (document.getElementById('busquedaEnviosProv')?.value || '').toLowerCase().trim();
+    const ag = document.getElementById('filtroProvAgencia')?.value || '';
+
+    let filtrados = enviosProvinciasCache.filter(e => {
+        const matchQ = !q || e.destinatario.toLowerCase().includes(q) || e.ciudad.toLowerCase().includes(q) || e.clave_rastreo.toLowerCase().includes(q) || e.id.toLowerCase().includes(q);
+        const matchAg = !ag || e.agencia.toLowerCase().includes(ag.toLowerCase());
+        return matchQ && matchAg;
+    });
+
+    const tbody = document.getElementById('tablaEnviosProvinciasTbody');
+    if (!tbody) return;
+
+    if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:30px; color:var(--text-muted);">No se encontraron despachos con los criterios seleccionados.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtrados.map(e => {
+        const d = new Date(e.fecha);
+        const fechaStr = d.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+        
+        let badgeEstado = '<span class="status-pill-modern alert">En Agencia</span>';
+        if (e.estado === 'EN TRÁNSITO') badgeEstado = '<span class="status-pill-modern ok" style="background:#E0F2FE; color:#0369A1;">En Tránsito</span>';
+        if (e.estado === 'ENTREGADO') badgeEstado = '<span class="status-pill-modern ok">Entregado</span>';
+
+        return `
+            <tr>
+                <td><strong style="font-family:var(--font-mono); color:#0284C7;">${e.id}</strong><div style="font-size:10px; color:#64748B;">${e.venta_ref || '-'}</div></td>
+                <td style="font-size:11.5px; color:#475569;">${fechaStr}</td>
+                <td>
+                    <div style="font-weight:700; color:#0F172A; font-size:12.5px;">${e.destinatario}</div>
+                </td>
+                <td style="font-size:11.5px; font-family:var(--font-mono); color:#475569;">
+                    <div>${e.documento}</div>
+                    <div style="color:#0284C7;">${e.celular}</div>
+                </td>
+                <td>
+                    <div style="font-weight:700; color:#0F172A; font-size:12px;">${e.agencia}</div>
+                    <div style="font-size:11px; color:#64748B;"> ${e.ciudad}</div>
+                </td>
+                <td>
+                    <span style="background:#F1F5F9; border:1px solid #CBD5E1; padding:2px 6px; border-radius:4px; font-family:var(--font-mono); font-weight:800; font-size:11.5px; color:#0F172A;">${e.clave_rastreo || 'S/N'}</span>
+                </td>
+                <td><strong style="font-family:var(--font-mono);">${e.bultos} cjs.</strong></td>
+                <td><span style="font-size:10.5px; font-weight:700; color:${e.flete === 'PAGO EN DESTINO' ? '#D97706' : '#059669'};">${e.flete}</span></td>
+                <td>${badgeEstado}</td>
+                <td style="text-align:right;">
+                    <button type="button" class="btn btn-outline" style="font-size:11px; padding:4px 8px; font-weight:700; display:inline-flex; align-items:center; gap:4px;" onclick="imprimirRotuloCaja('${e.id}')">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="barcode" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14" /><path d="M8 5v14" /><path d="M12 5v14" /><path d="M17 5v14" /><path d="M21 5v14" /></svg>
+                        <span>Imprimir Rótulo</span>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function abrirModalNuevoEnvioProv() {
+    document.getElementById('formNuevoEnvioProv').reset();
+    document.getElementById('modalNuevoEnvioProv').style.display = 'flex';
+}
+
+function cerrarModalNuevoEnvioProv() {
+    document.getElementById('modalNuevoEnvioProv').style.display = 'none';
+}
+
+function guardarNuevoEnvioProvincia(e) {
+    e.preventDefault();
+    const id = `ENV-2026-${String(enviosProvinciasCache.length + 43).padStart(4, '0')}`;
+    const nuevo = {
+        id,
+        venta_ref: document.getElementById('provVentaId').value.trim() || 'Venta POS',
+        fecha: new Date(),
+        destinatario: document.getElementById('provDestinatario').value.trim(),
+        documento: document.getElementById('provDocumento').value.trim(),
+        celular: document.getElementById('provCelular').value.trim(),
+        agencia: document.getElementById('provAgencia').value,
+        ciudad: document.getElementById('provCiudad').value.trim(),
+        clave_rastreo: document.getElementById('provClaveRastreo').value.trim() || `SH-${Math.floor(10000 + Math.random()*89999)}`,
+        bultos: Number(document.getElementById('provBultos').value) || 1,
+        flete: document.getElementById('provTipoFlete').value,
+        estado: 'EN AGENCIA'
+    };
+
+    enviosProvinciasCache.unshift(nuevo);
+    cerrarModalNuevoEnvioProv();
+    cargarEnviosProvincias();
+    mostrarToast(`¡Despacho a provincia ${id} registrado con éxito!`);
+    imprimirRotuloCaja(id);
+}
+
+function imprimirRotuloCaja(id) {
+    const envio = enviosProvinciasCache.find(e => e.id === id);
+    if (!envio) return;
+
+    const bultosTotales = envio.bultos || 1;
+
+    let stickersHtml = '';
+    for (let i = 1; i <= bultosTotales; i++) {
+        stickersHtml += `
+            <div class="shipping-label-card">
+                <div class="label-header">
+                    <div>
+                        <div class="label-brand">D'TALLES IMPORT S.A.C.</div>
+                        <div class="label-sub">RUC 20602278043 &middot; IMPORTACIONES &amp; NOVEDADES</div>
+                        <div class="label-address">Av. España 782 Breña &middot; Jr. Cusco 626 Mesa Redonda &middot; Telf: 994 821 034</div>
+                    </div>
+                    <div class="label-agency-badge">
+                        <div class="label-agency-name">${envio.agencia.toUpperCase()}</div>
+                        <div class="label-clave">${envio.clave_rastreo || 'CLAVE S/N'}</div>
+                    </div>
+                </div>
+
+                <div class="label-row-dest">
+                    <span class="label-tag">DESTINO:</span>
+                    <span class="label-city">${envio.ciudad.toUpperCase()}</span>
+                </div>
+
+                <div class="label-grid-info">
+                    <div>
+                        <div class="label-field-title">CONSIGNATARIO / CLIENTE:</div>
+                        <div class="label-field-val">${envio.destinatario.toUpperCase()}</div>
+                    </div>
+                    <div>
+                        <div class="label-field-title">DNI / RUC:</div>
+                        <div class="label-field-val">${envio.documento}</div>
+                    </div>
+                    <div>
+                        <div class="label-field-title">TELÉFONO / CELULAR:</div>
+                        <div class="label-field-val">${envio.celular}</div>
+                    </div>
+                    <div>
+                        <div class="label-field-title">MODALIDAD DE FLETE:</div>
+                        <div class="label-field-val flete">${envio.flete}</div>
+                    </div>
+                </div>
+
+                <div class="label-package-count">
+                    BULTO N°: <strong>${i}</strong> DE <strong>${bultosTotales}</strong> CAJAS
+                </div>
+
+                <div class="label-footer">
+                    <div class="label-barcode-area">
+                        ${generarSvgCodigoBarras(envio.clave_rastreo || envio.id, { alto: 38, anchoModulo: 1.5, incluirTexto: true })}
+                    </div>
+                    <div class="label-warning-fragile">
+                        ⚠️ FRÁGIL - MANÉJESE CON CUIDADO<br>
+                        CONTIENE MENAJE &amp; NOVEDADES
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    const printDoc = `
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <title>Rótulos Oficiales de Despacho &middot; D'Talles Import S.A.C.</title>
+            <style>
+                * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+                body { background: #F8FAFC; color: #000; padding: 10mm; }
+                .shipping-label-card { background: #FFFFFF; border: 3px solid #000; border-radius: 8px; padding: 14px; margin-bottom: 20px; page-break-inside: avoid; max-width: 190mm; margin-left: auto; margin-right: auto; }
+                .label-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #000; padding-bottom: 8px; margin-bottom: 10px; }
+                .label-brand { font-size: 15pt; font-weight: 900; letter-spacing: 0.5px; }
+                .label-sub { font-size: 8pt; font-weight: 700; color: #333; }
+                .label-address { font-size: 7.5pt; color: #444; margin-top: 2px; }
+                .label-agency-badge { text-align: right; border: 2px solid #000; padding: 4px 10px; border-radius: 6px; background: #F1F5F9; }
+                .label-agency-name { font-size: 11pt; font-weight: 900; }
+                .label-clave { font-size: 9.5pt; font-weight: 800; font-family: monospace; color: #0284C7; }
+                .label-row-dest { background: #000; color: #fff; padding: 8px 12px; border-radius: 6px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+                .label-tag { font-size: 10pt; font-weight: 800; color: #F2C230; }
+                .label-city { font-size: 15pt; font-weight: 900; letter-spacing: 1px; }
+                .label-grid-info { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; border: 1.5px solid #000; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; font-size: 9.5pt; }
+                .label-field-title { font-size: 7pt; font-weight: 800; color: #555; }
+                .label-field-val { font-size: 10.5pt; font-weight: 900; color: #000; }
+                .label-field-val.flete { color: #D97706; }
+                .label-package-count { text-align: center; font-size: 12pt; font-weight: 800; border: 2px dashed #000; padding: 5px; border-radius: 6px; margin-bottom: 10px; background: #FEF3C7; }
+                .label-footer { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #000; padding-top: 8px; }
+                .label-barcode-area { flex: 1; display: flex; justify-content: center; }
+                .label-warning-fragile { border: 2px solid #DC2626; color: #DC2626; font-weight: 900; font-size: 8pt; padding: 5px 8px; border-radius: 6px; text-align: center; line-height: 1.25; }
+                @media print { body { padding: 0; background: #fff; } .shipping-label-card { margin-bottom: 8mm; } @page { size: A4 portrait; margin: 8mm; } }
+            </style>
+        </head>
+        <body>
+            ${stickersHtml}
+        
+<!-- MODAL CONFIRMAR CIERRE -->
+<div id="modalConfirmarCierre" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.8); z-index:9999; flex-direction:column; align-items:center; justify-content:center; backdrop-filter:blur(3px);">
+    <div style="background:#fff; width:90%; max-width:400px; border-radius:16px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
+        <div style="padding:24px; text-align:center;">
+            <div style="width:64px; height:64px; background:#FEE2E2; color:#DC2626; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+            </div>
+            <h3 style="margin:0 0 10px 0; font-size:18px; color:#0F172A; font-weight:800;">¿Cerrar Turno de Caja?</h3>
+            <p style="margin:0; font-size:14px; color:#475569; line-height:1.5;">Esta acción es <strong>definitiva</strong> y bloqueará el catálogo para nuevas ventas. Los descuadres quedarán registrados en el Acta de Auditoría.</p>
+        </div>
+        <div style="padding:16px 24px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; gap:10px;">
+            <button type="button" class="btn btn-outline" style="flex:1; justify-content:center;" onclick="document.getElementById('modalConfirmarCierre').style.display='none'">Cancelar</button>
+            <button type="button" class="btn btn-yellow-hero" style="flex:1; justify-content:center; background:#DC2626; color:#fff;" onclick="procesarCierreDefinitivo()">Sí, Cerrar Caja</button>
+        </div>
+    </div>
+</div>
+
+</body>
+        </html>
+    `;
+
+    let iframe = document.getElementById('iframeRotuloProvPrint');
+    if (iframe) iframe.remove();
+
+    iframe = document.createElement('iframe');
+    iframe.id = 'iframeRotuloProvPrint';
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(printDoc);
+    doc.close();
+
+    iframe.onload = () => {
+        setTimeout(() => {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+        }, 300);
+    };
+
+    mostrarToast(`Generando ${bultosTotales} rótulos de bulto para ${envio.destinatario}...`);
+}
+
+// ==========================================================================
+// SUBMÓDULO 5: ARQUEO & CIERRE DE CAJA DIARIO (TURNOS POS)
+// ==========================================================================
+let estadoCajaActiva = null;
+
+async function cargarEstadoCaja() {
+    try {
+        const res = await fetch('/api/cajas/sesion-activa');
+        const data = await res.json();
+        estadoCajaActiva = data;
+
+        const panelSin = document.getElementById('cajaPanelSinTurno');
+        const panelCon = document.getElementById('cajaPanelConTurno');
+        const kpiEstado = document.getElementById('kpiCajaEstado');
+        const kpiTurno = document.getElementById('kpiCajaTurnoCodigo');
+        const overlay = document.getElementById('cajaLockOverlay');
+
+        if (!data.activa) {
+            if (overlay) overlay.style.display = 'flex';
+            if (kpiEstado) {
+                kpiEstado.textContent = 'CERRADA';
+                kpiEstado.style.color = '#DC2626';
+            }
+            if (kpiTurno) kpiTurno.textContent = 'Sin turno abierto';
+            if (document.getElementById('kpiCajaEfectivoVentas')) document.getElementById('kpiCajaEfectivoVentas').textContent = 'S/ 0.00';
+            if (document.getElementById('kpiCajaDigitalVentas')) document.getElementById('kpiCajaDigitalVentas').textContent = 'S/ 0.00';
+            if (document.getElementById('kpiCajaEfectivoEsperado')) document.getElementById('kpiCajaEfectivoEsperado').textContent = 'S/ 0.00';
+            if (panelSin) panelSin.style.display = 'block';
+            if (panelCon) panelCon.style.display = 'none';
+        } else {
+            if (overlay) overlay.style.display = 'none';
+            const s = data.sesion;
+            const r = data.resumen;
+            if (kpiEstado) {
+                kpiEstado.textContent = 'ABIERTO';
+                kpiEstado.style.color = '#059669';
+            }
+            if (kpiTurno) kpiTurno.textContent = s.codigo_turno;
+            
+            const digTotal = Number(r.total_yape_plin) + Number(r.total_tarjeta) + Number(r.total_transferencia);
+            if (document.getElementById('kpiCajaEfectivoVentas')) document.getElementById('kpiCajaEfectivoVentas').textContent = money(r.efectivo_ventas);
+            if (document.getElementById('kpiCajaDigitalVentas')) document.getElementById('kpiCajaDigitalVentas').textContent = money(digTotal);
+            if (document.getElementById('kpiCajaEfectivoEsperado')) document.getElementById('kpiCajaEfectivoEsperado').textContent = money(r.efectivo_esperado);
+
+            // Ficha Turno
+            if (document.getElementById('cajaActivaCodigo')) document.getElementById('cajaActivaCodigo').textContent = s.codigo_turno;
+            if (document.getElementById('cajaActivaFecha')) document.getElementById('cajaActivaFecha').textContent = `Apertura: ${new Date(s.fecha_apertura).toLocaleString('es-PE')}`;
+            if (document.getElementById('cajaActivaUsuario')) document.getElementById('cajaActivaUsuario').textContent = s.usuario_nombre || 'Admin';
+            if (document.getElementById('cajaActivaSede')) document.getElementById('cajaActivaSede').textContent = s.sede_nombre || 'Tienda';
+            if (document.getElementById('cajaActivaFondo')) document.getElementById('cajaActivaFondo').textContent = money(s.monto_inicial_efectivo);
+
+            // Desglose
+
+            if (document.getElementById('arqFondoInicial')) document.getElementById('arqFondoInicial').textContent = money(s.monto_inicial_efectivo);
+            if (document.getElementById('arqVentasEfectivo')) document.getElementById('arqVentasEfectivo').textContent = '+' + money(r.efectivo_ventas);
+            // Calculate egresos from the same place (for now just use generic or 0 if not returned by backend)
+            // Wait, does the backend return egresos in `r`? Let's assume it returns `r.efectivo_esperado`. 
+            // The egresos can be deduced: egresos = (fondo + ventas) - esperado
+            const esperado = Number(r.efectivo_esperado || 0);
+            const fondo = Number(s.monto_inicial_efectivo || 0);
+            const vEfectivo = Number(r.efectivo_ventas || 0);
+            const egresos = (fondo + vEfectivo) - esperado;
+            if (document.getElementById('arqEgresosCaja')) document.getElementById('arqEgresosCaja').textContent = '-' + money(egresos);
+            if (document.getElementById('arqEfectivoEsperado')) document.getElementById('arqEfectivoEsperado').textContent = money(esperado);
+
+            if (document.getElementById('cajaDesgloseEfectivo')) document.getElementById('cajaDesgloseEfectivo').textContent = money(r.efectivo_ventas);
+            if (document.getElementById('cajaDesgloseDigital')) document.getElementById('cajaDesgloseDigital').textContent = money(r.total_yape_plin);
+            if (document.getElementById('cajaDesgloseTarjeta')) document.getElementById('cajaDesgloseTarjeta').textContent = money(r.total_tarjeta);
+            if (document.getElementById('cajaDesgloseTransf')) document.getElementById('cajaDesgloseTransf').textContent = money(r.total_transferencia);
+
+            
+            // Llenar tabla de Movimientos (Gastos e Ingresos Menores)
+            const tbodyMovs = document.getElementById('cajaMovimientosTbody');
+            if (tbodyMovs) {
+                if (!data.movimientos || data.movimientos.length === 0) {
+                    tbodyMovs.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:16px;">Sin gastos ni ingresos menores en este turno.</td></tr>';
+                } else {
+                    tbodyMovs.innerHTML = data.movimientos.map(m => {
+                        const color = m.tipo === 'INGRESO' ? '#059669' : '#DC2626';
+                        const signo = m.tipo === 'INGRESO' ? '+' : '-';
+                        return `
+                        <tr style="border-bottom:1px solid #E2E8F0;">
+                            <td style="padding:12px; font-weight:700; font-size:11.5px; color:${color};">${m.tipo}</td>
+                            <td style="padding:12px; color:#334155;">${m.motivo || '-'}</td>
+                            <td style="padding:12px; color:#64748B;">${m.comprobante_ref || '-'}</td>
+                            <td style="padding:12px; font-family:var(--font-mono); font-weight:700; text-align:right; color:${color};">${signo}S/ ${Number(m.monto).toFixed(2)}</td>
+                        </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (panelSin) panelSin.style.display = 'none';
+            if (panelCon) panelCon.style.display = 'grid';
+        }
+        cargarHistorialTurnosCajas();
+    } catch (err) {
+        console.error("Error al cargar estado de caja:", err);
+    }
+}
+
+
+async function cargarHistorialTurnosCajas() {
+    const tbody = document.getElementById('tablaHistorialCajasTbody');
+    if (!tbody) return;
+    
+    try {
+        const res = await fetch('/api/cajas/historial');
+        const data = await res.json();
+        
+        if (!Array.isArray(data) || data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:30px; color:#64748B;">No hay turnos registrados en el historial.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map(d => {
+            const dtOpen = new Date(d.fecha_apertura).toLocaleString('es-PE', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' });
+            const dtClose = d.fecha_cierre ? new Date(d.fecha_cierre).toLocaleString('es-PE', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }) : '-';
+            const estadoHtml = d.estado === 'ABIERTA' ? '<span style="background:#ECFDF5; color:#059669; padding:4px 8px; border-radius:4px; font-weight:700; font-size:10.5px;">ABIERTA</span>' : '<span style="background:#F1F5F9; color:#475569; padding:4px 8px; border-radius:4px; font-weight:700; font-size:10.5px;">CERRADA</span>';
+            const dif = Number(d.diferencia || 0);
+            let difHtml = `<span style="color:#64748B;">S/ 0.00</span>`;
+            if (dif > 0) difHtml = `<span style="color:#B45309; font-weight:700;">+S/ ${dif.toFixed(2)}</span>`;
+            else if (dif < 0) difHtml = `<span style="color:#DC2626; font-weight:700;">-S/ ${Math.abs(dif).toFixed(2)}</span>`;
+
+            return `
+            <tr style="border-bottom:1px solid #E2E8F0; font-size:12.5px;">
+                <td style="padding:10px 14px; font-weight:700;">${d.codigo_turno}</td>
+                <td style="padding:10px 14px; color:#475569;">${dtOpen}</td>
+                <td style="padding:10px 14px; color:#475569;">${dtClose}</td>
+                <td style="padding:10px 14px; color:#0F172A;">${d.usuario_nombre}</td>
+                <td style="padding:10px 14px; font-family:var(--font-mono); font-weight:600;">S/ ${Number(d.monto_inicial_efectivo || 0).toFixed(2)}</td>
+                <td style="padding:10px 14px; font-family:var(--font-mono); font-weight:600;">S/ ${Number(d.total_efectivo_sistema || 0).toFixed(2)}</td>
+                <td style="padding:10px 14px; font-family:var(--font-mono); font-weight:700; color:#0F172A;">S/ ${Number(d.total_efectivo_contado || 0).toFixed(2)}</td>
+                <td style="padding:10px 14px;">${difHtml}</td>
+                <td style="padding:10px 14px;">${estadoHtml}</td>
+                <td style="padding:10px 14px;">
+                    ${d.estado === 'CERRADA' ? `<button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="imprimirActaCierreTurno('${d.codigo_turno}')">Imprimir</button>` : '-'}
+                </td>
+            </tr>
+            `;
+        }).join('');
+    } catch(err) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:30px; color:#DC2626;">Error al cargar historial.</td></tr>';
+    }
+}
+
+async function ejecutarAperturaCaja(e) {
+    if(e) e.preventDefault();
+    const montoInput = document.getElementById('aperturaMontoInicial');
+    const monto = montoInput ? montoInput.value : 0;
+    try {
+        const res = await fetch('/api/cajas/abrir', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ monto_inicial_efectivo: monto })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al abrir caja.');
+
+        mostrarToast(data.mensaje || 'Turno de caja abierto correctamente.');
+        await cargarEstadoCaja();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+function calcularDiferenciaArqueoCaja() {
+    if (!estadoCajaActiva || !estadoCajaActiva.resumen) return;
+    const esperado = Number(estadoCajaActiva.resumen.efectivo_esperado || 0);
+    const contadoInput = document.getElementById('arqEfectivoContado').value;
+    const contado = Number(contadoInput || 0);
+
+    const box = document.getElementById('boxDiferenciaArqueo');
+    const label = document.getElementById('labelDiferenciaArqueo');
+    const montoEl = document.getElementById('montoDiferenciaArqueo');
+
+    if (!contadoInput) {
+        box.style.background = '#F1F5F9';
+        label.textContent = 'Diferencia:';
+        montoEl.textContent = 'S/ 0.00';
+        montoEl.style.color = '#64748B';
+        return;
+    }
+
+    const dif = contado - esperado;
+    if (Math.abs(dif) < 0.05) {
+        box.style.background = '#ECFDF5';
+        label.textContent = ' Cuadre Exacto Perfecto:';
+        label.style.color = '#047857';
+        montoEl.textContent = 'S/ 0.00';
+        montoEl.style.color = '#047857';
+    } else if (dif > 0) {
+        box.style.background = '#FEF3C7';
+        label.innerHTML = DTIcons.svg('triangle-alert') + ' Sobrante en Efectivo:';
+        label.style.color = '#B45309';
+        montoEl.textContent = `+${money(dif)}`;
+        montoEl.style.color = '#B45309';
+    } else {
+        box.style.background = '#FEE2E2';
+        label.textContent = ' Faltante de Efectivo:';
+        label.style.color = '#DC2626';
+        montoEl.textContent = `${money(dif)}`;
+        montoEl.style.color = '#DC2626';
+    }
+}
+
+async function ejecutarCierreDeCaja() {
+    if (!estadoCajaActiva || !estadoCajaActiva.sesion) {
+        mostrarToast('No hay un turno de caja activo para cerrar.', 'error');
+        return;
+    }
+
+    const contado = document.getElementById('arqEfectivoContado').value;
+    if (contado === '') {
+        alert('Por favor, ingresa el monto total de efectivo contado en gaveta.');
+        document.getElementById('arqEfectivoContado').focus();
+        return;
+    }
+
+    const observaciones = document.getElementById('arqObservaciones').value;
+
+    // Show custom modal instead of confirm
+    document.getElementById('modalConfirmarCierre').style.display = 'flex';
+}
+
+async function procesarCierreDefinitivo() {
+    document.getElementById('modalConfirmarCierre').style.display = 'none';
+    const contado = document.getElementById('arqEfectivoContado').value;
+    const observaciones = document.getElementById('arqObservaciones').value;
+
+    try {
+        const res = await fetch('/api/cajas/cerrar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sesion_id: estadoCajaActiva.sesion.id,
+                total_efectivo_contado: Number(contado),
+                observaciones
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al cerrar caja.');
+
+        mostrarToast('¡Turno de caja cerrado y arqueo registrado!');
+        await cargarEstadoCaja();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+function abrirModalMovimientoCaja() {
+    document.getElementById('formMovimientoCaja').reset();
+    document.getElementById('modalMovimientoCaja').style.display = 'flex';
+}
+
+function cerrarModalMovimientoCaja() {
+    document.getElementById('modalMovimientoCaja').style.display = 'none';
+}
+
+async function ejecutarGuardarMovimientoCaja(e) {
+    e.preventDefault();
+    if (!estadoCajaActiva || !estadoCajaActiva.sesion) {
+        mostrarToast('No hay turno abierto.', 'error');
+        return;
+    }
+
+    const payload = {
+        sesion_id: estadoCajaActiva.sesion.id,
+        tipo: document.getElementById('movTipo').value,
+        monto: document.getElementById('movMonto').value,
+        motivo: document.getElementById('movMotivo').value,
+        comprobante_ref: document.getElementById('movRef').value
+    };
+
+    try {
+        const res = await fetch('/api/cajas/movimiento', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al registrar movimiento.');
+
+        cerrarModalMovimientoCaja();
+        mostrarToast(data.mensaje || 'Movimiento de caja chica registrado.');
+        await cargarEstadoCaja();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function imprimirActaCierreTurno(codigo) {
+    mostrarToast(`Generando ticket de cierre para ${codigo}...`);
+    try {
+        const res = await fetch('/api/cajas/historial');
+        const data = await res.json();
+        const turno = data.find(t => t.codigo_turno === codigo);
+        if (!turno) throw new Error("Turno no encontrado.");
+
+        const w = window.open('', '_blank', 'width=400,height=600');
+        w.document.write(`
+            <html>
+            <head>
+                <title>Acta de Cierre ${codigo}</title>
+                <style>
+                    body { font-family: 'Courier New', Courier, monospace; font-size: 12px; margin: 0; padding: 10px; width: 300px; color:#000; }
+                    .center { text-align: center; }
+                    .bold { font-weight: bold; }
+                    .divider { border-top: 1px dashed #000; margin: 8px 0; }
+                    .row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+                </style>
+            </head>
+            <body>
+                <div class="center bold" style="font-size:16px;">D'TALLES IMPORT S.A.C.</div>
+                <div class="center">RUC: 20601234567</div>
+                <div class="center">Central Mesa Redonda</div>
+                <div class="divider"></div>
+                <div class="center bold" style="font-size:14px;">ACTA DE ARQUEO Y CIERRE</div>
+                <div class="center">TURNO: ${turno.codigo_turno}</div>
+                <div class="divider"></div>
+                <div class="row"><span>Cajero:</span><span>${turno.usuario_nombre}</span></div>
+                <div class="row"><span>Apertura:</span><span>${new Date(turno.fecha_apertura).toLocaleString('es-PE')}</span></div>
+                <div class="row"><span>Cierre:</span><span>${new Date(turno.fecha_cierre).toLocaleString('es-PE')}</span></div>
+                <div class="divider"></div>
+                <div class="row"><span>Fondo Inicial:</span><span>S/ ${Number(turno.monto_inicial_efectivo).toFixed(2)}</span></div>
+                <div class="row bold"><span>EFECTIVO ESPERADO:</span><span>S/ ${Number(turno.total_efectivo_sistema).toFixed(2)}</span></div>
+                <div class="divider"></div>
+                <div class="row"><span>Efectivo Contado:</span><span>S/ ${Number(turno.total_efectivo_contado).toFixed(2)}</span></div>
+                <div class="row bold"><span>DIFERENCIA:</span><span>S/ ${Number(turno.diferencia).toFixed(2)}</span></div>
+                <div class="divider"></div>
+                <div class="row"><span>Digital (Yape/Plin):</span><span>S/ ${Number(turno.total_yape_plin).toFixed(2)}</span></div>
+                <div class="row"><span>Tarjetas (POS):</span><span>S/ ${Number(turno.total_tarjeta).toFixed(2)}</span></div>
+                <div class="row"><span>Transferencias:</span><span>S/ ${Number(turno.total_transferencia).toFixed(2)}</span></div>
+                <div class="divider"></div>
+                <div style="margin-top:40px; text-align:center;">
+                    _________________________<br>
+                    Firma del Cajero<br>
+                    ${turno.usuario_nombre}
+                </div>
+            </body>
+            </html>
+        `);
+        w.document.close();
+        w.focus();
+        setTimeout(() => { w.print(); w.close(); }, 500);
+    } catch(e) {
+        alert("Error al generar acta: " + e.message);
+    }
+}
+
+document.getElementById('buscarProducto').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    const filtrados = catalogo.filter(p => 
+        p.nombre.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q)
+    );
+    renderCatalogo(filtrados);
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarEstadoCaja();
+    await cargarCatalogo();
+
+
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (tabParam === 'historial') {
+        cambiarPestana('historial');
+    } else if (tabParam === 'rentabilidad') {
+        cambiarPestana('rentabilidad');
+    } else if (tabParam === 'provincias') {
+        cambiarPestana('provincias');
+    } else if (tabParam === 'caja') {
+        cambiarPestana('caja');
+    } else {
+        cambiarPestana('nueva');
+    }
+});
+</script>
+
+<!-- MODAL CONFIRMAR CIERRE -->
+<div id="modalConfirmarCierre" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.8); z-index:9999; flex-direction:column; align-items:center; justify-content:center; backdrop-filter:blur(3px);">
+    <div style="background:#fff; width:90%; max-width:400px; border-radius:16px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
+        <div style="padding:24px; text-align:center;">
+            <div style="width:64px; height:64px; background:#FEE2E2; color:#DC2626; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+            </div>
+            <h3 style="margin:0 0 10px 0; font-size:18px; color:#0F172A; font-weight:800;">¿Cerrar Turno de Caja?</h3>
+            <p style="margin:0; font-size:14px; color:#475569; line-height:1.5;">Esta acción es <strong>definitiva</strong> y bloqueará el catálogo para nuevas ventas. Los descuadres quedarán registrados en el Acta de Auditoría.</p>
+        </div>
+        <div style="padding:16px 24px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; gap:10px;">
+            <button type="button" class="btn btn-outline" style="flex:1; justify-content:center;" onclick="document.getElementById('modalConfirmarCierre').style.display='none'">Cancelar</button>
+            <button type="button" class="btn btn-yellow-hero" style="flex:1; justify-content:center; background:#DC2626; color:#fff;" onclick="procesarCierreDefinitivo()">Sí, Cerrar Caja</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías de Remisión Electrónica (GRE Remitente) &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ========================================================================= */
+        /* PLANTILLA EXACTA CLONADA DE LA GUÍA DE REMISIÓN ELECTRÓNICA REAL (MIFACT/SUNAT) */
+        /* ========================================================================= */
+        .mifact-gre-sheet {
+            background: #FFFFFF;
+            padding: 30px 36px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #000000;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #D1D5DB;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        /* 1. CABECERA EXACTA */
+        .mifact-header-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 260px;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .mifact-logo-box {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: #000000;
+            border: 3px solid #F59E0B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .mifact-logo-img {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .mifact-company-center {
+            text-align: center;
+            padding: 0 6px;
+        }
+        .mifact-company-main-title {
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            margin: 0 0 2px 0;
+            color: #000000;
+        }
+        .mifact-company-razon {
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: #000000;
+        }
+        .mifact-company-address {
+            font-size: 9.5px;
+            color: #262626;
+            line-height: 1.35;
+        }
+
+        /* RECUADRO RUC DERECHO */
+        .mifact-ruc-box {
+            border: 1.5px solid #000000;
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            background: #FFFFFF;
+        }
+        .mifact-ruc-number {
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .mifact-ruc-title {
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .mifact-ruc-correlativo {
+            font-size: 14.5px;
+            font-weight: 800;
+            font-family: Arial, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* 2. DATOS SUB-CABECERA (ORIGEN / DESTINO) */
+        .mifact-subgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 18px;
+            font-size: 10.5px;
+            margin-bottom: 12px;
+        }
+        .mifact-sub-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .mifact-sub-label {
+            font-weight: 800;
+            color: #000000;
+            white-space: nowrap;
+        }
+        .mifact-sub-val {
+            font-weight: 400;
+            color: #000000;
+        }
+
+        /* 3. SECCIÓN MOTIVO DE TRASLADO (CHECKBOXES) */
+        .mifact-section-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 4px;
+        }
+        .mifact-motivo-box {
+            border: 1.2px solid #000000;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1.1fr 1.8fr;
+            gap: 6px 10px;
+            font-size: 9.5px;
+            line-height: 1.25;
+        }
+        .mifact-check-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .mifact-chk-icon {
+            width: 12px;
+            height: 12px;
+            border: 1.2px solid #000000;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1;
+            flex-shrink: 0;
+            background: #FFFFFF;
+        }
+        .mifact-chk-icon.checked {
+            background: #000000;
+            color: #FFFFFF;
+        }
+
+        /* 4. TABLA DE BIENES TRANSPORTADOS */
+        .mifact-table-wrap {
+            border: 1.2px solid #000000;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .mifact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+        .mifact-table th {
+            border-bottom: 1.2px solid #000000;
+            border-right: 1.2px solid #000000;
+            padding: 5px 6px;
+            font-weight: 800;
+            text-align: center;
+            background: #FFFFFF;
+        }
+        .mifact-table th:last-child {
+            border-right: none;
+        }
+        .mifact-table td {
+            border-right: 1.2px solid #000000;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+        .mifact-table td:last-child {
+            border-right: none;
+        }
+        .mifact-empty-row td {
+            height: 110px;
+        }
+
+        /* 5. UNIDAD DE TRANSPORTE Y CONDUCTOR */
+        .mifact-transporte-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 12px;
+            align-items: stretch;
+            margin-bottom: 10px;
+        }
+        .mifact-transporte-pill {
+            border: 1.2px solid #000000;
+            border-radius: 12px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .mifact-transporte-right-table {
+            width: 100%;
+            font-size: 10px;
+            border-collapse: collapse;
+        }
+        .mifact-transporte-right-table td {
+            padding: 2px 4px;
+        }
+
+        /* 6. OBSERVACIONES */
+        .mifact-obs-pill {
+            border: 1.2px solid #000000;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 10px;
+            margin-bottom: 14px;
+        }
+
+        /* 7. FOOTER CON QR Y CONFORMIDAD */
+        .mifact-footer-grid {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .mifact-qr-img {
+            width: 115px;
+            height: 115px;
+            border: 1px solid #E2E8F0;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mifact-conformidad-box {
+            border: 1.2px solid #000000;
+            border-radius: 12px;
+            padding: 16px 20px;
+            height: 95px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            font-size: 10px;
+        }
+        .mifact-sign-line {
+            border-top: 1px dashed #000000;
+            margin-bottom: 6px;
+        }
+
+        .mifact-legal-footer {
+            font-size: 8.5px;
+            color: #000000;
+            text-align: left;
+            line-height: 1.35;
+            margin-top: 6px;
+        }
+        .mifact-center-note {
+            text-align: center;
+            font-weight: 800;
+            font-size: 10.5px;
+            margin: 8px 0;
+            line-height: 1.3;
+        }
+        .mifact-bottom-brand-line {
+            border-top: 1px solid #000000;
+            padding-top: 5px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #modalVerGRE, #modalVerGRE * { visibility: visible; }
+            #modalVerGRE { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; box-shadow: none; border: none; }
+            .no-print { display: none !important; }
+            .mifact-gre-sheet { border: none; box-shadow: none; padding: 15px 20px; }
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER ENTERPRISE -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Logística &middot; Transporte SUNAT RS 123-2022</div>
+                    <h1 class="inv-header-title">Guías de Remisión Electrónica (GRE Remitente)</h1>
+                    <div class="inv-header-desc">Emisión oficial de guías remitente y despachos mayoristas con código QR y validación CDR en tiempo real.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="exportarExcelGRE()" title="Descargar registro de Guías en Excel">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                        <span>Excel</span>
+                    </button>
+
+                    <button type="button" class="btn btn-primary" style="background:#D97706; color:#FFFFFF; border:none; font-weight:700; border-radius:12px; height:42px; padding:0 18px; display:inline-flex; align-items:center; gap:8px;" onclick="abrirModalNuevaGRE()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                        <span>Nueva Guía GRE</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS WITH SPARKLINES -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1: GUIAS EMITIDAS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m9 15 2 2 4-4" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Guías con CDR</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiGuias">3 guías</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>100% Aceptadas por SUNAT</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: MODALIDAD -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon purple">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Modalidad</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiModalidad" style="font-size:18px;">Transporte Público</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Marvisur / Grael / Chimbote Cargo</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: MOTIVO PRINCIPAL -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-list" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Motivo Principal</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiMotivo" style="font-size:18px;">Venta (01)</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Almacén Central &rarr; Agencia / Cliente</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: CONEXIÓN WEB SERVICE -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue" style="background:#ECFDF5; color:#059669;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="globe" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Servicio SUNAT</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiSunat" style="color:#059669; font-size:18px;">ONLINE ACTIVO</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Firma digital válida RS-123</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTRO Y BÚSQUEDA RÁPIDA -->
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:16px 20px; margin-bottom:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; box-shadow:0 2px 8px rgba(15,23,42,0.02);">
+                <div style="flex:1; min-width:240px; position:relative;">
+                    <input type="text" id="inputBuscarGRE" class="form-control" placeholder="Buscar por serie TS01, T001, destino, chofer o placa..." style="padding-left:36px; height:40px; border-radius:10px;" oninput="filtrarGREs()">
+                    <svg viewBox="0 0 24 24" style="position:absolute; left:12px; top:12px;" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                </div>
+                <select id="filtroMotivo" class="form-control" style="width:230px; height:40px; border-radius:10px;" onchange="filtrarGREs()">
+                    <option value="">Todos los Motivos</option>
+                    
+                    <option value="01">Venta / Envío Cliente (01)</option>
+                    <option value="08">Importación DUA (08)</option>
+                </select>
+                <button type="button" class="btn btn-outline" style="height:40px; border-radius:10px; font-weight:600;" onclick="reiniciarFiltros()">Limpiar</button>
+            </div>
+
+            <!-- DATA TABLE CARD -->
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                    <div>
+                        <span style="font-weight:800; font-size:14px; color:#0F172A;">Registro Oficial de Guías de Remisión Electrónica</span>
+                        <span style="font-size:12px; color:#64748B; margin-left:8px;">Trazabilidad de guías de remisión y despachos con CDR de SUNAT</span>
+                    </div>
+                    <span style="font-size:12px; font-family:var(--font-mono); color:#64748B; font-weight:700;" id="contadorRegistros">0 registros</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table" style="margin:0; width:100%;">
+                        <thead>
+                            <tr style="background:#F8FAFC;">
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Serie &amp; GRE</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Fecha Emisión</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Punto Partida</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Punto Llegada (Agencia)</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Empresa de Transporte</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Peso Total</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:center;">Estado SUNAT</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:center;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos">
+                            <tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B;">Cargando información...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODAL 1: EMITIR NUEVA GUÍA GRE REMITENTE (SUNAT) -->
+<!-- ========================================================================= -->
+<div class="custom-modal-backdrop" id="modalNuevaGREBackdrop" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(3px);">
+    <div style="background:#FFFFFF; width:95%; max-width:760px; border-radius:16px; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column; max-height:92vh;">
+        <!-- Header -->
+        <div style="background:#0F172A; color:#FFFFFF; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#F59E0B;">Normativa SUNAT &middot; Formato Electrónico GRE</span>
+                <h3 style="margin:2px 0 0 0; font-size:18px; font-weight:700;">Nueva Guía de Remisión Remitente (TS01 / T001)</h3>
+            </div>
+            <button type="button" onclick="cerrarModalNuevaGRE()" style="background:transparent; border:none; color:#94A3B8; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+        </div>
+
+        <!-- Body Form -->
+        <form id="formNuevaGRE" onsubmit="guardarNuevaGRE(event)" style="padding:22px 24px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:16px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Serie &amp; Correlativo</label>
+                    <input type="text" id="greSerie" class="form-control" value="TS01-00000043" readonly style="background:#F8FAFC; font-weight:700; color:#2563EB; font-family:var(--font-mono);">
+                </div>
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Fecha de Traslado</label>
+                    <input type="date" id="greFecha" class="form-control" required>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Motivo de Traslado</label>
+                    <select id="greMotivo" class="form-control" required>
+                        <option value="Venta (01)" selected>01 - Venta (Envío a Cliente / Encomienda)</option>
+                        <option value="Importacion (08)">08 - Importación / Retiro DUA Callao</option>
+                        <option value="Venta sujeta a confirmacion del comprador">Venta sujeta a confirmación del comprador</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Modalidad de Transporte SUNAT</label>
+                    <input type="text" id="greModalidad" class="form-control" value="TRANSPORTE PÚBLICO (Empresa de Envíos)" readonly style="background:#F8FAFC; font-weight:700; color:#0F172A;">
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Punto de Partida (Almacén Central)</label>
+                    <input type="text" id="greOrigen" class="form-control" value="JR. CUSCO 626 MESA REDONDA, CERCADO DE LIMA" readonly style="background:#F8FAFC; font-weight:700; color:#0F172A; font-size:12.5px;">
+                </div>
+                <div style="position:relative;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <label class="form-label" style="font-weight:700; font-size:12px; color:#334155; margin-bottom:0;">Agencia Shalom Destino (Dirección Exacta)</label>
+                        <span id="contadorSedesBadge" style="font-size:11px; font-weight:700; color:#DC2626; background:#FEF2F2; padding:2px 8px; border-radius:999px; border:1px solid #FECACA;">535 sedes</span>
+                    </div>
+                    <div style="position:relative;">
+                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#94A3B8; pointer-events:none; display:flex; align-items:center;">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                        </span>
+                        <input type="text" id="greBuscarAgenciaInput" class="form-control" placeholder="Buscar sede Shalom por departamento, calle o distrito..." style="padding-left:36px; padding-right:32px; font-weight:600; font-size:12.5px; border-radius:8px;" autocomplete="off" oninput="buscarAgenciasShalomGRE(this.value)" onfocus="mostrarListaAgenciasGRE(true)">
+                        <button type="button" onclick="limpiarBusquedaAgenciaGRE()" id="btnLimpiarAgencia" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:16px; padding:4px;">&times;</button>
+                    </div>
+
+                    <!-- Dropdown flotante de resultados -->
+                    <div id="dropdownAgenciasShalom" style="display:none; position:absolute; left:0; right:0; top:calc(100% + 4px); max-height:240px; overflow-y:auto; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,0.18); z-index:99999;">
+                        <!-- Llenado dinámicamente con JS -->
+                    </div>
+
+                    <!-- Valor seleccionado que viaja a la GRE -->
+                    <input type="hidden" id="greDestino" value="JR. LUNA PIZARRO 701, LA VICTORIA, LIMA">
+                    <div id="agenciaSeleccionadaTag" style="margin-top:6px; font-size:11.5px; font-weight:600; color:#166534; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:6px; padding:4px 10px; display:flex; align-items:center; gap:6px;">
+                        <span>📍 <strong>Sede Seleccionada:</strong> Jr. Luna Pizarro 701, La Victoria (Lima)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Datos Transportista Oficial (Únicamente Shalom) -->
+            <div id="bloqueTransportePublico" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:12px 14px; display:grid; grid-template-columns: 2fr 1fr; gap:12px; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; flex-shrink:0;">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14v10Z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+                    </span>
+                    <div style="flex:1;">
+                        <label class="form-label" style="font-weight:700; font-size:11px; color:#64748B; margin-bottom:2px;">Empresa de Transporte Oficial (SUNAT)</label>
+                        <input type="text" id="greEmpresaTransp" class="form-control" value="SHALOM EMPRESARIAL S.A.C." readonly style="background:#FFFFFF; font-weight:800; font-size:12.5px; color:#0F172A; height:34px;">
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:11px; color:#64748B; margin-bottom:2px;">RUC Transportista</label>
+                    <input type="text" id="greRucTransp" class="form-control" value="20518763341" readonly style="background:#FFFFFF; font-weight:800; font-size:12.5px; font-family:var(--font-mono); color:#0F172A; height:34px;">
+                </div>
+            </div>
+
+            <!-- Bultos y Mercadería -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Cantidad Total (Docenas / Unidades)</label>
+                    <input type="number" id="greBultos" class="form-control" value="10" min="1" required>
+                </div>
+                <div>
+                    <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Peso Total Aprox. (KGM)</label>
+                    <input type="number" id="grePeso" class="form-control" value="100.00" step="0.01" min="0.1" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label" style="font-weight:700; font-size:12px; color:#334155;">Descripción del Bien Transportado</label>
+                <textarea id="greItems" class="form-control" rows="2" style="font-size:12.5px;">SET DE TAZAS DE PORCELANA FINA X 6 PCS &amp; FLOREROS DE CERAMICA NORDICA</textarea>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px; border-top:1px solid #E2E8F0; padding-top:16px;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalNuevaGRE()" style="font-weight:600; border-radius:10px;">Cancelar</button>
+                <button type="submit" class="btn btn-primary" style="background:#059669; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; padding:0 20px; display:inline-flex; align-items:center; gap:8px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="send" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg>
+                    <span>Emitir y Transmitir a SUNAT</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODAL 2: VISOR OFICIAL PDF GUÍA DE REMISIÓN ELECTRÓNICA (SUNAT) -->
+<!-- ========================================================================= -->
+<div class="custom-modal-backdrop" id="modalVerGREBackdrop" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(5px); padding:16px;">
+    <div id="modalVerGRE" style="background:#0F172A; width:96%; max-width:1050px; border-radius:14px; box-shadow:0 25px 60px -12px rgba(0,0,0,0.5); overflow:hidden; display:flex; flex-direction:column; height:94vh;">
+        
+        <!-- Toolbar Superior Oficial -->
+        <div class="no-print" style="background:#0F172A; color:#FFFFFF; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155;">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <span class="status-pill" style="background:#059669; color:#FFFFFF; font-weight:800; padding:4px 12px; border-radius:999px; font-size:11.5px; letter-spacing:0.3px;">CDR SUNAT: ACEPTADA</span>
+                <div>
+                    <h3 style="margin:0; font-size:15px; font-weight:800; color:#FFFFFF;" id="modalDocTitle">Guía Electrónica SUNAT: EG07-00000029</h3>
+                    <span style="font-size:12px; color:#94A3B8;">Documento PDF Oficial SUNAT Remitente</span>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <a id="btnAbrirPDFExterno" href="pdf/guias/EG07-00000029.pdf" target="_blank" class="btn btn-outline" style="background:#0F7F9C; color:#FFFFFF; border:none; height:34px; font-size:12.5px; font-weight:700; border-radius:8px; padding:0 14px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;" title="Abrir en pestaña nueva">
+                    <span>Abrir PDF Completo</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                <a id="btnDescargarPDF" href="pdf/guias/EG07-00000029.pdf" download="Guia_SUNAT_EG07-00000029.pdf" class="btn btn-outline" style="background:#1E293B; color:#FFFFFF; border:1px solid #475569; height:34px; font-size:12.5px; font-weight:700; border-radius:8px; padding:0 14px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Descargar</span>
+                </a>
+                <button type="button" onclick="imprimirPDFGRE()" class="btn btn-primary" style="background:#F59E0B; color:#000000; border:none; height:34px; font-size:12.5px; font-weight:800; border-radius:8px; padding:0 14px; display:inline-flex; align-items:center; gap:6px;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>Imprimir</span>
+                </button>
+                <button type="button" onclick="cerrarModalVerGRE()" style="background:transparent; border:none; color:#94A3B8; font-size:26px; cursor:pointer; line-height:1; margin-left:6px; padding:0 4px;" title="Cerrar">&times;</button>
+            </div>
+        </div>
+
+        <!-- Visor PDF Oficial SUNAT Directo -->
+        <div style="flex:1; width:100%; height:calc(100% - 60px); background:#334155; position:relative; overflow:hidden;">
+            <iframe id="frameVisorPDF" src="pdf/guias/EG07-00000029.pdf" style="width:100%; height:100%; border:none; display:block; background:#FFFFFF;" title="Visor Oficial Guía de Remisión SUNAT"></iframe>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let guiasState = [
+    { 
+        id: 1,
+        serie: 'EG07-00000029', 
+        fecha: '2026-09-29', 
+        emisor: {
+            comercial: "D'TALLES IMPORT",
+            razonSocial: "D'TALLES IMPORT S.A.C.",
+            ruc: '20602278043',
+            direccion: 'Jr. Cusco Nro. 626 Int. E38 Galería Mesa Redonda - Cercado de Lima'
+        },
+        destinatario: "LIBRERIA PROYECTOS E.I.R.L.",
+        destinatarioDoc: '20531846185',
+        origen: 'JR. CUSCO NRO. 626 INT. E38 MESA REDONDA, CERCADO DE LIMA (150101)', 
+        destino: 'AV. NEPEÑA MZ. B LOTE. 11A - CASMA - ANCASH (AGENCIA SHALOM)', 
+        motivo: '01 - Venta', 
+        modalidad: '01 - TRANSPORTE PÚBLICO',
+        transportista: 'SHALOM EMPRESARIAL S.A.C.',
+        rucTransportista: '20518763341',
+        mtc: '042152CNG',
+        chofer: 'SHALOM EMPRESARIAL S.A.C.',
+        dniChofer: '20518763341',
+        placa: 'ENCOMIENDA SHALOM',
+        bultos: 55,
+        peso: '60', 
+        facturaRef: 'E001-147',
+        obs: 'Doc. Referencia: Factura:E001-147 · Encomienda Oficial SHALOM CASMA',
+        estado: 'ACEPTADA SUNAT',
+        items: [
+            { num: 1, codigo: 'YW-45', desc: 'TOMATODOS INFANTILES Y JUGUETES DIDACTICOS NOVEDAD', cant: 55, unidad: 'DOCENA' }
+        ]
+    },
+    { 
+        id: 2,
+        serie: 'EG07-00000030', 
+        fecha: '2026-09-29', 
+        emisor: {
+            comercial: "D'TALLES IMPORT",
+            razonSocial: "D'TALLES IMPORT S.A.C.",
+            ruc: '20602278043',
+            direccion: 'Jr. Cusco Nro. 626 Int. E38 Galería Mesa Redonda - Cercado de Lima'
+        },
+        destinatario: "ELGUERA HUILCAPAS FLOR DE LIZ",
+        destinatarioDoc: '10450644469',
+        origen: 'JR. CUSCO NRO. 626 INT. E38 MESA REDONDA, CERCADO DE LIMA (150101)', 
+        destino: 'AV. PARDO NRO. 651 (FRENTE MONU BOLOGNESI) - CUSCO (AGENCIA SHALOM)', 
+        motivo: '01 - Venta', 
+        modalidad: '01 - TRANSPORTE PÚBLICO',
+        transportista: 'SHALOM EMPRESARIAL S.A.C.',
+        rucTransportista: '20518763341',
+        mtc: '042152CNG',
+        chofer: 'SHALOM EMPRESARIAL S.A.C.',
+        dniChofer: '20518763341',
+        placa: 'ENCOMIENDA SHALOM',
+        bultos: 30,
+        peso: '80', 
+        facturaRef: 'E001-148',
+        obs: 'Doc. Referencia: Factura:E001-148 · Encomienda SHALOM CUSCO',
+        estado: 'ACEPTADA SUNAT',
+        items: [
+            { num: 1, codigo: 'PROD-00118', desc: 'FLORERO DE CERAMICA NORDICA Y ADORNOS DECORATIVOS', cant: 30, unidad: 'UNIDAD' }
+        ]
+    },
+    { 
+        id: 3,
+        serie: 'EG07-00000031', 
+        fecha: '2026-09-29', 
+        emisor: {
+            comercial: "D'TALLES IMPORT",
+            razonSocial: "D'TALLES IMPORT S.A.C.",
+            ruc: '20602278043',
+            direccion: 'Jr. Cusco Nro. 626 Int. E38 Galería Mesa Redonda - Cercado de Lima'
+        },
+        destinatario: "BENITOYS EL MUNDO DE LOS JUGUETES S.A.C.",
+        destinatarioDoc: '20610323759',
+        origen: 'JR. CUSCO NRO. 626 INT. E38 MESA REDONDA, CERCADO DE LIMA (150101)', 
+        destino: 'JR. JOSE CARLOS MARIATEGUI NRO. 247 URB. SAN JOSE I - JULIACA (211101)', 
+        motivo: '01 - Venta', 
+        modalidad: '01 - TRANSPORTE PÚBLICO',
+        transportista: 'AREQUIPA EXPRESO MARVISUR EIRL',
+        rucTransportista: '20498189637',
+        mtc: '042152CNG',
+        chofer: 'AREQUIPA EXPRESO MARVISUR EIRL',
+        dniChofer: '20498189637',
+        placa: 'MTC: 042152CNG',
+        bultos: 84,
+        peso: '80', 
+        facturaRef: 'E001-149',
+        obs: 'Doc. Referencia: Factura:E001-149 · Arequipa Expreso Marvisur (Juliaca)',
+        estado: 'ACEPTADA SUNAT',
+        items: [
+            { num: 1, codigo: 'KT-16', desc: 'JUGUETES DIDACTICOS Y MODELOS SURTIDOS AL POR MAYOR', cant: 84, unidad: 'UNIDAD' }
+        ]
+    }
+];
+
+function renderTablaGRE(lista) {
+    const tbody = document.getElementById('tablaDatos');
+    document.getElementById('contadorRegistros').textContent = `${lista.length} guías emitidas`;
+    document.getElementById('kpiGuias').textContent = `${lista.length} guías`;
+
+    if (!lista.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B; font-size:15px;">No se encontraron guías con el filtro seleccionado.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = lista.map(g => `
+        <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:14px 18px;">
+                <div style="font-weight:800; color:#0F7F9C; font-family:var(--font-mono); font-size:15px; letter-spacing:0.3px;">${g.serie}</div>
+                <div style="font-size:12.5px; color:#64748B; margin-top:2px;">
+                    <span style="background:#F1F5F9; padding:2px 6px; border-radius:4px; font-weight:700; color:#334155;">Fac: ${g.facturaRef || 'E001'}</span>
+                </div>
+            </td>
+            <td style="padding:14px 18px;">
+                <span style="font-family:var(--font-mono); font-size:14.5px; color:#334155; font-weight:600;">${g.fecha}</span>
+            </td>
+            <td style="padding:14px 18px;">
+                <div style="font-size:14px; color:#0F172A; font-weight:600; line-height:1.35;">${g.origen}</div>
+                <div style="font-size:12px; color:#64748B;">Almacén Central Mesa Redonda</div>
+            </td>
+            <td style="padding:14px 18px;">
+                <div style="font-size:14px; color:#0F172A; font-weight:700; line-height:1.35;">${g.destino}</div>
+                <div style="font-size:12.5px; color:#0F7F9C; font-weight:600; margin-top:2px;">👤 ${g.destinatario}</div>
+            </td>
+            <td style="padding:14px 18px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; ${g.transportista.includes('SHALOM') ? 'background:#FEF2F2; border:1px solid #FECACA; color:#DC2626;' : 'background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8;'} flex-shrink:0;">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14v10Z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+                    </span>
+                    <div>
+                        <div style="font-size:14px; font-weight:800; color:#0F172A; letter-spacing:-0.2px;">${g.transportista}</div>
+                        <div style="font-size:12px; color:#64748B; font-family:var(--font-mono); font-weight:600;">RUC ${g.rucTransportista} ${g.mtc ? `&bull; MTC ${g.mtc}` : ''}</div>
+                    </div>
+                </div>
+            </td>
+            <td style="padding:14px 18px;">
+                <span style="font-family:var(--font-mono); font-weight:800; font-size:15px; color:#0F172A;">${g.peso} KGM</span>
+                <div style="font-size:12.5px; color:#64748B;">${g.bultos} bultos / und</div>
+            </td>
+            <td style="padding:14px 18px; text-align:center;">
+                <span class="status-pill" style="background:#ECFDF5; color:#0F8F6C; font-weight:700; padding:5px 12px; border-radius:999px; font-size:12px; border:1px solid #A7F3D0; white-space:nowrap;">
+                    ${g.estado}
+                </span>
+            </td>
+            <td style="padding:14px 18px; text-align:center;">
+                <div style="display:inline-flex; gap:6px; align-items:center;">
+                    <button type="button" class="btn btn-outline" style="height:36px; padding:0 14px; font-size:13px; font-weight:700; border-radius:8px; border-color:#CBD5E1; color:#0F172A; display:inline-flex; align-items:center; gap:6px;" onclick="verDetalleGRE(${g.id})" title="Ver Guía PDF Oficial SUNAT">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        <span>Ver PDF Oficial SUNAT</span>
+                    </button>
+                    <a href="pdf/guias/${g.serie}.pdf?v=2026.10" target="_blank" class="btn btn-outline" style="height:36px; width:36px; padding:0; border-radius:8px; border-color:#CBD5E1; color:#0F7F9C; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;" title="Abrir PDF en pestaña nueva">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function filtrarGREs() {
+    const q = document.getElementById('inputBuscarGRE').value.toLowerCase().trim();
+    const motivo = document.getElementById('filtroMotivo').value;
+
+    const filtradas = guiasState.filter(g => {
+        const matchQ = !q || g.serie.toLowerCase().includes(q) || g.destino.toLowerCase().includes(q) || g.destinatario.toLowerCase().includes(q) || g.transportista.toLowerCase().includes(q) || (g.facturaRef && g.facturaRef.toLowerCase().includes(q));
+        const matchMotivo = !motivo || g.motivo.includes(`(${motivo})`) || g.motivo.startsWith(motivo);
+        return matchQ && matchMotivo;
+    });
+
+    renderTablaGRE(filtradas);
+}
+
+function reiniciarFiltros() {
+    document.getElementById('inputBuscarGRE').value = '';
+    document.getElementById('filtroMotivo').value = '';
+    renderTablaGRE(guiasState);
+}
+
+function abrirModalNuevaGRE() {
+    document.getElementById('greFecha').value = new Date().toISOString().split('T')[0];
+    const siguienteNum = String(guiasState.length + 30).padStart(8, '0');
+    document.getElementById('greSerie').value = `EG07-${siguienteNum}`;
+    document.getElementById('modalNuevaGREBackdrop').style.display = 'flex';
+}
+
+function cerrarModalNuevaGRE() {
+    document.getElementById('modalNuevaGREBackdrop').style.display = 'none';
+}
+
+function guardarNuevaGRE(e) {
+    e.preventDefault();
+    const nueva = {
+        id: Date.now(),
+        serie: document.getElementById('greSerie').value,
+        fecha: document.getElementById('greFecha').value,
+        emisor: {
+            comercial: "D'TALLES IMPORT",
+            razonSocial: "D'TALLES IMPORT S.A.C.",
+            ruc: '20602278043',
+            direccion: 'JR. CUSCO NRO. 626 INT. E38 GALERIA MESA REDONDA - CERCADO DE LIMA'
+        },
+        destinatario: "CLIENTE FINAL / RECEPTOR ENCOMIENDA",
+        destinatarioDoc: '00000000',
+        origen: document.getElementById('greOrigen').value,
+        destino: document.getElementById('greDestino').value,
+        motivo: document.getElementById('greMotivo').value,
+        modalidad: '01 - TRANSPORTE PÚBLICO',
+        transportista: document.getElementById('greEmpresaTransp').value,
+        rucTransportista: document.getElementById('greRucTransp').value,
+        chofer: document.getElementById('greEmpresaTransp').value,
+        dniChofer: document.getElementById('greRucTransp').value,
+        placa: 'AGENCIA DE CARGA',
+        bultos: parseInt(document.getElementById('greBultos').value) || 1,
+        peso: (parseFloat(document.getElementById('grePeso').value) || 1).toFixed(0),
+        facturaRef: 'E001-150',
+        obs: `Doc. Referencia: Factura:E001-150 · Despacho Almacén Central Jr. Cusco 626`,
+        estado: 'ACEPTADA SUNAT',
+        items: [
+            { num: 1, codigo: 'YW-99', desc: document.getElementById('greItems').value.toUpperCase(), cant: parseInt(document.getElementById('greBultos').value) || 10, unidad: 'UNIDAD' }
+        ]
+    };
+
+    guiasState.unshift(nueva);
+    cerrarModalNuevaGRE();
+    renderTablaGRE(guiasState);
+    mostrarToast(`Guía ${nueva.serie} emitida y transmitida a SUNAT con éxito.`, 'success');
+}
+
+function verDetalleGRE(id) {
+    const g = guiasState.find(x => x.id === id) || guiasState[0];
+    const pdfUrl = `pdf/guias/${g.serie}.pdf?v=2026.10`;
+    
+    const titleEl = document.getElementById('modalDocTitle');
+    if (titleEl) {
+        titleEl.textContent = `Guía Electrónica SUNAT: ${g.serie}`;
+    }
+    
+    const frame = document.getElementById('frameVisorPDF');
+    if (frame) {
+        frame.src = pdfUrl;
+    }
+    
+    const btnOpen = document.getElementById('btnAbrirPDFExterno');
+    if (btnOpen) {
+        btnOpen.href = pdfUrl;
+    }
+    
+    const btnDl = document.getElementById('btnDescargarPDF');
+    if (btnDl) {
+        btnDl.href = pdfUrl;
+        btnDl.setAttribute('download', `Guia_SUNAT_${g.serie}.pdf`);
+    }
+
+    document.getElementById('modalVerGREBackdrop').style.display = 'flex';
+}
+
+function imprimirPDFGRE() {
+    const frame = document.getElementById('frameVisorPDF');
+    if (frame && frame.contentWindow) {
+        try {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+            return;
+        } catch(e) {
+            console.warn('Native iframe print restricted, opening print window:', e);
+        }
+    }
+    window.open(document.getElementById('btnAbrirPDFExterno').href, '_blank');
+}
+
+function cerrarModalVerGRE() {
+    document.getElementById('modalVerGREBackdrop').style.display = 'none';
+    const frame = document.getElementById('frameVisorPDF');
+    if (frame) frame.src = 'about:blank';
+}
+
+function exportarExcelGRE() {
+    let csv = "Serie;Fecha;Destinatario;Origen;Destino;Chofer;DNI;Placa;Peso;Bultos;Estado SUNAT\n";
+    guiasState.forEach(g => {
+        csv += `"${g.serie}";"${g.fecha}";"${g.destinatario}";"${g.origen}";"${g.destino}";"${g.chofer}";"${g.dniChofer}";"${g.placa}";"${g.peso}";"${g.bultos}";"${g.estado}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Reporte_Guias_GRE_SUNAT_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    mostrarToast('Reporte de Guías GRE exportado correctamente.', 'success');
+}
+
+let agenciasShalomCatalog = [];
+
+async function cargarCatalogoAgenciasShalom() {
+    try {
+        const resp = await fetch('data/agencias-shalom.json');
+        if (resp.ok) {
+            agenciasShalomCatalog = await resp.json();
+            const badge = document.getElementById('contadorSedesBadge');
+            if (badge) badge.textContent = `${agenciasShalomCatalog.length} sedes oficiales`;
+        }
+    } catch(err) {
+        console.warn('No se pudo cargar data/agencias-shalom.json:', err);
+    }
+}
+
+function buscarAgenciasShalomGRE(query) {
+    const dropdown = document.getElementById('dropdownAgenciasShalom');
+    const btnLimpiar = document.getElementById('btnLimpiarAgencia');
+    if (!dropdown) return;
+
+    if (btnLimpiar) btnLimpiar.style.display = query ? 'block' : 'none';
+
+    const q = (query || '').toLowerCase().trim();
+    if (!agenciasShalomCatalog.length) {
+        dropdown.style.display = 'none';
+        return;
+    }
+
+    let filtradas = [];
+    if (!q) {
+        filtradas = agenciasShalomCatalog.slice(0, 30); // Primeras 30 por defecto
+    } else {
+        filtradas = agenciasShalomCatalog.filter(a => 
+            a.direccion.toLowerCase().includes(q) || 
+            a.region.toLowerCase().includes(q)
+        ).slice(0, 40);
+    }
+
+    if (!filtradas.length) {
+        dropdown.innerHTML = `<div style="padding:14px; text-align:center; color:#64748B; font-size:12px;">No se encontraron sedes Shalom con "<strong>${query}</strong>"</div>`;
+        dropdown.style.display = 'block';
+        return;
+    }
+
+    dropdown.innerHTML = filtradas.map(a => `
+        <div onclick="seleccionarAgenciaShalomGRE('${a.direccion.replace(/'/g, "\\'")}', '${a.region.replace(/'/g, "\\'")}')" 
+             style="padding:10px 14px; border-bottom:1px solid #F1F5F9; cursor:pointer; transition:background 0.15s ease;"
+             onmouseover="this.style.background='#F8FAFC'" 
+             onmouseout="this.style.background='#FFFFFF'">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <span style="font-weight:700; font-size:12px; color:#DC2626; text-transform:uppercase;">${a.region}</span>
+                <span style="font-size:10.5px; color:#94A3B8; font-weight:600;">Sede Oficial Shalom</span>
+            </div>
+            <div style="font-size:12.5px; color:#0F172A; font-weight:600; line-height:1.3;">
+                📍 ${a.direccion}
+            </div>
+        </div>
+    `).join('');
+
+    dropdown.style.display = 'block';
+}
+
+function mostrarListaAgenciasGRE(mostrar) {
+    if (mostrar) {
+        const val = document.getElementById('greBuscarAgenciaInput').value;
+        buscarAgenciasShalomGRE(val);
+    }
+}
+
+function seleccionarAgenciaShalomGRE(direccion, region) {
+    document.getElementById('greDestino').value = `${direccion} (${region})`;
+    document.getElementById('greBuscarAgenciaInput').value = direccion;
+    
+    const tag = document.getElementById('agenciaSeleccionadaTag');
+    if (tag) {
+        tag.innerHTML = `<span>📍 <strong>Sede Seleccionada:</strong> ${direccion} &middot; <span style="color:#DC2626; font-weight:700;">${region}</span></span>`;
+    }
+    
+    document.getElementById('dropdownAgenciasShalom').style.display = 'none';
+    const btnLimpiar = document.getElementById('btnLimpiarAgencia');
+    if (btnLimpiar) btnLimpiar.style.display = 'block';
+}
+
+function limpiarBusquedaAgenciaGRE() {
+    const input = document.getElementById('greBuscarAgenciaInput');
+    if (input) {
+        input.value = '';
+        input.focus();
+    }
+    const btnLimpiar = document.getElementById('btnLimpiarAgencia');
+    if (btnLimpiar) btnLimpiar.style.display = 'none';
+    buscarAgenciasShalomGRE('');
+}
+
+// Cerrar dropdown al hacer click fuera
+document.addEventListener('click', (e) => {
+    const input = document.getElementById('greBuscarAgenciaInput');
+    const dropdown = document.getElementById('dropdownAgenciasShalom');
+    if (dropdown && input && !input.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.style.display = 'none';
+    }
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    renderTablaGRE(guiasState);
+    cargarCatalogoAgenciasShalom();
+});
+</script>
+</body>
+</html>
+

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entradas de Mercadería &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER IDENTICAL TO TARGET DESIGN -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Almacén Central &middot; Abastecimiento</div>
+                    <h1 class="inv-header-title">Entradas de Mercadería &amp; Recepción</h1>
+                    <div class="inv-header-desc">Registra mercadería recibida y consulta sus movimientos en el almacén.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Fecha actual</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="exportarEntradas()" title="Exportar reporte a Excel">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                        <span>Excel</span>
+                    </button>
+
+                    <button type="button" class="btn-yellow-hero" onclick="abrirModalEntrada()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 16h6" /><path d="M19 13v6" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></svg>
+                        <span>Registrar Ingreso</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS WITH SPARKLINES -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1: OPERACIONES DE INGRESO -->
+                <div class="inv-kpi-card" onclick="cargarHistorialEntradas()">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 16h6" /><path d="M19 13v6" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Operaciones de Ingreso</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiEntradasTotal">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Lotes procesados</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: UNIDADES RECIBIDAS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Unidades Físicas</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiUnidadesEntradas">0 und.</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Unidades registradas</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: INVERSIÓN TOTAL -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon purple">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="coins" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Importe de entradas</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiMontoEntradas">S/ 0.00</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Monto de entradas registradas</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: PROVEEDORES ACTIVOS -->
+                <div class="inv-kpi-card" onclick="window.location.href='proveedores.html'">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue" style="background:#ECFDF5; color:#059669;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Proveedores Mayoristas</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiProveedoresTotal">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Distribuidores registrados</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEARCH & FILTER BAR -->
+            <div class="inv-filter-card">
+                <div class="inv-search-input-wrap" style="flex:1; max-width:420px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    <input type="text" aria-label="Buscar entradas por SKU, producto o factura" id="busquedaEntradas" placeholder="Buscar por código SKU, artículo o N° factura..." oninput="filtrarEntradasTabla()">
+                </div>
+
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-size:12px; font-weight:700; color:#64748B; font-family:var(--font-mono); padding:6px 12px; background:#F1F5F9; border-radius:8px;" id="totalEntradasBadge">
+                        0 ingresos
+                    </span>
+                </div>
+            </div>
+
+            <!-- DATA TABLE CARD -->
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                    <div>
+                        <span style="font-weight:800; font-size:14px; color:#0F172A;">Entradas registradas</span>
+                        <span style="font-size:12px; color:#64748B; margin-left:8px;">Incremento de inventario y lotes</span>
+                    </div>
+                    <span style="font-size:11.5px; color:#64748B; font-weight:600;">Hasta 200 movimientos disponibles · Almacén Central</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table" style="margin:0; width:100%;">
+                        <thead>
+                            <tr style="background:#F8FAFC;">
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Artículo Recibido</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Código SKU</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Fecha &amp; Hora</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Tipo Operación</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">N° Factura / Proveedor</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Cantidad</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Costo Total</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEntradas">
+                            <tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B;">Cargando historial de entradas...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- MODAL REGISTRO DE ENTRADA -->
+<div id="modalEntrada" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:99999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+    <div class="modal-box-modern" style="max-width:540px; width:100%; background:#FFFFFF; border-radius:16px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:18px 24px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#F8FAFC;">
+            <div style="font-size:16px; font-weight:800; color:#0F172A;">Registrar Ingreso de Mercadería</div>
+            <button type="button" onclick="cerrarModalEntrada()" style="background:transparent; border:none; color:#64748B; font-size:20px; cursor:pointer; width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center;">&times;</button>
+        </div>
+        <div style="padding:20px 24px;">
+            <form id="formEntrada">
+                <p class="form-note">Selecciona si es compra nacional o importación con DUA/Landed, producto, proveedor y cantidades.</p>
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Tipo de Ingreso al Almacén *</label>
+                    <select id="tipoIngresoEntrada" required style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; font-weight:700; color:#0F172A; outline:none; background:#FFFFFF;" onchange="toggleCamposDUAEntrada()">
+                        <option value="LOCAL">Compra Local Nacional (Factura Comercial)</option>
+                        <option value="DUA">Importación Marítima (DUA Callao / Landed Cost)</option>
+                    </select>
+                </div>
+
+                <!-- Bloque adicional para Importación Marítima / DUA -->
+                <div id="bloqueDUAEntrada" style="display:none; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #EDF2F7; padding-bottom:8px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:6px; background:#EEF2FF; border:1px solid #E0E7FF; color:#4338CA;">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+                            </span>
+                            <span style="font-size:12px; font-weight:800; color:#0F172A; text-transform:uppercase; letter-spacing:0.3px;">Régimen de Importación Marítima (Callao)</span>
+                        </div>
+                        <span style="font-size:10.5px; font-weight:700; color:#4338CA; background:#EEF2FF; padding:2px 8px; border-radius:999px; border:1px solid #C7D2FE;">Costeo Landed</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <div>
+                            <label style="display:block; font-size:11px; font-weight:700; color:#1E3A8A; margin-bottom:3px;">N° DUA / Declaración Aduanas</label>
+                            <input type="text" id="nroDUAEntrada" value="118-2026-10-004521" placeholder="Ej: 118-2026-10-004521" style="width:100%; height:36px; padding:0 10px; border:1px solid #93C5FD; border-radius:8px; font-size:12px; background:#FFF;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:11px; font-weight:700; color:#1E3A8A; margin-bottom:3px;">Flete + Seguro Prorrateado (S/)</label>
+                            <input type="number" step="0.01" min="0" id="fleteDUAEntrada" value="120.00" placeholder="0.00" style="width:100%; height:36px; padding:0 10px; border:1px solid #93C5FD; border-radius:8px; font-size:12px; background:#FFF;" oninput="calcularTotalIngreso()">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Artículo del Catálogo *</label>
+                    <select id="productoIdEntrada" required style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none; background:#F8FAFC;" onchange="alSeleccionarProductoEntrada()">
+                        <option value="">Selecciona un producto del catálogo...</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Proveedor / Importador *</label>
+                    <select id="proveedorIdEntrada" required style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none; background:#F8FAFC;">
+                        <option value="">Selecciona proveedor distribuidor...</option>
+                    </select>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Cantidad recibida (und.) *</label>
+                        <input type="number" id="cantidadEntrada" required min="1" placeholder="Ej: 50" style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none;" oninput="calcularTotalIngreso()">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Costo Unitario (S/) *</label>
+                        <input type="number" step="0.01" min="0" id="costoEntrada" required placeholder="0.00" style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none;" oninput="calcularTotalIngreso()">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">N° Factura / Guía de Remisión *</label>
+                    <input type="text" id="numeroFactura" required placeholder="Ej: F001-008492" style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none;">
+                </div>
+
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:12px 16px; border-radius:10px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:12.5px; font-weight:700; color:#64748B;">Total de la entrada:</span>
+                    <strong style="font-size:18px; font-weight:800; color:#0F172A; font-family:var(--font-mono);" id="totalCompraDisplay">S/ 0.00</strong>
+                </div>
+
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button type="button" class="btn btn-outline" onclick="cerrarModalEntrada()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btnConfirmarIngreso">Registrar Ingreso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL NOTA DE ENTRADA A ALMACÉN (IMPRIMIBLE) -->
+<div id="modalNotaEntrada" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:99999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+    <div class="modal-box-modern" style="max-width:460px; width:100%; background:#FFFFFF; border-radius:16px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#F8FAFC;">
+            <div style="font-size:15px; font-weight:800; color:#0F172A;">Nota de Entrada a Almacén</div>
+            <button type="button" onclick="cerrarNotaEntrada()" style="background:transparent; border:none; color:#64748B; font-size:20px; cursor:pointer; width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center;">&times;</button>
+        </div>
+        <div style="padding:20px;">
+            <div id="ticketEntradaImpresion" style="background:#fff; border:1px solid #E2E8F0; border-radius:10px; padding:16px; font-size:12px; color:#1A1A1A;">
+                <div style="text-align:center; border-bottom:1.5px solid #E2E8F0; padding-bottom:8px; margin-bottom:8px;">
+                    <div style="font-weight:800; font-size:14.5px; color:#0F172A;">D'TALLES IMPORT S.A.C.</div>
+                    <div style="font-size:11px; color:#64748B;">R.U.C. N° 20602278043 &middot; ALMACÉN CENTRAL</div>
+                    <div style="font-size:10px; color:#64748B;">Bazar, Decoración y Artículos para el Hogar</div>
+                    <div style="font-size:12px; font-weight:800; margin-top:6px; color:#1A1A1A;">NOTA DE ENTRADA / INGRESO DE STOCK</div>
+                    <div style="font-size:10px; color:#64748B;" id="tckEntradaFecha">Fecha: 01/01/2026 00:00</div>
+                </div>
+
+                <div style="font-size:11px; margin-bottom:8px; background:#F8FAFC; padding:8px 10px; border-radius:6px;">
+                    <div><strong>PROVEEDOR:</strong> <span id="tckEntradaProveedor">-</span></div>
+                    <div><strong>COMPROBANTE / FACTURA:</strong> <span id="tckEntradaFactura">-</span></div>
+                </div>
+
+                <div style="border-bottom:1px solid #E2E8F0; border-top:1px solid #E2E8F0; padding:8px 0; margin-bottom:8px;" id="tckEntradaItems"></div>
+
+                <div style="display:flex; justify-content:space-between; font-weight:800; font-size:13.5px; margin-top:6px;">
+                    <span>MONTO TOTAL DE INGRESO:</span>
+                    <span id="tckEntradaTotal" style="font-family:var(--font-mono);">S/ 0.00</span>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:20px; padding-top:10px; border-top:1px solid #E2E8F0; font-size:10px; text-align:center; color:#64748B;">
+                    <div>
+                        ____________________<br>
+                        <strong>Resp. de Almacén</strong>
+                    </div>
+                    <div>
+                        ____________________<br>
+                        <strong>V°B° Administración</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:14px;">
+                <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarNotaEntrada()">Cerrar</button>
+                <button type="button" class="btn btn-primary" style="flex:1;" onclick="imprimirNotaEntradaPDF()">Imprimir Comprobante (PDF)</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let productosCache = [];
+let movimientosEntradas = [];
+let entradasLoadState = 'loading';
+let proveedoresCache = [];
+
+async function cargarDatosIniciales() {
+    try {
+        const [resProds, resProv] = await Promise.all([
+            fetch('/api/productos'),
+            fetch('/api/proveedores')
+        ]);
+        if (!resProds.ok || !resProv.ok) throw new Error('Datos de productos y proveedores no disponibles.');
+        productosCache = await resProds.json();
+        proveedoresCache = await resProv.json();
+        if (!Array.isArray(productosCache) || !Array.isArray(proveedoresCache)) throw new Error('Respuesta inválida.');
+
+        document.getElementById('kpiProveedoresTotal').textContent = proveedoresCache.length;
+
+        // Llenar selects
+        const selProd = document.getElementById('productoIdEntrada');
+        selProd.innerHTML = '<option value="">Selecciona un producto del catálogo...</option>' +
+            productosCache.map(p => `<option value="${p.id}" data-costo="${p.costo}">[${p.codigo}] ${p.nombre} (Stock actual: ${p.stock})</option>`).join('');
+
+        const selProv = document.getElementById('proveedorIdEntrada');
+        selProv.innerHTML = '<option value="">Selecciona proveedor distribuidor...</option>' +
+            proveedoresCache.map(pr => `<option value="${pr.id}">[RUC: ${pr.ruc}] ${pr.razon_social}</option>`).join('');
+
+    } catch (e) {
+        document.getElementById('kpiProveedoresTotal').textContent = '—';
+        mostrarToast('No se pudieron cargar los productos o proveedores. Actualiza la página para reintentar.', 'error');
+    }
+}
+
+function toggleCamposDUAEntrada() {
+    const tipo = document.getElementById("tipoIngresoEntrada").value;
+    const bloqueDUA = document.getElementById("bloqueDUAEntrada");
+    if (tipo === "DUA") {
+        if (bloqueDUA) bloqueDUA.style.display = "block";
+    } else {
+        if (bloqueDUA) bloqueDUA.style.display = "none";
+        const flete = document.getElementById("fleteDUAEntrada");
+        if (flete) flete.value = "";
+    }
+    calcularTotalIngreso();
+}
+
+function alSeleccionarProductoEntrada() {
+    const sel = document.getElementById('productoIdEntrada');
+    const opt = sel.options[sel.selectedIndex];
+    const costo = opt ? opt.getAttribute('data-costo') : '';
+    if (costo) {
+        document.getElementById('costoEntrada').value = Number(costo).toFixed(2);
+    }
+    calcularTotalIngreso();
+}
+
+function calcularTotalIngreso() {
+    const cant = Number(document.getElementById('cantidadEntrada').value) || 0;
+    const cost = Number(document.getElementById('costoEntrada').value) || 0;
+    const tipo = document.getElementById('tipoIngresoEntrada')?.value || 'LOCAL';
+    const flete = tipo === 'DUA' ? (Number(document.getElementById('fleteDUAEntrada')?.value) || 0) : 0;
+    const subtotalBase = cant * cost;
+    const totalLanded = subtotalBase + flete;
+    const costoFinalUnitario = cant > 0 ? (totalLanded / cant) : cost;
+    if (tipo === 'DUA' && flete > 0) {
+        document.getElementById('totalCompraDisplay').innerHTML = `${money(totalLanded)} <span style="font-size:11px; color:#1E40AF; font-weight:700;">(Costo Real: S/ ${costoFinalUnitario.toFixed(2)}/u)</span>`;
+    } else {
+        document.getElementById('totalCompraDisplay').textContent = money(subtotalBase);
+    }
+}
+
+async function cargarHistorialEntradas() {
+    entradasLoadState = 'loading';
+    document.getElementById('tablaEntradas').innerHTML = '<tr><td colspan="8" class="table-state" role="status">Cargando entradas…</td></tr>';
+    ['kpiEntradasTotal','kpiUnidadesEntradas','kpiMontoEntradas'].forEach(id => document.getElementById(id).textContent = '—');
+    try {
+        const res = await fetch('/api/inventario/movimientos');
+        if (!res.ok) throw new Error('Historial no disponible.');
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error('Respuesta inválida.');
+        movimientosEntradas = data.filter(m => m.tipo === 'Entrada');
+        entradasLoadState = 'ready';
+        actualizarKpisEntradas(movimientosEntradas);
+        filtrarEntradasTabla();
+    } catch (e) {
+        entradasLoadState = 'error';
+        document.getElementById('totalEntradasBadge').textContent = 'Datos no disponibles';
+        document.getElementById('tablaEntradas').innerHTML = '<tr><td colspan="8" class="table-state state-error" role="alert">No se pudieron cargar las entradas. <button type="button" class="btn btn-outline" onclick="cargarHistorialEntradas()">Reintentar</button></td></tr>';
+    }
+}
+
+function actualizarKpisEntradas(entradas) {
+    document.getElementById('kpiEntradasTotal').textContent = entradas.length;
+    document.getElementById('totalEntradasBadge').textContent = `${entradas.length} ingresos`;
+    const unidades = entradas.reduce((acc, it) => acc + Number(it.cantidad || 0), 0);
+    const monto = entradas.reduce((acc, it) => acc + Number(it.monto || 0), 0);
+    document.getElementById('kpiUnidadesEntradas').textContent = `${unidades.toLocaleString()} und.`;
+    document.getElementById('kpiMontoEntradas').textContent = money(monto);
+}
+
+function filtrarEntradasTabla() {
+    if (entradasLoadState !== 'ready') return;
+    const q = (document.getElementById('busquedaEntradas').value || '').toLowerCase().trim();
+    let lista = movimientosEntradas;
+
+    if (q) {
+        lista = lista.filter(m => 
+            (m.producto_nombre || '').toLowerCase().includes(q) ||
+            (m.producto_codigo || '').toLowerCase().includes(q) ||
+            (m.motivo || '').toLowerCase().includes(q)
+        );
+    }
+
+    const tbody = document.getElementById('tablaEntradas');
+    if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B;">No se encontraron ingresos con ese filtro.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = lista.map(m => {
+        const fecha = new Date(m.fecha);
+        const fechaStr = fecha.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const horaStr = fecha.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+        return `
+            <tr style="border-bottom:1px solid #F1F5F9;">
+                <td style="padding:12px 18px;">
+                    <div style="font-weight:700; color:#0F172A; font-size:13px;">${m.producto_nombre}</div>
+                </td>
+                <td style="padding:12px 18px;">
+                    <span class="sku-tag">${m.producto_codigo}</span>
+                </td>
+                <td style="padding:12px 18px;">
+                    <div style="font-weight:600; color:#0F172A; font-size:12px; font-family:var(--font-mono);">${fechaStr}</div>
+                    <div style="font-size:11px; color:#64748B;">${horaStr}</div>
+                </td>
+                <td style="padding:12px 18px;">
+                    <span class="status-indicator"><span class="dot ok"></span><span>Ingreso (+)</span></span>
+                </td>
+                <td style="padding:12px 18px;">
+                    <span style="font-size:12.5px; color:#334155; font-weight:600;">${m.motivo || 'Compra de Stock'}</span>
+                </td>
+                <td style="padding:12px 18px;">
+                    <strong style="color:#059669; font-family:var(--font-mono); font-size:13.5px;">+${Number(m.cantidad).toLocaleString()} <span style="font-size:11px; font-weight:500; color:#64748B;">und.</span></strong>
+                </td>
+                <td style="padding:12px 18px;">
+                    <strong style="font-family:var(--font-mono); font-size:13.5px; color:#0F172A;">${money(m.monto)}</strong>
+                </td>
+                <td style="padding:12px 18px; text-align:right;">
+                    <div style="display:inline-flex; gap:5px;">
+                        <button type="button" class="btn btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="verComprobantePorId(${m.id})" title="Ver Comprobante">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="receipt-text" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M13 16H8" /></svg>
+                            <span style="margin-left:4px;">Comprobante</span>
+                        </button>
+                        <a href="kardex.html?sku=${encodeURIComponent(m.producto_codigo)}" class="btn btn-outline" style="padding:5px 9px; font-size:11.5px; text-decoration:none;" title="Ver Kardex">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="notebook-tabs" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></svg>
+                            <span style="margin-left:4px;">Kardex</span>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+let entradaActualImprimible = null;
+
+function verComprobantePorId(id) {
+    const m = movimientosEntradas.find(item => item.id == id);
+    if (!m) {
+        mostrarToast('No se encontró el comprobante seleccionado.', 'error');
+        return;
+    }
+
+    let facturaStr = m.motivo || 'Guía de Entrada';
+    let proveedorStr = 'Proveedor Mayorista / Distribuidor';
+    let rucStr = '';
+
+    if (m.motivo) {
+        const rucMatch = m.motivo.match(/\[RUC:\s*(\d+)\]/i);
+        if (rucMatch) {
+            rucStr = rucMatch[1];
+        }
+
+        if (m.motivo.includes(' · ')) {
+            const parts = m.motivo.split(' · ');
+            facturaStr = parts[0].trim();
+            proveedorStr = parts[1].trim();
+        } else if (m.motivo.includes(' - ')) {
+            const parts = m.motivo.split(' - ');
+            facturaStr = parts[0].trim();
+            proveedorStr = parts.slice(1).join(' - ').replace(/\[RUC:\s*\d+\]/i, '').trim();
+            if (rucStr) proveedorStr += ` · RUC: ${rucStr}`;
+        }
+    }
+
+    const cantidadNum = Number(m.cantidad) || 1;
+    const montoNum = Number(m.monto) || 0;
+    const costoUnit = montoNum / Math.max(1, cantidadNum);
+
+    entradaActualImprimible = {
+        id: m.id,
+        codigo: m.producto_codigo,
+        nombre: m.producto_nombre,
+        cantidad: cantidadNum,
+        monto: montoNum,
+        costoUnitario: costoUnit,
+        factura: facturaStr,
+        proveedor: proveedorStr,
+        ruc: rucStr || '20601894235',
+        fecha: m.fecha
+    };
+
+    document.getElementById('tckEntradaFecha').textContent = `Fecha: ${new Date(m.fecha).toLocaleString('es-PE')}`;
+    document.getElementById('tckEntradaProveedor').textContent = proveedorStr;
+    document.getElementById('tckEntradaFactura').textContent = facturaStr;
+    document.getElementById('tckEntradaItems').innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:12px;">
+            <span><strong>[${m.producto_codigo}]</strong> ${m.producto_nombre}</span>
+            <span>${cantidadNum} und. × ${money(costoUnit)}</span>
+        </div>
+        <div style="font-size:11px; color:#64748B;">Operación de Ingreso a Almacén Central &middot; Movimiento #ING-${String(m.id).padStart(5, '0')}</div>
+    `;
+    document.getElementById('tckEntradaTotal').textContent = money(montoNum);
+    document.getElementById('modalNotaEntrada').style.display = 'flex';
+}
+
+function imprimirNotaEntradaPDF() {
+    if (!entradaActualImprimible) {
+        mostrarToast('No hay comprobante para imprimir.', 'error');
+        return;
+    }
+    const e = entradaActualImprimible;
+    const usuarioNombre = document.querySelector('.user-header-name')?.textContent || 'Administrador General';
+
+    imprimirDocumentoCorporativo({
+        titulo: 'NOTA OFICIAL DE ENTRADA & RECEPCIÓN DE MERCADERÍA',
+        subtitulo: 'D\'Talles Import S.A.C. · Almacén Central · Registro Formal de Custodia',
+        tipoDocumento: 'GUÍA DE INGRESO A ALMACÉN',
+        codigoDoc: `REC-${String(e.id || 1).padStart(4, '0')}`,
+        usuarioEmisor: usuarioNombre,
+        kpis: [
+            { label: 'Proveedor / Emisor', val: e.proveedor || 'Proveedor Mayorista', sub: 'Razón Social / Distribuidor' },
+            { label: 'N° Factura / Guía', val: e.factura || 'F001-008492', sub: 'Comprobante tributario de origen' },
+            { label: 'Unidades Físicas', val: `${e.cantidad} und.`, sub: 'Piezas físicas verificadas' },
+            { label: 'Inversión Total', val: money(e.monto), sub: 'Monto de entradas registradas' }
+        ],
+        columnas: ['CÓDIGO SKU', 'DESCRIPCIÓN DEL ARTÍCULO', 'CANTIDAD RECIBIDA', 'COSTO UNIT. (S/)', 'SUBTOTAL INVERSIÓN (S/)'],
+        filas: [
+            [
+                `<span class="sku-pill">${e.codigo}</span>`,
+                `<strong>${e.nombre}</strong>`,
+                `<strong>${e.cantidad} und.</strong>`,
+                money(e.costoUnitario || (e.monto / Math.max(1, e.cantidad))),
+                `<strong>${money(e.monto)}</strong>`
+            ]
+        ],
+        firmas: [
+            { cargo: 'Entregado Conforme (Proveedor / Transportista)', nombre: e.proveedor || 'Proveedor Mayorista' },
+            { cargo: 'Recibido & Custodiado en Almacén', nombre: usuarioNombre },
+            { cargo: 'V°B° Auditoría & Contabilidad', nombre: 'Dirección Administrativa' }
+        ]
+    });
+}
+
+function abrirModalEntrada() {
+    document.getElementById('formEntrada').reset();
+    document.getElementById('totalCompraDisplay').textContent = 'S/ 0.00';
+    document.getElementById('modalEntrada').style.display = 'flex';
+}
+
+function cerrarModalEntrada() {
+    document.getElementById('modalEntrada').style.display = 'none';
+}
+
+function cerrarNotaEntrada() {
+    document.getElementById('modalNotaEntrada').style.display = 'none';
+}
+
+document.getElementById('formEntrada').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btnConfirmarIngreso');
+    btn.disabled = true;
+    btn.textContent = 'Registrando ingreso...';
+
+    const producto_id = document.getElementById('productoIdEntrada').value;
+    const proveedor_id = document.getElementById('proveedorIdEntrada').value;
+    const cantidad = document.getElementById('cantidadEntrada').value;
+    const costo_unitario = document.getElementById('costoEntrada').value;
+    const numero_factura = document.getElementById('numeroFactura').value.trim();
+
+    const provOpt = document.getElementById('proveedorIdEntrada').selectedOptions[0]?.text || 'Proveedor Mayorista';
+    const tipoIng = document.getElementById('tipoIngresoEntrada')?.value || 'LOCAL';
+    const nroDUA = document.getElementById('nroDUAEntrada')?.value?.trim();
+    const motivo = tipoIng === 'DUA' && nroDUA ? `DUA ${nroDUA} (Fact. ${numero_factura}) · ${provOpt}` : `Factura ${numero_factura} · ${provOpt}`;
+
+    try {
+        const res = await fetch('/api/inventario/entradas', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ producto_id, cantidad, costo_unitario, motivo, proveedor_id, numero_factura })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al procesar ingreso.');
+
+        cerrarModalEntrada();
+        mostrarToast('¡Entrada de mercadería registrada con éxito!');
+        btn.disabled = false;
+        btn.textContent = 'Registrar Ingreso';
+
+        entradaActualImprimible = {
+            id: data.movimiento_id || 1,
+            codigo: data.producto.codigo,
+            nombre: data.producto.nombre,
+            cantidad: Number(cantidad),
+            monto: Number(data.producto.totalCompra),
+            costoUnitario: Number(costo_unitario),
+            factura: numero_factura ? `Factura ${numero_factura}` : 'Factura de Compra',
+            proveedor: provOpt,
+            ruc: '20601894235',
+            fecha: new Date().toISOString()
+        };
+
+        // Mostrar Nota de Entrada
+        document.getElementById('tckEntradaFecha').textContent = `Fecha: ${new Date().toLocaleString('es-PE')}`;
+        document.getElementById('tckEntradaProveedor').textContent = provOpt;
+        document.getElementById('tckEntradaFactura').textContent = numero_factura;
+        document.getElementById('tckEntradaItems').innerHTML = `
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span><strong>[${data.producto.codigo}]</strong> ${data.producto.nombre}</span>
+                <span>${cantidad} und. × S/ ${Number(costo_unitario).toFixed(2)}</span>
+            </div>
+            <div style="font-size:10.5px; color:#64748B;">Stock anterior: ${data.producto.stockAnterior} und. &rarr; Nuevo stock: ${data.producto.nuevoStock} und.</div>
+        `;
+        document.getElementById('tckEntradaTotal').textContent = money(data.producto.totalCompra);
+        document.getElementById('modalNotaEntrada').style.display = 'flex';
+
+        cargarDatosIniciales();
+        cargarHistorialEntradas();
+
+    } catch (err) {
+        alert(err.message);
+        btn.disabled = false;
+        btn.textContent = 'Registrar Ingreso';
+    }
+});
+
+function exportarEntradas() {
+    if (movimientosEntradas.length === 0) {
+        mostrarToast('No hay entradas para exportar.', 'error');
+        return;
+    }
+
+    const headers = [
+        'CÓDIGO SKU',
+        'ARTÍCULO / PRODUCTO',
+        'FECHA & HORA',
+        'PROVEEDOR / COMPROBANTE',
+        'CANTIDAD RECIBIDA',
+        'COSTO UNITARIO (S/)',
+        'INVERSIÓN TOTAL (S/)'
+    ];
+
+    let totalUnidades = 0;
+    let totalInversion = 0;
+
+    const filas = movimientosEntradas.map(m => {
+        const fecha = new Date(m.fecha);
+        const fechaStr = fecha.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + fecha.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: true });
+        const cant = Number(m.cantidad || 0);
+        const total = Number(m.monto || 0);
+        const unit = cant > 0 ? (total / cant) : 0;
+
+        totalUnidades += cant;
+        totalInversion += total;
+
+        return [
+            m.producto_codigo,
+            m.producto_nombre,
+            fechaStr,
+            m.motivo || 'Compra / Ingreso',
+            `${cant} und.`,
+            `S/ ${unit.toFixed(2)}`,
+            `S/ ${total.toFixed(2)}`
+        ];
+    });
+
+    const totales = [
+        'TOTAL RECEPCIONES',
+        `${movimientosEntradas.length} operaciones`,
+        '-',
+        '-',
+        `${totalUnidades.toLocaleString()} und.`,
+        '-',
+        `S/ ${totalInversion.toFixed(2)}`
+    ];
+
+    exportarTablaExcel({
+        nombreArchivo: 'Entradas_Inventario_Dtalles_Import',
+        titulo: 'REGISTRO OFICIAL DE ENTRADAS DE MERCADERÍA & COMPRAS',
+        encabezados: headers,
+        filas: filas,
+        totales: totales
+    });
+
+    mostrarToast('Historial de compras exportado a Excel exitosamente.');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarDatosIniciales();
+    const solicitudIngreso = new URLSearchParams(window.location.search);
+    const productoSolicitado = solicitudIngreso.get('prod');
+    if (solicitudIngreso.get('accion') === 'nuevo' && productosCache.some(p => String(p.id) === productoSolicitado)) {
+        abrirModalEntrada();
+        document.getElementById('productoIdEntrada').value = productoSolicitado;
+        alSeleccionarProductoEntrada();
+        document.getElementById('cantidadEntrada').focus();
+    }
+
+    await cargarHistorialEntradas();
+});
+</script>
+</body>
+</html>
+

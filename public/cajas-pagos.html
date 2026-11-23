@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesorería &amp; Conciliaciones Bancarias &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <style>
+        .nav-tabs-modern {
+            display: flex;
+            gap: 8px;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+        .nav-tab-btn {
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748B;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .nav-tab-btn.active {
+            background: #FFFFFF;
+            color: #0F172A;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .bank-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .bank-pill.bcp { background: #EFF6FF; color: #1D4ED8; }
+        .bank-pill.bbva { background: #F0FDF4; color: #15803D; }
+        .bank-pill.yape { background: #FAF5FF; color: #7E22CE; }
+        .bank-pill.bn { background: #FEF3C7; color: #B45309; }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Supervisión Gerencial &amp; Auditoría Financiera</div>
+                    <h1 class="inv-header-title">Tesorería, Conciliaciones Bancarias &amp; Pagos</h1>
+                    <div class="inv-header-desc">Cruce contable de extractos BCP, BBVA, Yape/Plin, control de métodos de pago y supervisión de recaudación central.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <div class="nav-tabs-modern">
+                        
+    <button type="button" class="nav-tab-btn" id="tabBtnConcilia" onclick="cambiarPestana('conciliacion')">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="landmark" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22" /><line x1="6" x2="6" y1="18" y2="11" /><line x1="10" x2="10" y1="18" y2="11" /><line x1="14" x2="14" y1="18" y2="11" /><line x1="18" x2="18" y1="18" y2="11" /><polygon points="12 2 20 7 4 7" /></svg>
+                            <span>Conciliaciones Bancarias</span>
+                        </button>
+                        <button type="button" class="nav-tab-btn" id="tabBtnSupervision" onclick="cambiarPestana('supervision')">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="wallet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>
+                            <span>Supervisión de Cajas</span>
+                        </button>
+                        <button type="button" class="nav-tab-btn" id="tabBtnMetodos" onclick="cambiarPestana('metodos')">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="credit-card" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg>
+                            <span>Métodos &amp; Pasarelas</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================================================================== -->
+            <!-- PESTAÑA 1 (PRINCIPAL): CONCILIACIONES BANCARIAS                     -->
+            <!-- =================================================================== -->
+            
+            <!-- =================================================================== -->
+            <!-- PESTAÑA: ARQUEO & CIERRE DE CAJA DIARIO (TURNOS POS)                -->
+            <!-- =================================================================== -->
+            <div id="vistaArqueo" style="display:none;">
+                <div class="inv-kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px;">
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <span class="inv-kpi-title">Estado del Turno</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiArqueoEstado" style="color:#059669; font-size:18px;">ABIERTA</div>
+                        <div class="inv-kpi-trend positive"><span id="kpiArqueoCodigoTurno">TUR-2026-0002</span></div>
+                    </div>
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <span class="inv-kpi-title">Ventas en Efectivo</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiArqueoVentasEfec" style="color:#059669;">S/ 0.00</div>
+                        <div class="inv-kpi-trend"><span>Dinero ingresado por mostrador</span></div>
+                    </div>
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <span class="inv-kpi-title">Ventas Digitales / Tarjeta</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiArqueoVentasDig" style="color:#2563EB;">S/ 0.00</div>
+                        <div class="inv-kpi-trend"><span>Yape, Plin, BCP, Tarjetas</span></div>
+                    </div>
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <span class="inv-kpi-title">Efectivo Esperado en Caja</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiArqueoEfecEsperado" style="color:#0F172A;">S/ 200.00</div>
+                        <div class="inv-kpi-trend warning"><span>Fondo inicial + Ventas - Egresos</span></div>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 380px; gap:20px; align-items:flex-start; margin-bottom:24px;">
+                    <div>
+                        <!-- TARJETA SESION ACTIVA -->
+                        <div class="panel-card" style="padding:20px; margin-bottom:20px; border-left:4px solid #10B981;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                                <div>
+                                    <span style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:1px;" id="lblArqueoTurnoCodigo">TUR-2026-0002</span>
+                                    <span style="background:#ECFDF5; color:#065F46; font-size:11px; font-weight:800; padding:2px 8px; border-radius:4px; margin-left:8px;">TURNO ABIERTO</span>
+                                </div>
+                                <div style="font-size:12px; color:var(--text-muted);" id="lblArqueoFechaApertura">Apertura: Hoy, 8:30 a. m.</div>
+                            </div>
+                            <div style="display:flex; gap:24px; font-size:13px; color:var(--text-muted); flex-wrap:wrap;">
+                                <div>Cajero: <strong style="color:var(--text-heading);" id="lblArqueoCajeroNombre">Administrador General</strong></div>
+                                <div>Sede: <strong style="color:var(--text-heading);" id="lblArqueoSedeNombre">Terminal Ventas (Mesa Redonda)</strong></div>
+                                <div>Fondo Inicial: <strong style="color:var(--text-heading); font-family:var(--font-mono);" id="lblArqueoFondoInicial">S/ 200.00</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- DESGLOSE DE VENTAS -->
+                        <div class="panel-card" style="padding:20px; margin-bottom:20px;">
+                            <h3 style="font-size:14px; font-weight:700; color:var(--text-heading); margin-bottom:14px;"> Desglose de Ventas del Turno por Medio de Pago</h3>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px;">
+                                    <div style="font-size:11px; color:#64748B; font-weight:700;"> Ventas en Efectivo (Mostrador):</div>
+                                    <div style="font-size:18px; font-weight:800; color:#059669; font-family:var(--font-mono); margin-top:2px;" id="boxArqueoVentasEfec">S/ 0.00</div>
+                                </div>
+                                <div style="background:#FAF5FF; border:1px solid #E9D5FF; border-radius:8px; padding:12px;">
+                                    <div style="font-size:11px; color:#7E22CE; font-weight:700;"> Yape / Plin (Billeteras Digitales):</div>
+                                    <div style="font-size:18px; font-weight:800; color:#7E22CE; font-family:var(--font-mono); margin-top:2px;" id="boxArqueoVentasYape">S/ 0.00</div>
+                                </div>
+                                <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:12px;">
+                                    <div style="font-size:11px; color:#1D4ED8; font-weight:700;"> Tarjetas (POS Niubiz / Izipay):</div>
+                                    <div style="font-size:18px; font-weight:800; color:#1D4ED8; font-family:var(--font-mono); margin-top:2px;" id="boxArqueoVentasTarjeta">S/ 0.00</div>
+                                </div>
+                                <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:12px;">
+                                    <div style="font-size:11px; color:#15803D; font-weight:700;"> Transferencias BCP / Interbank:</div>
+                                    <div style="font-size:18px; font-weight:800; color:#15803D; font-family:var(--font-mono); margin-top:2px;" id="boxArqueoVentasTransf">S/ 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ARQUEO CIEGO & FORMULARIO DE CIERRE -->
+                    <div class="panel-card" style="padding:20px;">
+                        <h3 style="font-size:14px; font-weight:700; color:var(--text-heading); margin-bottom:4px;"> Arqueo y Cierre del Turno</h3>
+                        <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Ingresa el conteo físico de dinero en efectivo que tienes en gaveta.</p>
+
+                        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:14px; font-size:12px;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                                <span style="color:#64748B;">Fondo Inicial:</span>
+                                <strong id="formArqueoFondoIni">S/ 200.00</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                                <span style="color:#64748B;">+ Ventas Efectivo:</span>
+                                <strong style="color:#059669;" id="formArqueoVentasEfec">+S/ 0.00</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                                <span style="color:#64748B;">- Egresos Caja Chica:</span>
+                                <strong style="color:#DC2626;" id="formArqueoEgresos">-S/ 0.00</strong>
+                            </div>
+                            <div style="border-top:1px dashed #CBD5E1; padding-top:6px; display:flex; justify-content:space-between; font-weight:800; font-size:13px;">
+                                <span>Efectivo Esperado:</span>
+                                <span style="color:#0F172A;" id="formArqueoEfecEsperado">S/ 200.00</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Total Efectivo Físico Contado (S/) *</label>
+                            <input type="number" step="0.10" id="inpArqueoEfectivoContado" oninput="calcularDifArqueoFinanzas()" placeholder="0.00" style="width:100%; padding:10px 14px; border:2px solid #2563EB; border-radius:8px; font-size:16px; font-weight:800; font-family:var(--font-mono); text-align:right; outline:none;">
+                        </div>
+
+                        <div id="boxArqueoDifResult" style="background:#F1F5F9; border-radius:8px; padding:10px 12px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:12px; font-weight:700;" id="lblArqueoDifTexto">Diferencia:</span>
+                            <strong style="font-size:15px; font-family:var(--font-mono);" id="valArqueoDifMonto">S/ 0.00</strong>
+                        </div>
+
+                        <button type="button" class="btn-yellow-hero" style="width:100%; justify-content:center; padding:12px;" onclick="cerrarTurnoCajaFinanzas()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                            <span>Cerrar Turno &amp; Imprimir Ticket</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vistaConciliacion">
+                <!-- 4 TARJETAS KPI CON SPARKLINES -->
+                <div class="inv-kpi-grid">
+                    <!-- CARD 1 -->
+                    <div class="inv-kpi-card" onclick="filtrarPorEstadoConcilia('CONCILIADO')">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon green" style="background:#ECFDF5; color:#059669;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="circle-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Operaciones Conciliadas</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiConciliadoMonto" style="color:#059669;">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive"><span id="kpiConciliadoCount">0 vouchers 100% validados</span></div>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="inv-kpi-card" onclick="filtrarPorEstadoConcilia('PENDIENTE')">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon yellow">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clock" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Pendientes de Cruce</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiPendienteMonto" style="color:#D97706;">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive"><span id="kpiPendienteCount">Abonos en tránsito</span></div>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="inv-kpi-card" onclick="filtrarPorEstadoConcilia('OBSERVADO')">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon red">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="triangle-alert" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Diferencias / Comisiones</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiObservadoMonto" style="color:#DC2626;">S/ 0.00</div>
+                        <div class="inv-kpi-trend danger"><span id="kpiObservadoCount">Comisiones de pasarelas</span></div>
+                    </div>
+
+                    <!-- CARD 4 -->
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon blue">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="landmark" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22" /><line x1="6" x2="6" y1="18" y2="11" /><line x1="10" x2="10" y1="18" y2="11" /><line x1="14" x2="14" y1="18" y2="11" /><line x1="18" x2="18" y1="18" y2="11" /><polygon points="12 2 20 7 4 7" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Saldo Bancario Verificado</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalBancos">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive"><span>Total en cuentas BCP/BBVA</span></div>
+                    </div>
+                </div>
+
+                <p class="dt-data-note">Conciliaciones guardadas en este navegador. Esta vista no está sincronizada con extractos bancarios.</p>
+                <!-- FILTRO Y ACCIONES -->
+                <div class="inv-filter-card">
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                        <div class="inv-search-input-wrap">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="text" id="busquedaConciliacion" placeholder="Buscar por N° Operación, cliente o voucher..." oninput="filtrarConciliaciones()">
+                        </div>
+
+                        <select id="filtroBanco" class="inv-select-modern" onchange="filtrarConciliaciones()">
+                            <option value="TODOS">Todos los Bancos / Cuentas</option>
+                            <option value="BCP Soles">BCP Cta Cte Soles (191-2384729-0-45)</option>
+                            <option value="BBVA Dólares">BBVA Cta Cte USD (0011-0182-010004928)</option>
+                            <option value="Yape / Plin">Yape / Plin QR Corporativo</option>
+                            <option value="Banco de la Nación">Banco de la Nación Detracciones</option>
+                        </select>
+
+                        <select id="filtroEstadoConcilia" class="inv-select-modern" onchange="filtrarConciliaciones()">
+                            <option value="TODOS">Todos los Estados</option>
+                            <option value="CONCILIADO">Conciliados (Cuadrados)</option>
+                            <option value="PENDIENTE">Pendientes de Cruce</option>
+                            <option value="OBSERVADO">Observados / Diferencia</option>
+                        </select>
+                    </div>
+
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn btn-outline" onclick="exportarExcelConciliaciones()" title="Exportar conciliaciones a Excel">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                            <span>Excel</span>
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="imprimirActaConciliacionPDF()" title="Imprimir Acta Oficial">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                            <span>Acta PDF</span>
+                        </button>
+                        <button type="button" class="btn-yellow-hero" onclick="abrirModalNuevoMovimiento()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                            <span>Movimiento Banco</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLA DE CONCILIACIONES BANCARIAS -->
+                <div class="inv-custom-table-container">
+                    <table class="inv-custom-table">
+                        <thead>
+                            <tr>
+                                <th>FECHA OPERACIÓN</th>
+                                <th>CANAL / BANCO</th>
+                                <th>N° OPERACIÓN / VOUCHER</th>
+                                <th>GLOSA / DESTINATARIO</th>
+                                <th>EXTRACTO (S/)</th>
+                                <th>SISTEMA (S/)</th>
+                                <th>DIFERENCIA</th>
+                                <th>ESTADO CUADRE</th>
+                                <th style="text-align:center;">ACCIÓN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaConciliacionesTbody">
+                            <tr><td colspan="9" style="text-align:center; padding:30px; color:#64748B;">Cargando conciliaciones...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- =================================================================== -->
+            <!-- PESTAÑA 2: SUPERVISIÓN & RECAUDACIÓN MULTI-SEDE                     -->
+            <!-- =================================================================== -->
+            <div id="vistaSupervision" style="display:none;">
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:20px;">
+                    <!-- RECAUDACIÓN JR CUSCO -->
+                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:18px; box-shadow:var(--shadow-card);">
+                        <div style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase;">Terminal Ventas (Mesa Redonda)</div>
+                        <div style="font-size:22px; font-weight:800; color:#0F172A; margin:8px 0;" id="supMontoCusco">S/ 8,450.00</div>
+                        <div style="font-size:12px; color:#059669; font-weight:600;">● Recaudación del día activa</div>
+                    </div>
+
+                    <!-- RECAUDACIÓN ANDAHUAYLAS -->
+                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:18px; box-shadow:var(--shadow-card);">
+                        <div style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase;">Terminal Ventas (Mesa Redonda)</div>
+                        <div style="font-size:22px; font-weight:800; color:#0F172A; margin:8px 0;" id="supMontoAndahuaylas">S/ 4,210.00</div>
+                        <div style="font-size:12px; color:#059669; font-weight:600;">● Recaudación del día activa</div>
+                    </div>
+
+                    <!-- RECAUDACIÓN CENTRAL MESA REDONDA -->
+                    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:18px; box-shadow:var(--shadow-card);">
+                        <div style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase;">Caja Principal (Mesa Redonda)</div>
+                        <div style="font-size:22px; font-weight:800; color:#0F172A; margin:8px 0;" id="supMontoBrena">S/ 15,790.00</div>
+                        <div style="font-size:12px; color:#2563EB; font-weight:600;">● Ventas mayoristas y despachos</div>
+                    </div>
+                </div>
+
+                <!-- TABLA HISTORIAL DE CIERRES AUDITADOS -->
+                <div class="inv-custom-table-container">
+                    <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <strong style="font-size:14px; color:#0F172A;">Auditoría de Turnos y Cierres Históricos de Caja</strong>
+                            <div style="font-size:12px; color:#64748B;">Supervisión gerencial de recaudación física y diferencias registradas por los cajeros.</div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="cargarHistorialSupervision()">Actualizar</button>
+                    </div>
+
+                    <table class="inv-custom-table">
+                        <thead>
+                            <tr>
+                                <th>TURNO / CÓDIGO</th>
+                                <th>CAJA / TIENDA</th>
+                                <th>FECHA APERTURA</th>
+                                <th>FECHA CIERRE</th>
+                                <th>CAJERO RESPONSABLE</th>
+                                <th>TOTAL RECAUDADO</th>
+                                <th>DESCUADRE AUDITADO</th>
+                                <th>ESTADO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaHistorialSupervisionBody">
+                            <tr><td colspan="8" style="text-align:center; padding:30px; color:#64748B;">Cargando auditoría de cierres de caja...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- =================================================================== -->
+            <!-- PESTAÑA 3: MÉTODOS DE PAGO Y PASARELAS                              -->
+            <!-- =================================================================== -->
+            <div id="vistaMetodos" style="display:none;">
+                <div class="inv-custom-table-container">
+                    <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0;">
+                        <strong style="font-size:14px; color:#0F172A;">Catálogo de Pasarelas &amp; Canales de Recaudación</strong>
+                        <div style="font-size:12px; color:#64748B;">Catálogo local de referencia. No confirma contratos, comisiones ni habilitación bancaria.</div>
+                    </div>
+                    <table class="inv-custom-table">
+                        <thead>
+                            <tr>
+                                <th>MÉTODO DE PAGO</th>
+                                <th>TIPO / CANAL</th>
+                                <th>MONEDA</th>
+                                <th>COMISIÓN PASARELA</th>
+                                <th>DISPONIBILIDAD</th>
+                                <th>ESTADO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatosMetodos">
+                            <tr><td colspan="6" style="text-align:center; padding:30px; color:#64748B;">Cargando métodos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL: REGISTRAR MOVIMIENTO BANCARIO & CRUCE CONTABLE -->
+<div class="modal-overlay" id="modalNuevoMovimiento" style="display:none;">
+    <div class="modal-box-modern" style="max-width:520px;">
+        <div class="modal-header-modern">
+            <div>
+                <h3 style="font-size:18px; font-weight:800; color:#0F172A;">Registrar Movimiento Bancario</h3>
+                <p style="font-size:12px; color:#64748B; margin-top:2px;">Incorpora abonos de extractos bancarios para cruce con el sistema.</p>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="cerrarModalNuevoMovimiento()">&times;</button>
+        </div>
+        <div class="modal-body-modern" style="padding:20px;">
+            <form id="formMovimientoBancario" onsubmit="guardarMovimientoBancario(event)">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Banco / Cuenta *</label>
+                        <select id="movBanco" required class="form-control">
+                            <option value="BCP Soles">BCP Soles (191-2384729-0-45)</option>
+                            <option value="BBVA Dólares">BBVA USD (0011-0182-010004928)</option>
+                            <option value="Yape / Plin">Yape / Plin QR Corporativo</option>
+                            <option value="Banco de la Nación">Banco de la Nación (Detracciones)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">N° Operación / Voucher *</label>
+                        <input type="text" id="movOperacion" required placeholder="Ej. OP-984210" class="form-control" style="font-family:var(--font-mono);">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Fecha Operación *</label>
+                        <input type="date" id="movFecha" required class="form-control">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Monto Extracto (S/) *</label>
+                        <input type="number" step="0.01" min="0.01" id="movMontoExtracto" required placeholder="0.00" class="form-control" style="font-size:15px; font-weight:800;">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Glosa / Concepto / Cliente *</label>
+                    <input type="text" id="movGlosa" required placeholder="Ej. Abono Factura F001-000412 - Bazar Rosita" class="form-control">
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Monto en Sistema (S/)</label>
+                        <input type="number" step="0.01" id="movMontoSistema" placeholder="0.00" class="form-control">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Estado de Cuadre</label>
+                        <select id="movEstado" class="form-control">
+                            <option value="CONCILIADO">CONCILIADO (Cuadre 100%)</option>
+                            <option value="PENDIENTE">PENDIENTE DE CRUCE</option>
+                            <option value="OBSERVADO">OBSERVADO / DIFERENCIA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer-modern" style="padding:14px 0 0 0; background:transparent; border-top:1px solid #E2E8F0;">
+                    <button type="button" class="btn btn-outline" onclick="cerrarModalNuevoMovimiento()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="font-weight:700;">Guardar Operación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: CONCILIAR OPERACIÓN BANCARIA -->
+<div class="modal-overlay" id="modalConciliarOperacion" style="display:none;">
+    <div class="modal-box-modern" style="max-width:540px;">
+        <div class="modal-header-modern" style="border-bottom:1px solid #E2E8F0; padding:18px 22px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width:40px; height:40px; border-radius:10px; background:#ECFDF5; color:#059669; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="circle-check" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+                </div>
+                <div>
+                    <h3 style="font-size:17px; font-weight:800; color:#0F172A; margin:0;">Conciliar Operación Bancaria</h3>
+                    <p style="font-size:12px; color:#64748B; margin:2px 0 0 0;">Validar cruce contable entre extracto bancario y sistema</p>
+                </div>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="cerrarModalConciliacion()">&times;</button>
+        </div>
+        <div class="modal-body-modern" style="padding:22px;">
+            <!-- INFO CARD DE LA OPERACIÓN -->
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px 16px; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span id="conciliaModalBancoBadge" class="bank-pill bcp">BCP Soles</span>
+                    <span id="conciliaModalFecha" style="font-size:12px; color:#64748B; font-weight:600;">2026-09-20</span>
+                </div>
+                <div style="font-size:15px; font-weight:800; color:#0F172A; margin-bottom:4px; font-family:var(--font-mono);" id="conciliaModalOperacion">OP-984305</div>
+                <div style="font-size:12.5px; color:#475569;" id="conciliaModalGlosa">Depósito en Agente BCP - Pendiente de voucher</div>
+            </div>
+
+            <!-- CUADRE COMPARATIVO: EXTRACTO VS SISTEMA -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:16px;">
+                <div style="background:#F1F5F9; border-radius:10px; padding:12px 14px;">
+                    <div style="font-size:11px; font-weight:700; color:#64748B; text-transform:uppercase;">Extracto Bancario</div>
+                    <div style="font-size:18px; font-weight:800; color:#0F172A; margin-top:4px;" id="conciliaModalExtracto">S/ 1,250.00</div>
+                </div>
+                <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:12px 14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:11px; font-weight:700; color:#1D4ED8; text-transform:uppercase;">Monto en Sistema</span>
+                        <button type="button" onclick="autoCuadrarModal()" style="border:none; background:transparent; font-size:11px; color:#2563EB; font-weight:700; cursor:pointer; text-decoration:underline; padding:0;">Auto-Cuadrar</button>
+                    </div>
+                    <div style="margin-top:4px;">
+                        <input type="number" step="0.01" min="0" id="conciliaModalSistemaInput" class="form-control" style="font-size:15px; font-weight:800; height:36px; padding:4px 8px; border-color:#93C5FD;" oninput="recalcularDiferenciaModal()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN DIFERENCIA / ESTADO -->
+            <div id="conciliaModalDiferenciaBox" style="display:flex; justify-content:space-between; align-items:center; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; padding:10px 14px; margin-bottom:16px;">
+                <span style="font-size:12.5px; font-weight:700; color:#065F46;">Diferencia de Cuadre:</span>
+                <span id="conciliaModalDiferenciaVal" style="font-size:14px; font-weight:800; color:#047857;">S/ 0.00 (Cuadrado 100%)</span>
+            </div>
+
+            <!-- NOTA / COMPROBANTE DE CRUCE -->
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Referencia / Comprobante de Cruce</label>
+                <input type="text" id="conciliaModalComprobanteRef" class="form-control" placeholder="Ej. Venta Mayorista #NS-0012 o Factura F001-000412">
+            </div>
+
+            <div style="margin-bottom:4px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Nota de Auditoría / Glosa</label>
+                <textarea id="conciliaModalNota" class="form-control" rows="2" placeholder="Detalles u observaciones de conciliación..." style="resize:vertical; font-size:12.5px;"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer-modern" style="padding:14px 22px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalConciliacion()">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="guardarConciliacionModal()" style="background:#059669; border-color:#059669; color:#FFFFFF; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Confirmar y Conciliar</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+const STORAGE_KEY_CONCILIACIONES = 'dtalles_conciliaciones_data_v2026';
+
+function cargarConciliacionesStorage() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY_CONCILIACIONES);
+        let data = [];
+        if (raw) {
+            data = JSON.parse(raw);
+        }
+        if (!Array.isArray(data) || data.length === 0) {
+            data = [
+                { id: 1715000100000, fecha: '05/10/2026 10:15', banco: 'BCP Soles', operacion: 'OP-459821', glosa: 'Abono Venta Factura F001-205', extracto: 1450.00, sistema: 1450.00, diferencia: 0, estado: 'CONCILIADO' },
+                { id: 1715000200000, banco: 'Yape / Plin', fecha: '05/10/2026 09:30', operacion: 'YP-99120', glosa: 'Pago Mostrador Juan Perez', extracto: 45.00, sistema: 45.00, diferencia: 0, estado: 'CONCILIADO' },
+                { id: 1715000300000, banco: 'BBVA Dólares', fecha: '04/10/2026 16:45', operacion: 'TR-88123', glosa: 'Adelanto Importación', extracto: 500.00, sistema: 520.00, diferencia: -20.00, estado: 'OBSERVADO' },
+                { id: 1715000400000, banco: 'BCP Soles', fecha: '04/10/2026 14:20', operacion: 'OP-459111', glosa: 'Transferencia Comercial Andes', extracto: 800.00, sistema: 0.00, diferencia: 800.00, estado: 'PENDIENTE' }
+            ];
+            localStorage.setItem(STORAGE_KEY_CONCILIACIONES, JSON.stringify(data));
+        }
+        return data;
+    } catch(e) {
+        return [];
+    }
+}
+
+function guardarConciliacionesStorage() {
+    try {
+        localStorage.setItem(STORAGE_KEY_CONCILIACIONES, JSON.stringify(conciliacionesData));
+    } catch (e) {
+        console.warn('Error al guardar conciliaciones en localStorage', e);
+    }
+}
+
+// Datos de conciliación activos
+let conciliacionesData = cargarConciliacionesStorage();
+let _itemConciliando = null;
+
+const pagosReferenciaLocal = [
+    { nombre: 'Efectivo Soles', tipo: 'Cobro Físico Directo', moneda: 'PEN (S/)', comision: '0.00%', tiendas: 'Sede Central Mesa Redonda', estado: 'ACTIVO' },
+    { nombre: 'Yape / Plin QR', tipo: 'Billetera Digital BCP / BBVA', moneda: 'PEN (S/)', comision: '0.00%', tiendas: 'Sede Central Mesa Redonda', estado: 'ACTIVO' },
+    { nombre: 'Tarjeta Débito / Crédito (Izipay)', tipo: 'POS Terminal Inalámbrico', moneda: 'PEN / USD', comision: '3.45% + IGV', tiendas: 'Sede Central Mesa Redonda', estado: 'ACTIVO' },
+    { nombre: 'Transferencia Bancaria BCP', tipo: "Cuenta Corriente D'Talles Import", moneda: 'PEN (S/)', comision: 'S/ 0.00', tiendas: 'Ventas Corporativas', estado: 'ACTIVO' },
+    { nombre: 'Transferencia Bancaria BBVA', tipo: "Cuenta Corriente D'Talles Import", moneda: 'USD ($)', comision: '$ 0.00', tiendas: 'Ventas Corporativas', estado: 'ACTIVO' },
+    { nombre: 'Banco de la Nación (Detracciones)', tipo: 'Cuenta de Detracciones SUNAT', moneda: 'PEN (S/)', comision: 'S/ 0.00', tiendas: 'Facturas con detracción > S/ 700', estado: 'ACTIVO' }
+];
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const user = await protegerPagina();
+    if (!user) return;
+
+    const fechaBadge = document.getElementById('currentDateFormatted');
+    if (fechaBadge) {
+        const opciones = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+        fechaBadge.textContent = new Date().toLocaleDateString('es-PE', opciones);
+    }
+
+    cambiarPestana('conciliacion');
+});
+
+let estadoCajaFinanzas = null;
+
+async function cargarEstadoArqueoFinanzas() {
+    estadoCajaFinanzas = null;
+    ['kpiArqueoVentasEfec','kpiArqueoVentasDig','kpiArqueoEfecEsperado','lblArqueoTurnoCodigo','lblArqueoFechaApertura','lblArqueoSedeNombre','lblArqueoFondoInicial','boxArqueoVentasEfec','boxArqueoVentasYape','boxArqueoVentasTarjeta','boxArqueoVentasTransf','formArqueoFondoIni','formArqueoVentasEfec','formArqueoEgresos','formArqueoEfecEsperado'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = '—';
+    });
+    document.getElementById('kpiArqueoEstado').textContent = 'Consultando';
+    document.getElementById('kpiArqueoCodigoTurno').textContent = 'Datos del servidor';
+    try {
+        const res = await fetch('/api/cajas/sesion-activa');
+        if (!res.ok) throw new Error('No se pudo consultar el turno activo.');
+        if (res.ok) {
+            estadoCajaFinanzas = await res.json();
+            if (!estadoCajaFinanzas?.activa) {
+                document.getElementById('kpiArqueoEstado').textContent = 'Sin turno activo';
+                document.getElementById('kpiArqueoCodigoTurno').textContent = 'No hay una sesión abierta';
+            }
+            if (estadoCajaFinanzas && estadoCajaFinanzas.activa) {
+                const s = estadoCajaFinanzas.sesion;
+                const v = estadoCajaFinanzas.ventas || {};
+                const r = estadoCajaFinanzas.resumen || {};
+
+                document.getElementById('kpiArqueoEstado').textContent = s.estado;
+                document.getElementById('kpiArqueoCodigoTurno').textContent = s.codigo_turno;
+                document.getElementById('kpiArqueoVentasEfec').textContent = 'S/ ' + Number(v.total_efectivo || 0).toFixed(2);
+                document.getElementById('kpiArqueoVentasDig').textContent = 'S/ ' + (Number(v.total_yape_plin || 0) + Number(v.total_tarjeta || 0) + Number(v.total_transferencia || 0)).toFixed(2);
+                document.getElementById('kpiArqueoEfecEsperado').textContent = 'S/ ' + Number(r.efectivo_esperado ?? 0).toFixed(2);
+
+                document.getElementById('lblArqueoTurnoCodigo').textContent = s.codigo_turno;
+                document.getElementById('lblArqueoFechaApertura').textContent = 'Apertura: ' + new Date(s.fecha_apertura).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+                document.getElementById('lblArqueoSedeNombre').textContent = s.sede_nombre;
+                document.getElementById('lblArqueoFondoInicial').textContent = 'S/ ' + Number(s.monto_inicial_efectivo).toFixed(2);
+
+                document.getElementById('boxArqueoVentasEfec').textContent = 'S/ ' + Number(v.total_efectivo || 0).toFixed(2);
+                document.getElementById('boxArqueoVentasYape').textContent = 'S/ ' + Number(v.total_yape_plin || 0).toFixed(2);
+                document.getElementById('boxArqueoVentasTarjeta').textContent = 'S/ ' + Number(v.total_tarjeta || 0).toFixed(2);
+                document.getElementById('boxArqueoVentasTransf').textContent = 'S/ ' + Number(v.total_transferencia || 0).toFixed(2);
+
+                document.getElementById('formArqueoFondoIni').textContent = 'S/ ' + Number(s.monto_inicial_efectivo).toFixed(2);
+                document.getElementById('formArqueoVentasEfec').textContent = '+S/ ' + Number(v.total_efectivo || 0).toFixed(2);
+                document.getElementById('formArqueoEgresos').textContent = '-S/ ' + Number(r.egresos_caja || 0).toFixed(2);
+                document.getElementById('formArqueoEfecEsperado').textContent = 'S/ ' + Number(r.efectivo_esperado ?? 0).toFixed(2);
+            }
+        }
+    } catch (e) {
+        console.warn('Error al cargar arqueo finanzas:', e);
+        document.getElementById('kpiArqueoEstado').textContent = 'No disponible';
+        document.getElementById('kpiArqueoCodigoTurno').textContent = 'No se pudo consultar el turno. Vuelve a abrir esta pestaña para reintentar.';
+    }
+}
+
+function calcularDifArqueoFinanzas() {
+    if (!estadoCajaFinanzas?.activa) return;
+    const esperadoStr = document.getElementById('formArqueoEfecEsperado').textContent.replace(/[^0-9.-]+/g, '');
+    const esperado = Number(esperadoStr) || 0;
+    const contado = Number(document.getElementById('inpArqueoEfectivoContado').value || 0);
+    const dif = contado - esperado;
+    const valEl = document.getElementById('valArqueoDifMonto');
+    const lblEl = document.getElementById('lblArqueoDifTexto');
+    const box = document.getElementById('boxArqueoDifResult');
+
+    if (Math.abs(dif) < 0.05) {
+        box.style.background = '#ECFDF5';
+        lblEl.textContent = ' Cuadre Exacto:';
+        lblEl.style.color = '#047857';
+        valEl.textContent = 'S/ 0.00';
+        valEl.style.color = '#047857';
+    } else if (dif > 0) {
+        box.style.background = '#FEF3C7';
+        lblEl.innerHTML = DTIcons.svg('triangle-alert') + ' Sobrante:';
+        lblEl.style.color = '#B45309';
+        valEl.textContent = '+S/ ' + dif.toFixed(2);
+        valEl.style.color = '#B45309';
+    } else {
+        box.style.background = '#FEE2E2';
+        lblEl.textContent = ' Faltante:';
+        lblEl.style.color = '#DC2626';
+        valEl.textContent = 'S/ ' + dif.toFixed(2);
+        valEl.style.color = '#DC2626';
+    }
+}
+
+async function cerrarTurnoCajaFinanzas() {
+    if (!estadoCajaFinanzas || !estadoCajaFinanzas.sesion) {
+        alert('No hay un turno de caja activo.');
+        return;
+    }
+    const contado = document.getElementById('inpArqueoEfectivoContado').value;
+    if (contado === '') {
+        alert('Por favor ingresa el monto total de efectivo contado.');
+        return;
+    }
+    if (!confirm('¿Deseas cerrar el turno de caja definitivamente?')) return;
+
+    try {
+        const res = await fetch('/api/cajas/cerrar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sesion_id: estadoCajaFinanzas.sesion.id,
+                total_efectivo_contado: Number(contado)
+            })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al cerrar caja');
+        alert('¡Turno de caja cerrado con éxito!');
+        await cargarEstadoArqueoFinanzas();
+        await cargarHistorialSupervision();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+function cambiarPestana(p) {
+    if (document.getElementById('tabBtnArqueo')) document.getElementById('tabBtnArqueo').classList.toggle('active', p === 'arqueo');
+    document.getElementById('tabBtnConcilia').classList.toggle('active', p === 'conciliacion');
+    document.getElementById('tabBtnSupervision').classList.toggle('active', p === 'supervision');
+    document.getElementById('tabBtnMetodos').classList.toggle('active', p === 'metodos');
+
+    if (document.getElementById('vistaArqueo')) document.getElementById('vistaArqueo').style.display = (p === 'arqueo') ? 'block' : 'none';
+    document.getElementById('vistaConciliacion').style.display = (p === 'conciliacion') ? 'block' : 'none';
+    document.getElementById('vistaSupervision').style.display = (p === 'supervision') ? 'block' : 'none';
+    document.getElementById('vistaMetodos').style.display = (p === 'metodos') ? 'block' : 'none';
+
+    if (p === 'supervision') {
+        cargarHistorialSupervision();
+    } else if (p === 'metodos') {
+        renderMetodos();
+    } else {
+        renderConciliaciones();
+    }
+}
+
+function renderConciliaciones() {
+    actualizarKpisConciliacion(conciliacionesData);
+    filtrarConciliaciones();
+}
+
+function actualizarKpisConciliacion(data) {
+    const conciliados = data.filter(d => d.estado === 'CONCILIADO');
+    const pendientes = data.filter(d => d.estado === 'PENDIENTE');
+    const observados = data.filter(d => d.estado === 'OBSERVADO');
+
+    const montoConciliado = conciliados.reduce((acc, d) => acc + Number(d.extracto || 0), 0);
+    const montoPendiente = pendientes.reduce((acc, d) => acc + Number(d.extracto || 0), 0);
+    const montoObservado = observados.reduce((acc, d) => acc + Math.abs(Number(d.diferencia || 0)), 0);
+    const totalBancos = data.reduce((acc, d) => acc + Number(d.extracto || 0), 0);
+
+    document.getElementById('kpiConciliadoMonto').textContent = 'S/ ' + montoConciliado.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('kpiConciliadoCount').textContent = `${conciliados.length} vouchers validados`;
+
+    document.getElementById('kpiPendienteMonto').textContent = 'S/ ' + montoPendiente.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('kpiPendienteCount').textContent = `${pendientes.length} abonos en tránsito`;
+
+    document.getElementById('kpiObservadoMonto').textContent = 'S/ ' + montoObservado.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('kpiObservadoCount').textContent = `${observados.length} con diferencias`;
+
+    document.getElementById('kpiTotalBancos').textContent = 'S/ ' + totalBancos.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function filtrarConciliaciones() {
+    const q = (document.getElementById('busquedaConciliacion')?.value || '').toLowerCase();
+    const banco = document.getElementById('filtroBanco')?.value || 'TODOS';
+    const estado = document.getElementById('filtroEstadoConcilia')?.value || 'TODOS';
+
+    let filtrados = conciliacionesData;
+    if (banco !== 'TODOS') filtrados = filtrados.filter(d => d.banco.toLowerCase().includes(banco.toLowerCase()));
+    if (estado !== 'TODOS') filtrados = filtrados.filter(d => d.estado === estado);
+    if (q) {
+        filtrados = filtrados.filter(d => 
+            d.operacion.toLowerCase().includes(q) ||
+            d.glosa.toLowerCase().includes(q) ||
+            d.banco.toLowerCase().includes(q)
+        );
+    }
+
+    const tbody = document.getElementById('tablaConciliacionesTbody');
+    if (!tbody) return;
+
+    if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:30px; color:#64748B;">No se encontraron operaciones bancarias.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtrados.map(d => {
+        let bancoClass = 'bcp';
+        if (d.banco.includes('BBVA')) bancoClass = 'bbva';
+        else if (d.banco.includes('Yape')) bancoClass = 'yape';
+        else if (d.banco.includes('Nación')) bancoClass = 'bn';
+
+        return `
+            <tr>
+                <td style="font-size:12px; color:#64748B;">${d.fecha}</td>
+                <td><span class="bank-pill ${bancoClass}">${d.banco}</span></td>
+                <td><strong style="font-family:var(--font-mono); font-size:12px;">${d.operacion}</strong></td>
+                <td style="font-size:12.5px; color:#1E293B; max-width:240px;">${d.glosa}</td>
+                <td><strong style="font-size:13px; color:#0F172A;">S/ ${Number(d.extracto).toFixed(2)}</strong></td>
+                <td style="color:#64748B;">S/ ${Number(d.sistema).toFixed(2)}</td>
+                <td><strong style="color:${Number(d.diferencia) === 0 ? '#059669' : '#DC2626'};">S/ ${Number(d.diferencia).toFixed(2)}</strong></td>
+                <td><span class="status-pill" style="padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; background:${d.estado === 'CONCILIADO' ? '#D1FAE5' : (d.estado === 'PENDIENTE' ? '#FEF3C7' : '#FEE2E2')}; color:${d.estado === 'CONCILIADO' ? '#047857' : (d.estado === 'PENDIENTE' ? '#B45309' : '#B91C1C')};">${d.estado}</span></td>
+                <td style="text-align:center;">
+                    ${d.estado !== 'CONCILIADO' 
+                        ? `<button type="button" class="btn btn-outline btn-sm" style="font-weight:700; color:#0F172A; border-color:#CBD5E1; display:inline-flex; align-items:center; gap:5px;" onclick="abrirModalConciliacion(${d.id})"><svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="circle-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg> Conciliar</button>` 
+                        : `<span style="display:inline-flex; align-items:center; gap:4px; color:#059669; font-weight:700; font-size:12px;"><svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg> OK</span>`
+                    }
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function filtrarPorEstadoConcilia(est) {
+    const sel = document.getElementById('filtroEstadoConcilia');
+    if (sel) {
+        sel.value = est;
+        filtrarConciliaciones();
+    }
+}
+
+// Abrir modal de conciliación detallado
+function abrirModalConciliacion(id) {
+    const item = conciliacionesData.find(d => d.id === id);
+    if (!item) return;
+    _itemConciliando = item;
+
+    let bancoClass = 'bcp';
+    if (item.banco.includes('BBVA')) bancoClass = 'bbva';
+    else if (item.banco.includes('Yape')) bancoClass = 'yape';
+    else if (item.banco.includes('Nación')) bancoClass = 'bn';
+
+    const bBadge = document.getElementById('conciliaModalBancoBadge');
+    if (bBadge) {
+        bBadge.className = 'bank-pill ' + bancoClass;
+        bBadge.textContent = item.banco;
+    }
+
+    document.getElementById('conciliaModalFecha').textContent = item.fecha;
+    document.getElementById('conciliaModalOperacion').textContent = item.operacion;
+    document.getElementById('conciliaModalGlosa').textContent = item.glosa;
+    document.getElementById('conciliaModalExtracto').textContent = 'S/ ' + Number(item.extracto).toFixed(2);
+    
+    // Valor inicial del sistema (si es 0, proponer extracto para cuadrar)
+    const sistVal = Number(item.sistema) > 0 ? Number(item.sistema) : Number(item.extracto);
+    document.getElementById('conciliaModalSistemaInput').value = sistVal.toFixed(2);
+    document.getElementById('conciliaModalComprobanteRef').value = item.glosa.includes('#') ? item.glosa : '';
+    document.getElementById('conciliaModalNota').value = `Operación ${item.operacion} validada y conciliada conforme.`;
+
+    recalcularDiferenciaModal();
+    document.getElementById('modalConciliarOperacion').style.display = 'flex';
+}
+
+function cerrarModalConciliacion() {
+    document.getElementById('modalConciliarOperacion').style.display = 'none';
+    _itemConciliando = null;
+}
+
+function autoCuadrarModal() {
+    if (!_itemConciliando) return;
+    document.getElementById('conciliaModalSistemaInput').value = Number(_itemConciliando.extracto).toFixed(2);
+    recalcularDiferenciaModal();
+}
+
+function recalcularDiferenciaModal() {
+    if (!_itemConciliando) return;
+    const extracto = Number(_itemConciliando.extracto || 0);
+    const sistema = Number(document.getElementById('conciliaModalSistemaInput').value || 0);
+    const diff = extracto - sistema;
+
+    const diffBox = document.getElementById('conciliaModalDiferenciaBox');
+    const diffVal = document.getElementById('conciliaModalDiferenciaVal');
+
+    if (Math.abs(diff) < 0.01) {
+        diffBox.style.background = '#ECFDF5';
+        diffBox.style.borderColor = '#A7F3D0';
+        diffVal.style.color = '#047857';
+        diffVal.textContent = 'S/ 0.00 (Cuadrado 100%)';
+    } else if (diff > 0) {
+        diffBox.style.background = '#FEF3C7';
+        diffBox.style.borderColor = '#FDE68A';
+        diffVal.style.color = '#B45309';
+        diffVal.textContent = `+ S/ ${diff.toFixed(2)} (Extracto mayor)`;
+    } else {
+        diffBox.style.background = '#FEE2E2';
+        diffBox.style.borderColor = '#FECACA';
+        diffVal.style.color = '#B91C1C';
+        diffVal.textContent = `S/ ${diff.toFixed(2)} (Comisión o deducción)`;
+    }
+}
+
+function guardarConciliacionModal() {
+    if (!_itemConciliando) return;
+
+    const sistema = Number(document.getElementById('conciliaModalSistemaInput').value || 0);
+    const extracto = Number(_itemConciliando.extracto || 0);
+    const diff = extracto - sistema;
+    const ref = document.getElementById('conciliaModalComprobanteRef').value.trim();
+
+    _itemConciliando.sistema = sistema;
+    _itemConciliando.diferencia = diff;
+    _itemConciliando.estado = 'CONCILIADO';
+    if (ref && !_itemConciliando.glosa.includes(ref)) {
+        _itemConciliando.glosa = `${_itemConciliando.glosa} [Ref: ${ref}]`;
+    }
+
+    guardarConciliacionesStorage();
+    cerrarModalConciliacion();
+    mostrarToast(`Operación ${_itemConciliando.operacion} conciliada y registrada exitosamente.`, 'success');
+    renderConciliaciones();
+}
+
+function marcarConciliado(id) {
+    abrirModalConciliacion(id);
+}
+
+function abrirModalNuevoMovimiento() {
+    document.getElementById('movFecha').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('modalNuevoMovimiento').style.display = 'flex';
+}
+
+function cerrarModalNuevoMovimiento() {
+    document.getElementById('modalNuevoMovimiento').style.display = 'none';
+}
+
+function guardarMovimientoBancario(e) {
+    e.preventDefault();
+    const banco = document.getElementById('movBanco').value;
+    const operacion = document.getElementById('movOperacion').value.trim();
+    const fecha = document.getElementById('movFecha').value;
+    const extracto = Number(document.getElementById('movMontoExtracto').value);
+    const glosa = document.getElementById('movGlosa').value.trim();
+    const sistema = Number(document.getElementById('movMontoSistema').value) || extracto;
+    const estado = document.getElementById('movEstado').value;
+    const diferencia = extracto - sistema;
+
+    conciliacionesData.unshift({
+        id: Date.now(),
+        fecha,
+        banco,
+        operacion,
+        glosa,
+        extracto,
+        sistema,
+        diferencia,
+        estado
+    });
+
+    guardarConciliacionesStorage();
+    cerrarModalNuevoMovimiento();
+    mostrarToast(`Movimiento bancario ${operacion} registrado.`, 'success');
+    renderConciliaciones();
+}
+
+function exportarExcelConciliaciones() {
+    let csv = "data:text/csv;charset=utf-8,\uFEFF";
+    csv += "Fecha,Banco,Operacion,Glosa,Extracto,Sistema,Diferencia,Estado\n";
+    conciliacionesData.forEach(d => {
+        csv += `"${d.fecha}","${d.banco}","${d.operacion}","${d.glosa}",${d.extracto},${d.sistema},${d.diferencia},"${d.estado}"\n`;
+    });
+    const link = document.createElement("a");
+    link.setAttribute("href", encodeURI(csv));
+    link.setAttribute("download", `Conciliacion_Bancaria_${new Date().toISOString().slice(0,10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    mostrarToast('Conciliaciones exportadas a Excel exitosamente.', 'success');
+}
+
+function imprimirActaConciliacionPDF() {
+    let filas = conciliacionesData.map(d => `
+        <tr>
+            <td style="padding:6px; border:1px solid #CBD5E1;">${d.fecha}</td>
+            <td style="padding:6px; border:1px solid #CBD5E1;"><strong>${d.banco}</strong></td>
+            <td style="padding:6px; border:1px solid #CBD5E1;">${d.operacion}</td>
+            <td style="padding:6px; border:1px solid #CBD5E1;">${d.glosa}</td>
+            <td style="padding:6px; border:1px solid #CBD5E1; text-align:right;">S/ ${d.extracto.toFixed(2)}</td>
+            <td style="padding:6px; border:1px solid #CBD5E1; text-align:right;">S/ ${d.sistema.toFixed(2)}</td>
+            <td style="padding:6px; border:1px solid #CBD5E1; text-align:center;">${d.estado}</td>
+        </tr>
+    `).join('');
+
+    const win = window.open('', '_blank');
+    win.document.write(`
+        <html>
+        <head>
+            <title>Acta de Conciliación Bancaria - D'Talles Import S.A.C.</title>
+            <style>
+                body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 20px; color: #1E293B; }
+                table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 11.5px; }
+                th { background: #0F172A; color: white; padding: 8px; text-align: left; }
+            </style>
+        </head>
+        <body onload="window.print(); window.close();">
+            <h2 style="margin:0;">D'TALLES IMPORT S.A.C. &bull; ACTA DE CONCILIACIÓN BANCARIA</h2>
+            <div style="font-size:12px; color:#64748B; margin-top:4px;">RUC: 20608945123 &bull; Periodo Contable: ${new Date().toLocaleDateString('es-PE')}</div>
+            <table>
+                <thead>
+                    <tr><th>FECHA</th><th>BANCO</th><th>OPERACIÓN</th><th>GLOSA</th><th style="text-align:right;">EXTRACTO</th><th style="text-align:right;">SISTEMA</th><th style="text-align:center;">ESTADO</th></tr>
+                </thead>
+                <tbody>${filas}</tbody>
+            </table>
+        </body>
+        </html>
+    `);
+    win.document.close();
+}
+
+async function cargarHistorialSupervision() {
+    const tbody = document.getElementById('tablaHistorialSupervisionBody');
+    if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="8" class="table-state">Consultando turnos registrados…</td></tr>';
+    let data;
+    try {
+        const res = await fetch('/api/cajas/historial');
+        if (!res.ok) throw new Error('No se pudieron consultar los turnos.');
+        data = await res.json();
+        if (!Array.isArray(data)) throw new Error('La respuesta de turnos no es válida.');
+    } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="8" class="table-state state-error">No se pudieron cargar los turnos. <button class="btn btn-outline" onclick="cargarHistorialSupervision()">Reintentar</button></td></tr>';
+        return;
+    }
+    if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="table-state">No hay turnos registrados.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = data.map(c => {
+        const fApertura = c.fecha_apertura ? new Date(c.fecha_apertura).toLocaleString('es-PE') : '-';
+        const fCierre = c.fecha_cierre ? new Date(c.fecha_cierre).toLocaleString('es-PE') : '<span style="color:#059669; font-weight:700; background:#ECFDF5; padding:3px 8px; border-radius:6px;">EN CURSO</span>';
+        const totalRec = (Number(c.total_efectivo_sistema || 0) + Number(c.total_yape_plin || 0) + Number(c.total_tarjeta || 0) + Number(c.total_transferencia || 0) || Number(c.total_ventas || 0)).toFixed(2);
+        const descuadre = Number(c.diferencia || c.diferencia_descuadre || 0);
+
+        let descTxt = '<span style="color:#059669; font-weight:700;">S/ 0.00 (Cuadrado)</span>';
+        if (descuadre > 0) descTxt = `<span style="color:#2563EB; font-weight:700;">+ S/ ${descuadre.toFixed(2)} (Sobrante)</span>`;
+        else if (descuadre < 0) descTxt = `<span style="color:#DC2626; font-weight:700;">S/ ${descuadre.toFixed(2)} (Faltante)</span>`;
+
+        return `
+            <tr>
+                <td><strong>#TURNO-${c.id}</strong> <span style="font-size:11px; color:#64748B; font-family:var(--font-mono);">(${c.codigo_turno || ''})</span></td>
+                <td><strong style="color:#0F172A;">${c.sede_nombre || 'Terminal Ventas (Mesa Redonda)'}</strong></td>
+                <td style="font-size:12px; color:#64748B;">${fApertura}</td>
+                <td style="font-size:12px; color:#64748B;">${fCierre}</td>
+                <td>${c.usuario_nombre || c.cajero_nombre || 'Cajero'}</td>
+                <td><strong style="color:#059669; font-size:13px;">S/ ${totalRec}</strong></td>
+                <td>${descTxt}</td>
+                <td><span class="status-pill" style="padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; background:${c.estado === 'ABIERTA' ? '#ECFDF5' : '#F1F5F9'}; color:${c.estado === 'ABIERTA' ? '#047857' : '#475569'};">${c.estado}</span></td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function renderMetodos() {
+    const tbody = document.getElementById('tablaDatosMetodos');
+    if (!tbody) return;
+    tbody.innerHTML = pagosReferenciaLocal.map(p => `
+        <tr>
+            <td><strong style="color:#0F172A; font-size:13px;">${p.nombre}</strong></td>
+            <td><span style="font-size:12px; color:#64748B;">${p.tipo}</span></td>
+            <td><strong>${p.moneda}</strong></td>
+            <td>Sin verificar</td>
+            <td>Sin verificar</td>
+            <td><span class="dt-data-note">Referencia local</span></td>
+        </tr>
+    `).join('');
+}
+</script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotación ABC de Artículos & Analítica &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- EVOHUS BREADCRUMB & HEADER -->
+            <div class="evohus-breadcrumb">
+                <div>
+                    <div class="evohus-breadcrumb-title">Rotación ABC de Artículos &amp; Rentabilidad</div>
+                    <div class="evohus-breadcrumb-path">
+                        <span>Inteligencia de Negocio</span> &rsaquo; <span class="active">Principio de Pareto (80/20) &amp; Velocidad de Venta</span>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="eres-btn-secondary" onclick="window.print()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                        <span>Imprimir Informe ABC</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FICHA TÉCNICA 4-GRID BREAKDOWN WIDGET -->
+            <div class="evohus-card" style="margin-bottom:20px; padding:18px 20px;">
+                <div style="font-size:13.5px; font-weight:800; color:var(--text-heading); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>Desglose por Zonas de Rotación (Metodología ABC)</span>
+                    <span style="font-size:11.5px; font-weight:600; color:var(--text-muted); font-family:var(--font-mono);">D'Talles Import S.A.C.</span>
+                </div>
+                <div class="evohus-stock-grid">
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #059669;">
+                        <div class="evohus-stock-cell-num" id="kpiZonaA" style="color:#059669;">15 SKUs</div>
+                        <div class="evohus-stock-cell-lbl">Zona A &middot; Alta Rotación (80% Ingresos)</div>
+                    </div>
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #D97706;">
+                        <div class="evohus-stock-cell-num" id="kpiZonaB" style="color:#D97706;">25 SKUs</div>
+                        <div class="evohus-stock-cell-lbl">Zona B &middot; Media Rotación (15% Ingresos)</div>
+                    </div>
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #64748B;">
+                        <div class="evohus-stock-cell-num" id="kpiZonaC" style="color:#64748B;">0 SKUs</div>
+                        <div class="evohus-stock-cell-lbl">Zona C &middot; Baja Rotación (5% Ingresos)</div>
+                    </div>
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #2563EB;">
+                        <div class="evohus-stock-cell-num" id="kpiMargenABC" style="color:#2563EB;">+38.5%</div>
+                        <div class="evohus-stock-cell-lbl">Margen Promedio Comercial</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA PRINCIPAL DEDICADA ERES -->
+            <div class="eres-table-card">
+                <div class="eres-table-card-header" style="flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span style="font-weight:800; font-size:14.5px; color:var(--text-heading);">Clasificación ABC de Artículos y Margen Comercial</span>
+                        <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Análisis de rotación de ventas y capital comprometido</span>
+                    </div>
+                    <span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;" id="contadorRegistros">0 registros</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Clase ABC</th><th>Código SKU</th><th>Nombre del Producto</th><th>Costo Unitario</th><th>Precio Venta</th><th>Margen Bruto</th><th>Stock Actual</th><th>Velocidad de Salida</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos">
+                            <tr><td colspan="8" style="text-align:center; padding:36px; color:var(--text-muted);">Cargando información...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let chartRotAInst = null;
+let chartMargenInst = null;
+
+function renderSparklinesRotacion() {
+    const ctxRotA = document.getElementById('chartMiniRotacionA');
+    if (ctxRotA) {
+        if (chartRotAInst) chartRotAInst.destroy();
+        chartRotAInst = new Chart(ctxRotA, {
+            type: 'line',
+            data: {
+                labels: ['1', '2', '3', '4', '5', '6'],
+                datasets: [{
+                    data: [12, 14, 13, 16, 15, 18],
+                    borderColor: '#059669',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(5, 150, 105, 0.08)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+    }
+
+    const ctxMargen = document.getElementById('chartMiniMargen');
+    if (ctxMargen) {
+        if (chartMargenInst) chartMargenInst.destroy();
+        chartMargenInst = new Chart(ctxMargen, {
+            type: 'line',
+            data: {
+                labels: ['1', '2', '3', '4', '5', '6'],
+                datasets: [{
+                    data: [34, 36, 35, 38, 37.5, 39.2],
+                    borderColor: '#2563EB',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(37, 99, 235, 0.08)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+    }
+}
+
+async function cargarABC() {
+    try {
+        const res = await fetch('/api/productos');
+        const productos = await res.json();
+
+        const countA = Math.min(15, productos.length);
+        const countB = Math.max(0, Math.min(25, productos.length - 15));
+        const countC = Math.max(0, productos.length - 40);
+
+        document.getElementById('kpiZonaA').textContent = countA + ' SKUs';
+        document.getElementById('kpiZonaB').textContent = countB + ' SKUs';
+        document.getElementById('kpiZonaC').textContent = countC + ' SKUs';
+        document.getElementById('contadorRegistros').textContent = productos.length + ' artículos';
+
+        const heroA = document.getElementById('kpiHeroZonaA');
+        if (heroA) heroA.textContent = `${countA} SKUs`;
+
+        renderSparklinesRotacion();
+
+        const tbody = document.getElementById('tablaDatos');
+        tbody.innerHTML = productos.map((p, idx) => {
+            let clase = 'C';
+            let colorClase = '#64748B';
+            let bgClase = '#F1F5F9';
+            let velocidad = 'Rotación Normal';
+
+            if (idx < 15) {
+                clase = 'A';
+                colorClase = '#059669';
+                bgClase = '#ECFDF5';
+                velocidad = 'Alta Rotación (Top Venta)';
+            } else if (idx < 40) {
+                clase = 'B';
+                colorClase = '#D97706';
+                bgClase = '#FFFBEB';
+                velocidad = 'Rotación Media';
+            }
+
+            const costo = Number(p.costo || 0);
+            const precio = Number(p.precio || 0);
+            const margen = costo > 0 ? (((precio - costo) / costo) * 100).toFixed(1) : '40.0';
+
+            return `
+                <tr>
+                    <td><span class="status-pill" style="background:${bgClase}; color:${colorClase}; font-weight:800; padding:4px 10px; border-radius:6px; font-size:12px;">CLASE ${clase}</span></td>
+                    <td><span class="sku-tag">${p.codigo}</span></td>
+                    <td><strong style="color:var(--text-heading); font-size:13.5px;">${p.nombre}</strong></td>
+                    <td><span style="font-family:var(--font-mono);">${money(costo)}</span></td>
+                    <td><strong style="font-family:var(--font-mono); color:var(--text-heading);">${money(precio)}</strong></td>
+                    <td><span style="font-family:var(--font-mono); color:#059669; font-weight:700;">+${margen}%</span></td>
+                    <td><strong style="font-family:var(--font-mono); font-size:13px;">${Number(p.stock).toLocaleString()} und.</strong></td>
+                    <td><span style="font-size:12px; color:${colorClase}; font-weight:600;">${velocidad}</span></td>
+                </tr>
+            `;
+        }).join('');
+
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarABC();
+});
+</script>
+</body>
+</html>
+

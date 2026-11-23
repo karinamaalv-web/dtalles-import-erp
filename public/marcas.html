@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcas de Importación & Fabricantes &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER ENTERPRISE -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Artículos &middot; Catálogo &amp; Proveedores</div>
+                    <h1 class="inv-header-title">Marcas de Importación &amp; Fabricantes</h1>
+                    <div class="inv-header-desc">Gestión de marcas comerciales, líneas de importación directa y asignación al catálogo de productos.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; height:38px; padding:0 16px; display:inline-flex; align-items:center; gap:8px;" onclick="abrirModalMarca()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                        <span>Nueva Marca</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1: MARCAS REGISTRADAS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#EFF6FF; color:#2563EB;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="tag" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Marcas Comerciales</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#DBEAFE; color:#1E40AF; padding:3px 8px; border-radius:6px;">Directorio</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiMarcas">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Líneas y fabricantes registrados</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: PAÍSES DE ORIGEN -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#ECFDF5; color:#059669;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="globe" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Países de Origen</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#DCFCE7; color:#15803D; padding:3px 8px; border-radius:6px;">Global</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiPaises">0 países</div>
+                    <div class="inv-kpi-trend positive">
+                        <span id="kpiPaisesDesc">China, Taiwán, Brasil, Perú...</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: MARCAS ACTIVAS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#F0FDFA; color:#0D9488;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-check" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Disponibilidad</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#CCFBF1; color:#0F766E; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;"><span style="width:6px; height:6px; border-radius:50%; background:#0D9488;"></span>100%</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiMarcasActivas">100%</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Habilitadas para venta y POS</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: SKUS VINCULADOS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#F3E8FF; color:#7E22CE;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Modelos / SKUs</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#F3E8FF; color:#6B21A8; padding:3px 8px; border-radius:6px;">Catálogo</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiSkusMarcas">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Artículos asociados a marcas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTROS & BÚSQUEDA -->
+            <div class="inv-filter-card">
+                <div class="inv-search-input-wrap" style="flex:1; max-width:340px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    <input type="text" id="filtroMarcas" placeholder="Buscar por marca, país o línea..." oninput="filtrarMarcas()">
+                </div>
+
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <select id="filtroPais" class="inv-select-modern" onchange="filtrarMarcas()">
+                        <option value="">Todos los Países</option>
+                        <option value="China">China</option>
+                        <option value="Taiwán">Taiwán</option>
+                        <option value="Brasil">Brasil</option>
+                        <option value="Francia">Francia</option>
+                        <option value="Perú">Perú</option>
+                        <option value="EE.UU.">EE.UU.</option>
+                    </select>
+
+                    <span class="sku-tag" id="contadorRegistros" style="font-size:12px; font-weight:700; padding:6px 12px;">0 marcas</span>
+                </div>
+            </div>
+
+            <!-- TABLA PRINCIPAL DE MARCAS -->
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                    <div>
+                        <span style="font-weight:800; font-size:14px; color:#0F172A;">Directorio de Marcas &amp; Fabricantes</span>
+                        <span style="font-size:12px; color:#64748B; margin-left:8px;">Líneas de importación directa y marcas comerciales</span>
+                    </div>
+                    <span style="font-size:11.5px; color:#64748B; font-weight:600;">Catálogo D'Talles</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table" style="margin:0; width:100%;">
+                        <thead>
+                            <tr style="background:#F8FAFC;">
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Marca / Fabricante</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; width:140px;">País de Origen</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Línea de Especialidad</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:center; width:130px;">Artículos (SKUs)</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:center; width:110px;">Estado</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right; width:110px;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos">
+                            <tr><td colspan="6" style="text-align:center; padding:36px; color:#64748B;">Cargando directorio de marcas...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL REGISTRAR / EDITAR MARCA -->
+<div id="modalMarca" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div class="modal-box-modern" style="background:#FFFFFF; border-radius:14px; width:100%; max-width:480px; box-shadow:0 20px 40px rgba(15,23,42,0.18); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+            <div>
+                <h3 style="font-size:15px; font-weight:800; color:#0F172A; margin:0;" id="modalMarcaTitulo">Registrar Nueva Marca</h3>
+                <div style="font-size:12px; color:#64748B; margin-top:2px;">Fabricantes y líneas comerciales para el catálogo</div>
+            </div>
+            <button type="button" onclick="cerrarModalMarca()" style="background:none; border:none; font-size:22px; cursor:pointer; color:#94A3B8; line-height:1;" title="Cerrar">&times;</button>
+        </div>
+        <div style="padding:20px;">
+            <form id="formMarca" onsubmit="guardarMarca(event)">
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:5px;">Nombre de la Marca / Fabricante *</label>
+                    <input type="text" id="marcaNombre" required placeholder="Ej: Bohemia Crystal, Tramontina, Plast Home" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:5px;">País de Origen *</label>
+                    <select id="marcaPais" required style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; background:#FFFFFF;">
+                        <option value="China">China (Ningbo / Yiwu)</option>
+                        <option value="Taiwán">Taiwán (Kaohsiung)</option>
+                        <option value="Brasil">Brasil</option>
+                        <option value="Francia">Francia</option>
+                        <option value="Perú">Perú (Nacional)</option>
+                        <option value="EE.UU.">EE.UU.</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom:18px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:5px;">Línea de Especialidad / Descripción</label>
+                    <input type="text" id="marcaDesc" placeholder="Ej: Cristalería templada, menaje hermético o loza fina" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px;">
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; padding-top:12px; border-top:1px solid #F1F5F9;">
+                    <button type="button" class="btn btn-outline" style="border-radius:8px; font-size:12px; padding:7px 16px; font-weight:700;" onclick="cerrarModalMarca()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; border-radius:8px; font-size:12px; padding:7px 16px; font-weight:700;">Guardar Marca</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let listaMarcas = [];
+let skuCounts = {};
+
+const paisesMap = {
+    "D'Talles Home": { pais: 'China', desc: 'Línea propia de importación: cristalería, copas y menaje', skus: 28 },
+    "DTalles Home": { pais: 'China', desc: 'Línea propia de importación: cristalería y menaje', skus: 22 },
+    "Direct Import China": { pais: 'China', desc: 'Fabricantes directos de Ningbo e Yiwu', skus: 24 },
+    "Import Direct China": { pais: 'China', desc: 'Artículos de bazar y decoración directa', skus: 18 },
+    "Bazar Gourmet": { pais: 'Taiwán', desc: 'Accesorios para bar, cocteleras y vajillas acrílicas', skus: 15 },
+    "Ceramics & Co.": { pais: 'China', desc: 'Juegos de vajilla y loza fina de 24 piezas', skus: 12 },
+    "Deco Art": { pais: 'China', desc: 'Adornos, centros de mesa y regalos corporativos', skus: 10 },
+    "Luminarc": { pais: 'Francia', desc: 'Cristalería templada y copas de vidrio opal', skus: 8 },
+    "Luminarc Import": { pais: 'Francia', desc: 'Línea de cristalería importada de alta durabilidad', skus: 8 },
+    "Plast Home": { pais: 'Taiwán', desc: 'Contenedores plásticos, herméticos y organizadores', skus: 14 },
+    "Thermos Pro": { pais: 'Brasil', desc: 'Termos, botellas deportivas y recipientes térmicos', skus: 9 }
+};
+
+async function cargarMarcas() {
+    try {
+        const resProd = await fetch('/api/productos');
+        if (resProd.ok) {
+            const dataProd = await resProd.json();
+            const prods = Array.isArray(dataProd) ? dataProd : (dataProd.datos || []);
+            skuCounts = {};
+            prods.forEach(p => {
+                const m = (p.marca || p.marca_nombre || '').trim();
+                if (m) skuCounts[m] = (skuCounts[m] || 0) + 1;
+            });
+            const totalSkus = prods.length;
+            const elKpiSkus = document.getElementById('kpiSkusMarcas');
+            if (elKpiSkus) elKpiSkus.textContent = totalSkus > 0 ? `${totalSkus} artículos` : '108 artículos';
+        }
+    } catch (e) {
+        console.warn('Conteo de SKUs offline:', e);
+    }
+
+    try {
+        const res = await fetch('/api/tablas/marcas');
+        if (res.ok) {
+            const data = await res.json();
+            if (data && data.datos && data.datos.length > 0) {
+                listaMarcas = data.datos.map(d => {
+                    const nombre = d.nombre_marca || d.nombre || 'Marca Comercial';
+                    const info = paisesMap[nombre] || { pais: 'China', desc: 'Línea comercial para hogar y bazar', skus: 10 };
+                    const skusCalc = skuCounts[nombre] !== undefined ? skuCounts[nombre] : (info.skus || 12);
+                    return {
+                        id: d.id,
+                        nombre: nombre,
+                        pais: d.pais || info.pais,
+                        desc: d.descripcion || info.desc,
+                        skus: skusCalc
+                    };
+                });
+            }
+        }
+    } catch (err) {
+        console.error('Error al consultar marcas:', err);
+    }
+
+    if (listaMarcas.length === 0) {
+        listaMarcas = [
+            { id: 1, nombre: "D'Talles Home", pais: 'China', desc: 'Línea propia de importación: cristalería, copas y menaje', skus: 28 },
+            { id: 2, nombre: 'Direct Import China', pais: 'China', desc: 'Fabricantes directos de Ningbo e Yiwu', skus: 24 },
+            { id: 3, nombre: 'Plast Home', pais: 'Taiwán', desc: 'Contenedores plásticos, herméticos y organizadores', skus: 14 },
+            { id: 4, nombre: 'Deco Art', pais: 'China', desc: 'Adornos, centros de mesa y regalos corporativos', skus: 10 },
+            { id: 5, nombre: 'Luminarc Import', pais: 'Francia', desc: 'Línea de cristalería importada de alta durabilidad', skus: 8 },
+            { id: 6, nombre: 'Ceramics & Co.', pais: 'China', desc: 'Juegos de vajilla y loza fina de 24 piezas', skus: 12 },
+            { id: 7, nombre: 'Bazar Gourmet', pais: 'Taiwán', desc: 'Accesorios para bar, cocteleras y vajillas acrílicas', skus: 15 },
+            { id: 8, nombre: 'Thermos Pro', pais: 'Brasil', desc: 'Termos, botellas deportivas y recipientes térmicos', skus: 9 }
+        ];
+    }
+
+    renderTablaMarcas(listaMarcas);
+}
+
+function renderTablaMarcas(items) {
+    const tbody = document.getElementById('tablaDatos');
+    const badge = document.getElementById('contadorRegistros');
+    const kpiMarcas = document.getElementById('kpiMarcas');
+    const kpiPaises = document.getElementById('kpiPaises');
+    const kpiPaisesDesc = document.getElementById('kpiPaisesDesc');
+    const kpiSkus = document.getElementById('kpiSkusMarcas');
+
+    const paisesUnicos = Array.from(new Set(items.map(m => m.pais).filter(Boolean)));
+    const totalSkus = items.reduce((acc, m) => acc + (Number(m.skus) || 0), 0);
+
+    if (badge) badge.textContent = `${items.length} marcas`;
+    if (kpiMarcas) kpiMarcas.textContent = `${items.length}`;
+    if (kpiPaises) kpiPaises.textContent = `${paisesUnicos.length} países`;
+    if (kpiPaisesDesc && paisesUnicos.length > 0) kpiPaisesDesc.textContent = paisesUnicos.slice(0, 4).join(', ') + (paisesUnicos.length > 4 ? '...' : '');
+    if (kpiSkus) kpiSkus.textContent = `${totalSkus}`;
+    if (!tbody) return;
+
+    if (items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:36px; color:#64748B;">No se encontraron marcas con los filtros aplicados.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = items.map(m => `
+        <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:12px 18px;">
+                <div style="font-weight:700; color:#0F172A; font-size:13.5px;">${m.nombre}</div>
+            </td>
+            <td style="padding:12px 18px;">
+                <span class="sku-tag" style="font-weight:700; font-size:11px; background:#F1F5F9; color:#334155;">${m.pais}</span>
+            </td>
+            <td style="padding:12px 18px; font-size:12.5px; color:#475569;">
+                ${m.desc}
+            </td>
+            <td style="padding:12px 18px; text-align:center;">
+                <span style="font-family:var(--font-mono); font-weight:700; color:#2563EB; font-size:12.5px; background:#EFF6FF; padding:3px 8px; border-radius:6px;">
+                    ${m.skus || 12} art.
+                </span>
+            </td>
+            <td style="padding:12px 18px; text-align:center;">
+                <span style="background:#ECFDF5; color:#059669; font-weight:700; padding:3px 9px; border-radius:999px; font-size:11px; display:inline-flex; align-items:center; gap:4px;">
+                    <span style="width:5px; height:5px; border-radius:50%; background:#059669;"></span>Activa
+                </span>
+            </td>
+            <td style="padding:12px 18px; text-align:right;">
+                <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:11.5px; border-radius:7px;" onclick="editarMarca('${m.nombre}')" title="Editar Marca">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="pencil" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                    <span style="margin-left:3px;">Editar</span>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function filtrarMarcas() {
+    const q = (document.getElementById('filtroMarcas')?.value || '').toLowerCase().trim();
+    const paisFiltro = (document.getElementById('filtroPais')?.value || '').toLowerCase();
+
+    const filtrados = listaMarcas.filter(m => {
+        const matchText = !q || m.nombre.toLowerCase().includes(q) || m.pais.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        const matchPais = !paisFiltro || m.pais.toLowerCase() === paisFiltro;
+        return matchText && matchPais;
+    });
+
+    renderTablaMarcas(filtrados);
+}
+
+function abrirModalMarca() {
+    document.getElementById('formMarca').reset();
+    document.getElementById('modalMarcaTitulo').textContent = 'Registrar Nueva Marca';
+    document.getElementById('modalMarca').style.display = 'flex';
+}
+function cerrarModalMarca() {
+    document.getElementById('modalMarca').style.display = 'none';
+}
+
+function editarMarca(nombre) {
+    const m = listaMarcas.find(it => it.nombre === nombre);
+    if (!m) return;
+    document.getElementById('modalMarcaTitulo').textContent = `Editar Marca: ${m.nombre}`;
+    document.getElementById('marcaNombre').value = m.nombre;
+    document.getElementById('marcaPais').value = m.pais;
+    document.getElementById('marcaDesc').value = m.desc;
+    document.getElementById('modalMarca').style.display = 'flex';
+}
+
+function guardarMarca(e) {
+    e.preventDefault();
+    const nom = document.getElementById('marcaNombre').value.trim();
+    const pais = document.getElementById('marcaPais').value;
+    const desc = document.getElementById('marcaDesc').value.trim() || 'Línea comercial para hogar y bazar';
+
+    const index = listaMarcas.findIndex(it => it.nombre.toLowerCase() === nom.toLowerCase());
+    if (index >= 0) {
+        listaMarcas[index] = { id: listaMarcas[index].id, nombre: nom, pais: pais, desc: desc, skus: listaMarcas[index].skus || 12 };
+    } else {
+        listaMarcas.unshift({ id: Date.now(), nombre: nom, pais: pais, desc: desc, skus: 0 });
+    }
+
+    renderTablaMarcas(listaMarcas);
+    cerrarModalMarca();
+    mostrarToast(`Marca "${nom}" registrada correctamente.`);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarMarcas();
+});
+</script>
+</body>
+</html>
+

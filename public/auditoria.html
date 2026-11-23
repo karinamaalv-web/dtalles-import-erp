@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitácora de auditoría · D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/auditoria.css?v=2026.10.03.3">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+        <main class="content-area audit-page">
+            <header class="dt-page-heading">
+                <div>
+                    <h1>Bitácora de auditoría</h1>
+                    <p class="dt-muted">Consulta quién realizó cada operación y revisa sus datos de origen.</p>
+                </div>
+                <div class="audit-heading-actions">
+                    <button type="button" class="btn btn-outline" onclick="actualizarAuditoria()">
+                        <svg data-dt-icon="refresh-cw" aria-hidden="true"></svg>Actualizar
+                    </button>
+                    <button type="button" class="btn btn-outline" id="exportarAuditoria" onclick="exportarExcelAuditoria()" disabled>
+                        <svg data-dt-icon="file-spreadsheet" aria-hidden="true"></svg>Exportar Excel
+                    </button>
+                </div>
+            </header>
+
+            <section aria-label="Resumen global de auditoría">
+                <div class="dt-summary-strip audit-summary">
+                    <div class="dt-summary-item"><span class="dt-summary-label">Eventos registrados</span><strong class="dt-summary-value" id="kpiTotalEventos">—</strong><span class="dt-summary-note">Historial completo</span></div>
+                    <div class="dt-summary-item"><span class="dt-summary-label">Actividad de hoy</span><strong class="dt-summary-value" id="kpiEventosHoy">—</strong><span class="dt-summary-note">Según la fecha del servidor</span></div>
+                    <div class="dt-summary-item"><span class="dt-summary-label">Validaciones 2FA</span><strong class="dt-summary-value" id="kpiLogins2fa">—</strong><span class="dt-summary-note">Accesos con doble factor validado</span></div>
+                    <div class="dt-summary-item"><span class="dt-summary-label">IP registradas</span><strong class="dt-summary-value" id="kpiIpsUnicas">—</strong><span class="dt-summary-note">Direcciones IP distintas</span></div>
+                </div>
+                <p class="dt-data-note audit-summary-caption" id="auditSummaryNote" role="status">Los indicadores corresponden al historial completo y no cambian con los filtros.</p>
+            </section>
+
+            <section class="dt-panel" aria-labelledby="auditTableTitle">
+                <form class="dt-filter-bar audit-filters" id="auditFilterForm" role="search" aria-label="Filtrar registros de auditoría">
+                    <div class="dt-field audit-search-field">
+                        <label for="filtroSearch">Buscar en la bitácora</label>
+                        <div class="audit-search-control"><svg data-dt-icon="search" aria-hidden="true"></svg><input type="search" id="filtroSearch" placeholder="Usuario, DNI, detalle o IP" oninput="aplicarFiltrosDebounce()" autocomplete="off"></div>
+                    </div>
+                    <div class="dt-field audit-module-field">
+                        <label for="filtroModulo">Módulo</label>
+                        <select id="filtroModulo" onchange="cargarBitacora()">
+                            <option value="TODOS">Todos los módulos</option>
+                            <option value="AUTENTICACIÓN">Autenticación</option>
+                            <option value="INVENTARIO">Inventario / catálogo</option>
+                            <option value="SALIDAS">Salidas de almacén</option>
+                            <option value="ENTRADAS">Entradas de stock</option>
+                            <option value="FINANZAS">Finanzas y bancos</option>
+                            <option value="USUARIOS">Gestión de empleados</option>
+                        </select>
+                    </div>
+                    <div class="dt-field"><label for="filtroFechaInicio">Desde</label><input type="date" id="filtroFechaInicio" onchange="cargarBitacora()"></div>
+                    <div class="dt-field"><label for="filtroFechaFin">Hasta</label><input type="date" id="filtroFechaFin" onchange="cargarBitacora()" aria-describedby="auditFilterMessage"></div>
+                    <button type="button" class="btn btn-outline audit-clear" onclick="limpiarFiltrosAuditoria()"><svg data-dt-icon="x" aria-hidden="true"></svg>Limpiar</button>
+                    <p id="auditFilterMessage" class="audit-filter-message" role="alert" hidden></p>
+                </form>
+                <div class="dt-panel-header">
+                    <div><h2 class="dt-section-title" id="auditTableTitle">Registro de actividades</h2><p class="dt-muted">Eventos más recientes primero. Abre un detalle para consultar el registro completo.</p></div>
+                    <span class="dt-muted audit-result-count" id="auditResultCount" role="status">Cargando registros…</span>
+                </div>
+                <div class="ui-table-scroll" tabindex="0" role="region" aria-label="Registros de auditoría; desplázate horizontalmente para consultar todas las columnas">
+                    <table class="ui-data-table audit-table" id="tablaBitacora" aria-labelledby="auditTableTitle">
+                        <thead><tr><th scope="col">Fecha y registro</th><th scope="col">Usuario</th><th scope="col">Evento y módulo</th><th scope="col">Descripción</th><th scope="col">IP y dispositivo</th><th scope="col" class="ui-actions-cell">Acciones</th></tr></thead>
+                        <tbody id="bitacoraTbody"><tr><td colspan="6" class="table-state">Cargando registros de auditoría…</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="audit-table-footer"><p class="dt-data-note" id="auditTableNote" role="status">La consulta muestra hasta 150 eventos. Usa los filtros para consultar otros períodos.</p><span class="dt-muted">Actualización automática cada 30 segundos</span></div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div class="modal-backdrop audit-detail-overlay" id="modalDetalleAuditoria" style="display:none;">
+    <div class="modal-dialog audit-dialog" role="dialog" aria-modal="true" aria-labelledby="auditDetailTitle">
+        <div class="modal-dialog-header">
+            <div><h2 class="modal-dialog-title" id="auditDetailTitle">Detalle del registro #<span id="forenseId"></span></h2><p class="dt-muted">Información completa de la operación registrada</p></div>
+            <button type="button" class="btn btn-outline audit-close" aria-label="Cerrar ventana de detalle" onclick="cerrarModalAuditoria()"><svg data-dt-icon="x" aria-hidden="true"></svg></button>
+        </div>
+        <div class="modal-dialog-body audit-detail-body">
+            <dl class="dt-detail-list audit-detail-list">
+                <div><dt>Usuario responsable</dt><dd id="forenseUsuario"></dd><dd class="dt-muted" id="forenseDni"></dd></div>
+                <div><dt>Fecha y hora</dt><dd id="forenseFecha"></dd><dd class="dt-muted" id="forenseFechaOriginal"></dd></div>
+                <div><dt>Módulo</dt><dd id="forenseModulo"></dd></div>
+                <div><dt>Acción registrada</dt><dd id="forenseAccion"></dd></div>
+                <div class="audit-detail-wide"><dt>Descripción completa</dt><dd id="forenseDetalle" class="audit-event-description"></dd></div>
+                <div><dt>Dirección IP</dt><dd id="forenseIp"></dd></div>
+                <div><dt>Identificadores del registro</dt><dd id="forenseReferencias"></dd></div>
+                <div class="audit-detail-wide"><dt>Dispositivo / navegador registrado</dt><dd id="forenseAgent"></dd></div>
+            </dl>
+        </div>
+        <div class="modal-dialog-footer audit-detail-footer"><button type="button" class="btn btn-outline" onclick="cerrarModalAuditoria()">Cerrar</button></div>
+    </div>
+</div>
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script src="js/auditoria.js?v=2026.10.03.3"></script>
+</body>
+</html>

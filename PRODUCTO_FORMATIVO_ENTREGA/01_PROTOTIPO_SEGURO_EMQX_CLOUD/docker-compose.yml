@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Broker de Mensajería EMQX Hardened (Guía 2)
+  emqx-secure-broker:
+    image: emqx/emqx:5.3.2
+    container_name: scharff-emqx-broker
+    environment:
+      - "EMQX_NODE_NAME=emqx@node.scharff.internal"
+      - "EMQX_ALLOW_ANONYMOUS=false"
+      - "EMQX_DEFAULT_USER_NAME=scharff_admin"
+      - "EMQX_DEFAULT_USER_PASSWORD=Scharff#ProdSecure2026!"
+      - "EMQX_LISTENERS__TCP__DEFAULT__BIND=1883"
+      - "EMQX_LISTENERS__SSL__DEFAULT__BIND=8883"
+    ports:
+      - "1883:1883"    # MQTT TCP interno
+      - "8883:8883"    # MQTT SSL/TLS seguro
+      - "18083:18083"  # Dashboard Web de Administración
+    volumes:
+      - ./config/emqx_acl.conf:/opt/emqx/etc/acl.conf
+    restart: unless-stopped
+    networks:
+      - scharff-net
+
+  # Microservicio Core de Facturación Scharff NSF Seguro
+  scharff-billing-service:
+    build: .
+    container_name: scharff-billing-api
+    environment:
+      - PORT=5004
+      - NODE_ENV=production
+      - JWT_SECRET=KeyVaultSecret_JWT_Scharff_2026_Secure
+      - MQTT_BROKER_URL=mqtt://emqx-secure-broker:1883
+      - MQTT_USER=scharff_sender
+      - MQTT_PASS=SenderPass2026!
+    ports:
+      - "5004:5004"
+    depends_on:
+      - emqx-secure-broker
+    networks:
+      - scharff-net
+
+networks:
+  scharff-net:
+    driver: bridge

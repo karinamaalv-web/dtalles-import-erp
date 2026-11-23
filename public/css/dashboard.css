@@ -1,0 +1,110 @@
+/* D'Talles executive dashboard: stock, replenishment and daily operations. */
+@media screen {
+.dt-dashboard{background:#F5F6F7;color:#17283B}
+.dt-dashboard .content-area{max-width:1600px;padding:24px 28px 32px}
+.dashboard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px}
+.dt-dashboard h1{font:600 28px/1.2 var(--font-sans);letter-spacing:-.35px;margin:0;color:#17283B}
+.dashboard-intro{font-size:15px;line-height:1.45;color:#526174;margin:5px 0 0}
+.dashboard-period{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.dashboard-period .evohus-pill-toggle{display:flex;border:1px solid #D8DFE6;background:#fff;border-radius:6px;padding:0;gap:0}
+.dashboard-period .btn-filter-pill{font:600 14px var(--font-sans);min-height:40px;border-radius:0;padding:8px 14px;color:#526174;box-shadow:none;border:0;border-right:1px solid #D8DFE6}
+.dashboard-period .btn-filter-pill:last-child{border-right:0}
+.dashboard-period .btn-filter-pill.active{background:#EAB526;color:#17283B;box-shadow:none}
+.dashboard-period .btn-filter-pill:focus-visible,.dashboard-text-link:focus-visible,.quick-op-link:focus-visible{outline:2px solid #17283B;outline-offset:3px}
+#labelPeriodoActual{font-size:13px;color:#526174}
+.dt-dashboard .dashboard-status{font-size:13px;line-height:1.45;margin:0 0 16px}
+.dt-dashboard .dashboard-status.is-ready{margin-bottom:12px}
+.dashboard-overview{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:16px;margin-bottom:24px}
+.dt-dashboard .evohus-welcome-card{grid-column:auto;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,30%);align-items:center;gap:16px;padding:24px;min-height:254px;border:1px solid #17283B!important;border-radius:6px;background:#17283B!important;box-shadow:none;overflow:visible}
+.dt-dashboard .evohus-welcome-card::before,.dt-dashboard .evohus-welcome-card::after{display:none}
+.dt-dashboard .evohus-welcome-content{width:auto;max-width:none;z-index:auto;min-width:0}
+.welcome-label{font-size:13px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:#EAB526;margin-bottom:8px}
+.dt-dashboard .evohus-welcome-title{font:600 24px/1.2 var(--font-sans)!important;letter-spacing:-.2px;margin:0 0 8px;color:#fff!important}
+.dt-dashboard .evohus-welcome-sub{font:400 15px/1.45 var(--font-sans)!important;max-width:380px;margin:0 0 16px;color:#E0E6ED!important}
+.welcome-catalog{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;color:#E0E6ED;margin-bottom:16px}
+.welcome-catalog strong{font:600 28px/1 var(--font-sans);color:#EAB526;font-variant-numeric:tabular-nums}
+.dt-dashboard .evohus-btn-action{font:600 15px var(--font-sans)!important;min-height:40px;padding:8px 16px!important;border:1px solid #EAB526!important;border-radius:6px!important;background:#EAB526!important;color:#17283B!important;display:inline-flex;gap:12px;align-items:center;text-decoration:none;box-shadow:none}
+.dt-dashboard .evohus-welcome-character{margin:0;display:flex!important;position:static;width:100%;height:auto;align-self:center;align-items:center;justify-content:center;flex-shrink:0}
+.dt-dashboard .evohus-character-img{display:block;width:100%;height:auto;max-width:260px;max-height:none;object-fit:contain;filter:none!important;transform:none!important;animation:none!important}
+.dashboard-ledger{background:#fff;border:1px solid #D8DFE6;border-top:2px solid #EAB526;border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.ledger-label{font:600 13px/1.3 var(--font-sans);letter-spacing:.7px;text-transform:uppercase;color:#526174;margin:0 0 14px}
+.ledger-item{display:flex;align-items:flex-start;gap:12px;min-width:0;padding-bottom:13px}
+.ledger-item>.dt-icon{margin-top:2px;width:20px;height:20px}
+.ledger-item>div{min-width:0}
+.ledger-item+.ledger-item{padding:13px 0 0;border-top:1px solid #D8DFE6}
+.ledger-item .evohus-mini-card-title{font-size:15px;line-height:1.3;font-weight:600;color:#17283B}
+.ledger-item .evohus-mini-card-val{font:600 30px/1.15 var(--font-sans);letter-spacing:-.4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:4px 0}
+.ledger-detail{color:#526174;font-size:13px}
+.ledger-detail .evohus-growth-pill{font-size:13px;background:transparent!important;padding:0!important;color:#526174!important;border:0!important}
+.dt-dashboard .dashboard-data-note{font-size:13px;line-height:1.4;color:#526174;margin:12px 0 0}
+.dashboard-stock-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid #D8DFE6;border-radius:6px;padding:16px 0 0;margin:0 0 24px;overflow:hidden}
+.dashboard-stock-metric{display:flex;align-items:center;justify-content:center;gap:16px;min-width:0;padding:0 20px;border-right:1px solid #D8DFE6}
+.dashboard-stock-metric:nth-child(4){border-right:0}
+.dashboard-stock-metric>.dt-icon{width:20px;height:20px}
+.dashboard-stock-metric>div>span{display:block;font-size:14px;color:#526174;line-height:1.3}
+.dashboard-stock-metric strong{display:block;font:600 30px/1.2 var(--font-sans);font-variant-numeric:tabular-nums;color:#17283B}
+.dashboard-state-dot{width:10px;height:10px;display:inline-block;border-radius:50%;flex-shrink:0;background:#526174}
+.dashboard-state-dot.is-optimal{background:#24834B}
+.dashboard-state-dot.is-low{background:#AE7014}
+.dashboard-state-dot.is-empty{background:#B13742}
+.dashboard-stock-note{grid-column:1/-1;display:flex;align-items:center;gap:16px;color:#526174;font-size:13px;line-height:1.4;margin-top:14px;padding:10px 20px;border-top:1px solid #E3E8ED}
+.dashboard-stock-progress{display:block;width:72px;height:4px;flex-shrink:0;background:#E4E9ED}
+#breakdownProgressFill{display:block;height:4px;background:#24834B}
+.dt-dashboard .evohus-panel{background:#fff;padding:18px 20px;border-radius:6px;box-shadow:none;border:1px solid #D8DFE6;min-width:0;margin:0}
+.dt-dashboard .dashboard-priority{margin-bottom:24px}
+.dt-dashboard .evohus-panel-header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin:0 0 12px}
+.dt-dashboard .evohus-panel-title{font:600 20px/1.25 var(--font-sans);letter-spacing:-.2px;margin:0;color:#17283B}
+.dt-dashboard .evohus-panel-sub{font:400 13px/1.4 var(--font-sans);color:#526174;margin:4px 0 0}
+.dashboard-text-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:1.4;font-weight:600;color:#17283B;text-decoration:none;white-space:nowrap;min-height:24px}
+.dashboard-text-link:hover{text-decoration:underline;text-underline-offset:3px}
+.dashboard-table-scroll{overflow-x:auto;width:100%}
+.dt-dashboard .custom-table{width:100%;border-collapse:collapse;margin:0;table-layout:auto}
+.dt-dashboard .custom-table th,.dt-dashboard .custom-table td{font:400 14px/1.4 var(--font-sans)!important;padding:10px 12px!important;color:#17283B;vertical-align:middle}
+.dt-dashboard .custom-table th{font-weight:600!important;background:#F5F6F7!important;color:#526174}
+.dt-dashboard .custom-table td{border-bottom:1px solid #E3E8ED}
+.dt-dashboard .custom-table tbody tr:last-child td{border-bottom:0}
+.dt-dashboard .custom-table .numeric-cell{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.dt-dashboard .custom-table .sku-tag{font:400 13px var(--font-sans);background:#F5F6F7;color:#526174;border:1px solid #E3E8ED;border-radius:4px}
+.dt-dashboard .dashboard-product-link{font-weight:600;color:#17283B;text-decoration:none}
+.dt-dashboard .dashboard-product-link:hover{text-decoration:underline}
+.dt-dashboard .unit-label{font-size:13px;color:#526174}
+.dt-dashboard .dashboard-attention-table{min-width:690px}
+.dt-dashboard .stock-status{display:inline-flex;align-items:center;gap:7px;border-radius:4px;font-size:13px;line-height:1.4;font-weight:600;padding:3px 7px;white-space:nowrap}
+.dt-dashboard .stock-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.dt-dashboard .stock-status.is-low{background:#FFF3DC;color:#865610}
+.dt-dashboard .stock-status.is-empty{background:#FBEDEF;color:#A42D39}
+.dt-dashboard .dashboard-row-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #BAC5D0;border-radius:6px;background:#fff;color:#17283B;padding:7px 12px;font-size:14px;line-height:1.3;font-weight:600;text-decoration:none;white-space:nowrap}
+.dt-dashboard .dashboard-row-action:hover{background:#F5F6F7;border-color:#17283B}
+.dashboard-operations{background:#fff;border:1px solid #D8DFE6;border-radius:6px;padding:14px 0;margin-bottom:24px}
+.dashboard-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dt-dashboard .quick-op-link{display:flex;align-items:center;gap:12px;justify-content:flex-start;min-width:0;background:transparent!important;border:0!important;border-right:1px solid #D8DFE6!important;border-radius:0!important;padding:6px 20px;color:#17283B;text-decoration:none;box-shadow:none!important}
+.dt-dashboard .quick-op-link:last-child{border-right:0!important}
+.quick-op-link>.dt-icon{width:20px;height:20px;color:#17283B}
+.quick-op-link strong{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.quick-op-link small{display:block;font-size:13px;color:#526174;margin-top:4px;line-height:1.3}
+.dt-dashboard .quick-op-link:hover{background:#FBF4DE!important;transform:none!important}
+.dashboard-analysis{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:24px}
+.dashboard-chart{position:relative;height:245px;min-width:0}
+#badgeAuditFlujo{font-size:13px;color:#526174;white-space:nowrap}
+.dashboard-category-content{display:grid;grid-template-columns:minmax(130px,45%) minmax(0,1fr);align-items:center;gap:16px;min-height:245px}
+.dashboard-category-chart{height:200px}
+.dashboard-category-legend{list-style:none;padding:0;margin:0;max-height:240px;overflow-y:auto;scrollbar-width:thin}
+.dashboard-category-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:baseline;gap:8px;margin:0 0 10px;font-size:14px;line-height:1.35;color:#526174}
+.dashboard-category-legend li:last-child{margin-bottom:0}
+.dashboard-category-legend .legend-swatch{width:10px;height:10px;border-radius:2px}
+.dashboard-category-legend strong{font-weight:600;font-variant-numeric:tabular-nums;color:#17283B}
+.dt-dashboard .dashboard-movements-table{min-width:860px}
+.dt-dashboard .product-thumb-table{width:32px;height:32px;border-radius:4px;border:1px solid #E3E8ED;box-shadow:none;flex-shrink:0}
+.dashboard-movement-product{display:flex;align-items:center;gap:10px;min-width:190px}
+.dashboard-movement-product strong{font-size:14px;font-weight:600}
+.dashboard-movement-kind{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#17283B}
+.dashboard-movement-reason{min-width:190px;max-width:300px;color:#526174!important}
+.dashboard-movement-date{white-space:nowrap;color:#526174!important}
+.dt-dashboard .dashboard-movements-table .numeric-cell strong{font-weight:600}
+@media(min-width:1440px){.dt-dashboard .evohus-welcome-card{grid-template-columns:minmax(0,1fr) 235px}.dt-dashboard .evohus-welcome-title{font-size:26px!important}}
+@media(max-width:1250px){.dashboard-overview{grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr)}.dt-dashboard .evohus-welcome-card{padding:22px;gap:12px;grid-template-columns:minmax(0,1fr) 150px}.dt-dashboard .evohus-welcome-title{font-size:23px!important}.dashboard-category-content{grid-template-columns:1fr;gap:12px}.dashboard-category-chart{height:165px}.dashboard-category-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;max-height:110px}.dashboard-category-legend li{margin:0}.dashboard-analysis .dashboard-chart:not(.dashboard-category-chart){height:290px}.dt-dashboard .quick-op-link{padding:6px 14px;gap:10px}.dashboard-stock-metric{gap:12px;padding:0 14px}}
+@media(max-width:1023px){.dt-dashboard .content-area{padding:24px}.dashboard-overview{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr)}.dashboard-heading{gap:16px}.dashboard-period .btn-filter-pill{padding:8px 12px}}
+@media(max-width:800px){.dashboard-heading{flex-direction:column;gap:16px}.dashboard-period{align-items:flex-start}.dashboard-overview{grid-template-columns:minmax(0,1fr)}.dt-dashboard .evohus-welcome-card{grid-template-columns:minmax(0,1fr) 190px;min-height:240px}.dashboard-ledger{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.ledger-label,.dashboard-ledger .dashboard-data-note{grid-column:1/-1;margin:0}.ledger-item{padding:0}.ledger-item+.ledger-item{padding:0 0 0 20px;border-top:0;border-left:1px solid #D8DFE6}.dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.dt-dashboard .quick-op-link:nth-child(2){border-right:0!important}.dashboard-analysis{grid-template-columns:minmax(0,1fr)}.dashboard-category-content{grid-template-columns:minmax(150px,40%) minmax(0,1fr);min-height:230px}.dashboard-category-chart{height:215px}.dashboard-category-legend{display:block;max-height:230px}.dashboard-category-legend li{margin-bottom:10px}.dashboard-analysis .dashboard-chart:not(.dashboard-category-chart){height:245px}}
+@media(max-width:540px){.dt-dashboard .content-area{padding:20px 16px 28px}.dt-dashboard h1{font-size:28px}.dashboard-overview,.dashboard-stock-strip,.dt-dashboard .dashboard-priority,.dashboard-operations,.dashboard-analysis{margin-bottom:24px}.dt-dashboard .evohus-welcome-card{grid-template-columns:minmax(0,1fr) 105px;padding:20px 16px;gap:8px;min-height:0}.dt-dashboard .evohus-welcome-title{font-size:22px!important}.dt-dashboard .evohus-welcome-sub{font-size:14px!important}.welcome-label{font-size:13px;letter-spacing:.6px}.welcome-catalog{font-size:14px;gap:6px}.dt-dashboard .evohus-btn-action{font-size:14px!important;padding:8px 10px!important;gap:7px}.dashboard-ledger{padding:16px;gap:12px}.ledger-item{gap:8px}.ledger-item+.ledger-item{padding-left:12px}.ledger-item .evohus-mini-card-title{font-size:14px}.ledger-item .evohus-mini-card-val{font-size:28px}.dashboard-stock-strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.dashboard-stock-metric{justify-content:flex-start;padding:0 16px;gap:12px}.dashboard-stock-metric:nth-child(2){border-right:0}.dashboard-stock-note{margin-top:0;padding:10px 16px}.dashboard-stock-progress{display:none}.dt-dashboard .evohus-panel{padding:16px}.dt-dashboard .evohus-panel-header{flex-wrap:wrap;gap:8px}.dt-dashboard .evohus-panel-title{font-size:20px}.dashboard-category-content{grid-template-columns:minmax(100px,38%) minmax(0,1fr);gap:12px}.dashboard-category-chart{height:180px}.dashboard-category-legend{max-height:245px}.dashboard-category-legend li{font-size:14px;gap:6px}.dt-dashboard .quick-op-link{padding:6px 12px;gap:8px}.quick-op-link strong{font-size:14px}.quick-op-link small{font-size:13px}.dashboard-period .btn-filter-pill{padding:8px 11px}.dashboard-movement-product{min-width:180px}}
+@media(max-width:360px){.dt-dashboard .content-area{padding-left:12px;padding-right:12px}.dt-dashboard .evohus-welcome-card{grid-template-columns:minmax(0,1fr) 82px;padding:18px 12px}.dt-dashboard .evohus-welcome-title{font-size:20px!important}.dashboard-ledger{grid-template-columns:1fr}.ledger-item+.ledger-item{padding:12px 0 0;border-left:0;border-top:1px solid #D8DFE6}.dashboard-category-content{grid-template-columns:1fr}.dashboard-category-chart{height:170px}.dashboard-category-legend{max-height:none}.dashboard-period .btn-filter-pill{padding:8px 9px}}
+}

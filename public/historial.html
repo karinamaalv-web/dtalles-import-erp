@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprobantes &amp; Cuentas por Cobrar &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <style>
+        .nav-tabs-modern {
+            display: flex;
+            gap: 8px;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+        .nav-tab-btn {
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748B;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .nav-tab-btn.active {
+            background: #FFFFFF;
+            color: #0F172A;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .badge-credito {
+            padding: 3px 8px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-credito.PENDIENTE {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+        .badge-credito.PARCIAL {
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+        .badge-credito.PAGADO {
+            background: #ECFDF5;
+            color: #047857;
+        }
+        .badge-credito.VENCIDO {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Auditoría &amp; Cobranzas Comerciales</div>
+                    <h1 class="inv-header-title">Comprobantes &amp; Cuentas por Cobrar</h1>
+                    <div class="inv-header-desc">Registro legal de ventas emitidas, facturación electrónica y gestión de cobranzas a crédito para mayoristas.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <div class="nav-tabs-modern">
+                        <button type="button" class="nav-tab-btn active" id="tabBtnComprobantes" onclick="cambiarPestanaHistorial('comprobantes')">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="receipt-text" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M13 16H8" /></svg>
+                            <span>Comprobantes &amp; Despachos</span>
+                        </button>
+                        <button type="button" class="nav-tab-btn" id="tabBtnCreditos" onclick="cambiarPestanaHistorial('creditos')">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="wallet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>
+                            <span>Cuentas por Cobrar &amp; Créditos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================================================================== -->
+            <!-- PESTAÑA 1: COMPROBANTES Y VENTAS                                    -->
+            <!-- =================================================================== -->
+            <div id="vistaComprobantes">
+                <!-- 4 KPIS COMPROBANTES -->
+                <div class="inv-kpi-grid">
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon green" style="background:#ECFDF5; color:#059669;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="coins" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Total Facturado</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalMonto" style="color:#059669;">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive"><span>Monto acumulado liquidado</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon blue">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="receipt-text" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M13 16H8" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Comprobantes Emitidos</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalComprobantes">0</div>
+                        <div class="inv-kpi-trend positive"><span>Boletas, Facturas y Notas</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon purple">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="receipt" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /><path d="M12 17.5v-11" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Ticket Promedio</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTicketPromedio">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive"><span>Por despacho comercial</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon yellow">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-minus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 16h6" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Unidades Despachadas</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalUnidadesDesp">0 und.</div>
+                        <div class="inv-kpi-trend positive"><span>Artículos entregados</span></div>
+                    </div>
+                </div>
+
+                <!-- FILTRO Y BÚSQUEDA -->
+                <div class="inv-filter-card">
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                        <div class="inv-search-input-wrap">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="text" id="filtroSearch" placeholder="Buscar por cliente, comprobante o vendedor..." oninput="filtrarVentasLocal()">
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="font-size:12px; color:#64748B; font-weight:600;">Desde:</span>
+                            <input type="date" id="filtroDesde" class="inv-select-modern" onchange="cargarVentas()">
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="font-size:12px; color:#64748B; font-weight:600;">Hasta:</span>
+                            <input type="date" id="filtroHasta" class="inv-select-modern" onchange="cargarVentas()">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn btn-outline" onclick="exportarHistorial()">Excel</button>
+                        <a href="salidas.html" class="btn btn-primary" style="font-weight:700; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="shopping-bag" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                            <span>Nueva Venta POS</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TABLA DE VENTAS -->
+                <div class="inv-custom-table-container">
+                    <table class="inv-custom-table">
+                        <thead>
+                            <tr>
+                                <th>COMPROBANTE</th>
+                                <th>FECHA &amp; HORA</th>
+                                <th>CLIENTE</th>
+                                <th>DESPACHADOR</th>
+                                <th>MÉTODO PAGO</th>
+                                <th>TOTAL (S/)</th>
+                                <th style="text-align:center;">DETALLE / ACCIÓN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaVentas">
+                            <tr><td colspan="7" style="text-align:center; padding:30px; color:#64748B;">Cargando comprobantes...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- =================================================================== -->
+            <!-- PESTAÑA 2: CUENTAS POR COBRAR & CRÉDITOS                            -->
+            <!-- =================================================================== -->
+            <div id="vistaCreditos" style="display:none;">
+                <!-- 4 KPIS CRÉDITOS -->
+                <div class="inv-kpi-grid">
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon red">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="wallet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Saldo Pendiente de Cobro</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiCreditoSaldoPendiente" style="color:#DC2626;">S/ 0.00</div>
+                        <div class="inv-kpi-trend danger"><span>Cuentas por cobrar activas</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon green" style="background:#ECFDF5; color:#059669;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="circle-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Total Cobrado (Abonos)</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiCreditoTotalPagado" style="color:#059669;">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive"><span>Recaudación de créditos</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon yellow">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clock" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Créditos Vigentes</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiCreditosVigentesCount">0</div>
+                        <div class="inv-kpi-trend positive"><span>Clientes con crédito otorgado</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon red">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-x" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="m14 14-4 4" /><path d="m10 14 4 4" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Créditos Vencidos</span>
+                            </div>
+                            
+                        </div>
+                        <div class="inv-kpi-val" id="kpiCreditosVencidosCount" style="color:#DC2626;">0</div>
+                        <div class="inv-kpi-trend danger"><span>Gestión de cobranza requerida</span></div>
+                    </div>
+                </div>
+
+                <!-- FILTRO CRÉDITOS -->
+                <div class="inv-filter-card">
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                        <div class="inv-search-input-wrap">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="text" id="busquedaCredito" placeholder="Buscar por código, cliente o DNI/RUC..." oninput="filtrarCreditos()">
+                        </div>
+
+                        <select id="filtroEstadoCredito" class="inv-select-modern" onchange="filtrarCreditos()">
+                            <option value="TODOS">Todos los estados</option>
+                            <option value="PENDIENTE">Pendientes de Pago</option>
+                            <option value="PARCIAL">Pagos Parciales (Con Saldo)</option>
+                            <option value="PAGADO">Totalmente Cancelados</option>
+                            <option value="VENCIDO">Vencidos / Morosos</option>
+                        </select>
+                    </div>
+
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn btn-outline" id="btnExportarCreditos" onclick="exportarCreditosExcel()" disabled>Excel</button>
+                        <button type="button" class="btn btn-primary" onclick="abrirModalNuevoCredito()" style="display:inline-flex; align-items:center; gap:6px;">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                            <span>Otorgar Crédito</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLA DE CRÉDITOS -->
+                <div class="inv-custom-table-container">
+                    <table class="inv-custom-table">
+                        <thead>
+                            <tr>
+                                <th>CÓDIGO CRÉDITO</th>
+                                <th>CLIENTE</th>
+                                <th>DOCUMENTO / TEL</th>
+                                <th>MONTO TOTAL</th>
+                                <th>ABONADO</th>
+                                <th>SALDO DEUDOR</th>
+                                <th>VENCIMIENTO</th>
+                                <th>ESTADO</th>
+                                <th style="text-align:center;">ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCreditosBody">
+                            <tr><td colspan="9" style="text-align:center; padding:30px; color:#64748B;">Cargando créditos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL: REGISTRAR ABONO / PAGO DE CRÉDITO -->
+<div class="modal-overlay" id="modalRegistrarAbono" style="display:none;">
+    <div class="modal-box-modern" style="max-width:500px;">
+        <div class="modal-header-modern">
+            <div>
+                <h3 style="font-size:18px; font-weight:800; color:#0F172A;">Registrar Abono / Pago</h3>
+                <p style="font-size:12px; color:#64748B;" id="abonoCreditoInfo">Abonar a cuenta de crédito</p>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="cerrarModalRegistrarAbono()">&times;</button>
+        </div>
+        <div class="modal-body-modern" style="padding:20px;">
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                    <span style="color:#64748B;">Saldo Pendiente Actual:</span>
+                    <strong style="color:#DC2626; font-size:15px;" id="abonoSaldoPendienteTxt">S/ 0.00</strong>
+                </div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Monto del Abono (S/) *</label>
+                <input type="number" id="abonoMonto" class="form-control" placeholder="0.00" step="0.50" min="0.50" required style="font-size:18px; font-weight:800; color:#0F172A;">
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Método de Pago *</label>
+                <select id="abonoMetodo" class="form-control">
+                    <option value="Efectivo">Efectivo Soles</option>
+                    <option value="Yape">Yape</option>
+                    <option value="Plin">Plin</option>
+                    <option value="Transferencia BCP">Transferencia BCP</option>
+                    <option value="Transferencia BBVA">Transferencia BBVA</option>
+                    <option value="Tarjeta">Tarjeta POS</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">N° Operación / Voucher</label>
+                <input type="text" id="abonoVoucher" class="form-control" placeholder="Ej. OP-948201 o N° de recibo">
+            </div>
+
+            <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Notas / Glosa</label>
+                <input type="text" id="abonoNotas" class="form-control" placeholder="Ej. Pago parcial de cuota 1">
+            </div>
+        </div>
+        <div class="modal-footer-modern" style="display:flex; justify-content:flex-end; gap:10px; padding:16px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0;">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalRegistrarAbono()">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btnConfirmarAbono" onclick="guardarAbono()" style="font-weight:700;">Confirmar Abono</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: VER HISTORIAL DE PAGOS DE UN CRÉDITO -->
+<div class="modal-overlay" id="modalVerPagosCredito" style="display:none;">
+    <div class="modal-box-modern" style="max-width:650px;">
+        <div class="modal-header-modern">
+            <div>
+                <h3 style="font-size:18px; font-weight:800; color:#0F172A;" id="verCreditoTitulo">Estado de Cuenta del Crédito</h3>
+                <p style="font-size:12px; color:#64748B;" id="verCreditoSubtitulo">Detalle y trazabilidad de abonos</p>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="cerrarModalVerPagosCredito()">&times;</button>
+        </div>
+        <div class="modal-body-modern" style="padding:20px; max-height:70vh; overflow-y:auto;">
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:16px;">
+                <div>
+                    <div style="font-size:11px; color:#64748B;">Monto Total Otorgado:</div>
+                    <strong style="font-size:14px; color:#0F172A;" id="verCredMontoTotal">S/ 0.00</strong>
+                </div>
+                <div>
+                    <div style="font-size:11px; color:#64748B;">Total Abonado:</div>
+                    <strong style="font-size:14px; color:#059669;" id="verCredAbonado">S/ 0.00</strong>
+                </div>
+                <div>
+                    <div style="font-size:11px; color:#64748B;">Saldo Deudor:</div>
+                    <strong style="font-size:14px; color:#DC2626;" id="verCredSaldo">S/ 0.00</strong>
+                </div>
+            </div>
+
+            <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:8px;">Historial de Abonos Realizados:</div>
+            <table class="table-compact" style="width:100%; border-collapse:collapse; font-size:12px;">
+                <thead>
+                    <tr style="background:#F1F5F9; text-align:left;">
+                        <th style="padding:6px 8px;">RECIBO / N°</th>
+                        <th style="padding:6px 8px;">FECHA</th>
+                        <th style="padding:6px 8px;">MÉTODO</th>
+                        <th style="padding:6px 8px;">VOUCHER</th>
+                        <th style="padding:6px 8px; text-align:right;">MONTO (S/)</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyHistorialPagosCredito"></tbody>
+            </table>
+        </div>
+        <div class="modal-footer-modern" style="display:flex; justify-content:flex-end; padding:14px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0;">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalVerPagosCredito()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: REGISTRAR NUEVO CRÉDITO -->
+<div class="modal-overlay" id="modalNuevoCredito" style="display:none;">
+    <div class="modal-box-modern" style="max-width:520px;">
+        <div class="modal-header-modern">
+            <div>
+                <h3 style="font-size:18px; font-weight:800; color:#0F172A;">Otorgar Nuevo Crédito Mayorista</h3>
+                <p style="font-size:12px; color:#64748B;">Apertura de cuenta por cobrar a cliente</p>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="cerrarModalNuevoCredito()">&times;</button>
+        </div>
+        <div class="modal-body-modern" style="padding:20px;">
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Cliente / Razón Social *</label>
+                <input type="text" id="nuevoCreditoCliente" class="form-control" placeholder="Ej. Distribuidora San Juan E.I.R.L." required>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">RUC o DNI</label>
+                    <input type="text" id="nuevoCreditoDoc" class="form-control" placeholder="2060... / 4589...">
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Teléfono / WhatsApp</label>
+                    <input type="text" id="nuevoCreditoTel" class="form-control" placeholder="987 654 321">
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Monto del Crédito (S/) *</label>
+                    <input type="number" id="nuevoCreditoMonto" class="form-control" placeholder="0.00" step="0.50" min="1" required style="font-size:16px; font-weight:800;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Fecha de Vencimiento *</label>
+                    <input type="date" id="nuevoCreditoVence" class="form-control" required>
+                </div>
+            </div>
+
+            <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Notas / Condiciones</label>
+                <input type="text" id="nuevoCreditoNotas" class="form-control" placeholder="Ej. Crédito a 30 días para lote de mercadería">
+            </div>
+        </div>
+        <div class="modal-footer-modern" style="display:flex; justify-content:flex-end; gap:10px; padding:16px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0;">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalNuevoCredito()">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btnGuardarCredito" onclick="guardarNuevoCredito()" style="font-weight:700;">Aprobar &amp; Registrar Crédito</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let ventasCache = [];
+let ventasFiltradas = [];
+let creditosList = [];
+let creditoSeleccionado = null;
+let estadoCreditos = 'loading';
+let solicitudCreditos = 0;
+let guardandoAbono = false;
+let guardandoCredito = false;
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const user = await protegerPagina();
+    if (!user) return;
+
+    const fechaBadge = document.getElementById('currentDateFormatted');
+    if (fechaBadge) {
+        const opciones = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+        fechaBadge.textContent = new Date().toLocaleDateString('es-PE', opciones);
+    }
+
+    await cargarVentas();
+    await cargarCreditos();
+});
+
+function cambiarPestanaHistorial(p) {
+    document.getElementById('tabBtnComprobantes').classList.toggle('active', p === 'comprobantes');
+    document.getElementById('tabBtnCreditos').classList.toggle('active', p === 'creditos');
+
+    document.getElementById('vistaComprobantes').style.display = (p === 'comprobantes') ? 'block' : 'none';
+    document.getElementById('vistaCreditos').style.display = (p === 'creditos') ? 'block' : 'none';
+
+    if (p === 'creditos') {
+        cargarCreditos();
+    } else {
+        cargarVentas();
+    }
+}
+
+// VENTAS Y COMPROBANTES
+async function cargarVentas() {
+    try {
+        const desde = document.getElementById('filtroDesde')?.value || '';
+        const hasta = document.getElementById('filtroHasta')?.value || '';
+        const params = new URLSearchParams();
+        if (desde) params.append('fecha_inicio', desde);
+        if (hasta) params.append('fecha_fin', hasta);
+
+        const res = await fetch(`/api/ventas?${params.toString()}`);
+        ventasCache = await res.json();
+        filtrarVentasLocal();
+    } catch (err) {
+        console.error('Error al cargar ventas:', err);
+    }
+}
+
+function filtrarVentasLocal() {
+    const q = (document.getElementById('filtroSearch')?.value || '').toLowerCase().trim();
+    if (!q) {
+        ventasFiltradas = [...ventasCache];
+    } else {
+        ventasFiltradas = ventasCache.filter(v => 
+            String(v.id).includes(q) ||
+            (v.cliente && v.cliente.toLowerCase().includes(q)) ||
+            (v.vendedor && v.vendedor.toLowerCase().includes(q)) ||
+            (v.metodo_pago && v.metodo_pago.toLowerCase().includes(q))
+        );
+    }
+    actualizarKPIsYTabla();
+}
+
+function actualizarKPIsYTabla() {
+    const totalMonto = ventasFiltradas.reduce((acc, v) => acc + Number(v.total || 0), 0);
+    const totalComps = ventasFiltradas.length;
+    const promedio = totalComps > 0 ? (totalMonto / totalComps) : 0;
+    const totalUnidades = ventasFiltradas.reduce((acc, v) => {
+        const itemsSum = (v.items || []).reduce((sum, it) => sum + Number(it.cantidad || 0), 0);
+        return acc + itemsSum;
+    }, 0);
+
+    document.getElementById('kpiTotalMonto').textContent = 'S/ ' + totalMonto.toFixed(2);
+    document.getElementById('kpiTotalComprobantes').textContent = totalComps;
+    document.getElementById('kpiTicketPromedio').textContent = 'S/ ' + promedio.toFixed(2);
+    document.getElementById('kpiTotalUnidadesDesp').textContent = `${totalUnidades.toLocaleString()} und.`;
+
+    const tbody = document.getElementById('tablaVentas');
+    if (ventasFiltradas.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:30px; color:#64748B;">No se encontraron comprobantes.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = ventasFiltradas.map(v => {
+        const fecha = v.fecha ? new Date(v.fecha).toLocaleString('es-PE') : '-';
+        const clienteNom = v.cliente || 'Cliente Mostrador';
+        const vendedorNom = v.vendedor || 'Admin';
+        const metodoNom = v.metodo_pago || 'Efectivo';
+
+        return `
+            <tr>
+                <td><strong>#V-${v.id}</strong></td>
+                <td style="font-size:12px; color:#64748B;">${fecha}</td>
+                <td><strong style="color:#0F172A;">${clienteNom}</strong></td>
+                <td style="font-size:12px; color:#475569;">${vendedorNom}</td>
+                <td><span style="font-size:11.5px; background:#F1F5F9; padding:3px 8px; border-radius:6px;">${metodoNom}</span></td>
+                <td><strong style="color:#059669; font-size:13px;">S/ ${Number(v.total || 0).toFixed(2)}</strong></td>
+                <td style="text-align:center;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirComprobantePDF(${v.id})" title="Imprimir PDF">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                        <span>PDF</span>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function exportarHistorial() {
+    let csv = "data:text/csv;charset=utf-8,\uFEFF";
+    csv += "Comprobante,Fecha,Cliente,Vendedor,Metodo Pago,Total\n";
+    ventasFiltradas.forEach(v => {
+        csv += `"#V-${v.id}","${v.fecha}","${v.cliente || ''}","${v.vendedor || ''}","${v.metodo_pago || ''}",${v.total || 0}\n`;
+    });
+    const link = document.createElement("a");
+    link.setAttribute("href", encodeURI(csv));
+    link.setAttribute("download", `Ventas_DTalles_${new Date().toISOString().slice(0,10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function imprimirComprobantePDF(id) {
+    const v = ventasCache.find(it => it.id === id);
+    if (!v) return;
+
+    const filasHtml = (v.items || []).map(it => `
+        <tr>
+            <td style="padding:6px 8px; border:1px solid #CBD5E1;">${it.codigo || '-'}</td>
+            <td style="padding:6px 8px; border:1px solid #CBD5E1;">${it.nombre || 'Producto'}</td>
+            <td style="padding:6px 8px; border:1px solid #CBD5E1; text-align:center;">${it.cantidad}</td>
+            <td style="padding:6px 8px; border:1px solid #CBD5E1; text-align:right;">S/ ${Number(it.subtotal).toFixed(2)}</td>
+        </tr>
+    `).join('');
+
+    const win = window.open('', '_blank');
+    win.document.write(`
+        <html>
+        <head>
+            <title>Comprobante de Venta #V-${v.id}</title>
+            <style>
+                body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 20px; color: #1E293B; }
+                table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; }
+                th { background: #0F172A; color: white; padding: 8px; text-align: left; }
+            </style>
+        </head>
+        <body onload="window.print(); window.close();">
+            <div style="border-bottom:2px solid #0F172A; padding-bottom:10px; margin-bottom:12px;">
+                <h2 style="margin:0; font-size:18px;">D'TALLES IMPORT S.A.C.</h2>
+                <div style="font-size:11px; color:#64748B;">RUC: 20608945123 &bull; Comprobante #V-${v.id}</div>
+                <div style="font-size:11px; color:#64748B;">Fecha: ${v.fecha} &bull; Vendedor: ${v.vendedor || 'Admin'}</div>
+                <div style="font-size:11px; color:#64748B;">Cliente: ${v.cliente || 'Cliente Mostrador'}</div>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>CÓDIGO</th><th>DESCRIPCIÓN</th><th style="text-align:center;">CANT</th><th style="text-align:right;">TOTAL</th></tr>
+                </thead>
+                <tbody>${filasHtml}</tbody>
+            </table>
+            <div style="text-align:right; margin-top:14px; font-size:15px; font-weight:800;">
+                TOTAL: S/ ${Number(v.total).toFixed(2)}
+            </div>
+        </body>
+        </html>
+    `);
+    win.document.close();
+}
+
+// CRÉDITOS & CUENTAS POR COBRAR
+function mostrarEstadoCargaCreditos(estado) {
+    ['kpiCreditoSaldoPendiente','kpiCreditoTotalPagado','kpiCreditosVigentesCount','kpiCreditosVencidosCount'].forEach(id => {
+        document.getElementById(id).textContent = '—';
+    });
+    const mensaje = estado === 'loading'
+        ? 'Consultando cuentas por cobrar…'
+        : 'No se pudieron cargar los créditos. <button type="button" class="btn btn-outline" onclick="cargarCreditos()">Reintentar</button>';
+    document.getElementById('tablaCreditosBody').innerHTML = `<tr><td colspan="9" class="table-state" role="${estado === 'error' ? 'alert' : 'status'}">${mensaje}</td></tr>`;
+    document.getElementById('btnExportarCreditos').disabled = true;
+}
+
+async function cargarCreditos() {
+    const solicitud = ++solicitudCreditos;
+    estadoCreditos = 'loading';
+    mostrarEstadoCargaCreditos('loading');
+    try {
+        const res = await fetch('/api/creditos');
+        if (!res.ok) throw new Error('No se pudieron consultar las cuentas por cobrar.');
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error('La respuesta de créditos no es válida.');
+        if (solicitud !== solicitudCreditos) return false;
+        creditosList = data;
+        estadoCreditos = 'ready';
+        actualizarKpisCreditos(creditosList);
+        filtrarCreditos();
+        document.getElementById('btnExportarCreditos').disabled = !creditosList.length;
+        return true;
+    } catch (err) {
+        if (solicitud !== solicitudCreditos) return false;
+        creditosList = [];
+        estadoCreditos = 'error';
+        mostrarEstadoCargaCreditos('error');
+        console.error(err);
+        return false;
+    }
+}
+
+function actualizarKpisCreditos(lista) {
+    let saldoTotal = 0;
+    let pagadoTotal = 0;
+    let vigentes = 0;
+    let vencidos = 0;
+
+    lista.forEach(c => {
+        saldoTotal += Number(c.saldo_pendiente || 0);
+        pagadoTotal += Number(c.monto_pagado || 0);
+        if (c.estado === 'PENDIENTE' || c.estado === 'PARCIAL') vigentes++;
+        else if (c.estado === 'VENCIDO') vencidos++;
+    });
+
+    document.getElementById('kpiCreditoSaldoPendiente').textContent = 'S/ ' + saldoTotal.toFixed(2);
+    document.getElementById('kpiCreditoTotalPagado').textContent = 'S/ ' + pagadoTotal.toFixed(2);
+    document.getElementById('kpiCreditosVigentesCount').textContent = vigentes;
+    document.getElementById('kpiCreditosVencidosCount').textContent = vencidos;
+}
+
+function filtrarCreditos() {
+    if (estadoCreditos !== 'ready') return;
+    const q = (document.getElementById('busquedaCredito')?.value || '').toLowerCase().trim();
+    const est = document.getElementById('filtroEstadoCredito')?.value || 'TODOS';
+
+    const filtrados = creditosList.filter(c => {
+        const matchQ = !q ||
+            (c.codigo_credito && c.codigo_credito.toLowerCase().includes(q)) ||
+            (c.cliente_nombre && c.cliente_nombre.toLowerCase().includes(q)) ||
+            (c.cliente_documento && c.cliente_documento.toLowerCase().includes(q));
+        const matchEst = (est === 'TODOS') || (c.estado === est) || (est === 'PAGADO' && c.estado === 'CANCELADO');
+        return matchQ && matchEst;
+    });
+
+    renderizarTablaCreditos(filtrados);
+}
+
+function renderizarTablaCreditos(lista) {
+    const tbody = document.getElementById('tablaCreditosBody');
+    if (!tbody) return;
+
+    if (!lista || lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:30px; color:#64748B;">No hay créditos registrados.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = lista.map(c => {
+        const fVence = c.fecha_vencimiento ? new Date(c.fecha_vencimiento).toLocaleDateString('es-PE') : '-';
+        const total = Number(c.monto_total || 0).toFixed(2);
+        const pagado = Number(c.monto_pagado || 0).toFixed(2);
+        const saldo = Number(c.saldo_pendiente || 0).toFixed(2);
+
+        const btnAbonar = Number(c.saldo_pendiente) > 0 ? `
+            <button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:11.5px; font-weight:700;" onclick="abrirModalRegistrarAbono(${c.id})">
+                + Abonar
+            </button>
+        ` : '';
+
+        return `
+            <tr>
+                <td><strong style="color:var(--brand-primary); font-family:var(--font-mono); font-size:12.5px;">${c.codigo_credito}</strong></td>
+                <td><strong style="color:#0F172A; font-size:13px;">${c.cliente_nombre}</strong></td>
+                <td><span style="font-family:var(--font-mono); font-size:12px; color:#64748B;">${c.cliente_documento || '-'} ${c.cliente_telefono ? `(${c.cliente_telefono})` : ''}</span></td>
+                <td>S/ ${total}</td>
+                <td style="color:#059669; font-weight:700;">S/ ${pagado}</td>
+                <td><strong style="color:#DC2626; font-size:13px;">S/ ${saldo}</strong></td>
+                <td style="font-size:12px; color:#64748B;">${fVence}</td>
+                <td><span class="badge-credito ${c.estado}">${c.estado}</span></td>
+                <td style="text-align:center;">
+                    <div style="display:inline-flex; gap:6px; align-items:center; justify-content:center;">
+                        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11.5px;" onclick="verHistorialPagosCredito(${c.id})">Ver Pagos</button>
+                        ${btnAbonar}
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// ABONOS
+function abrirModalRegistrarAbono(id) {
+    creditoSeleccionado = creditosList.find(c => c.id === id);
+    if (!creditoSeleccionado) return;
+
+    document.getElementById('abonoCreditoInfo').textContent = `Crédito ${creditoSeleccionado.codigo_credito} - ${creditoSeleccionado.cliente_nombre}`;
+    document.getElementById('abonoSaldoPendienteTxt').textContent = 'S/ ' + Number(creditoSeleccionado.saldo_pendiente || 0).toFixed(2);
+    document.getElementById('abonoMonto').value = Number(creditoSeleccionado.saldo_pendiente || 0).toFixed(2);
+    document.getElementById('abonoVoucher').value = '';
+    document.getElementById('abonoNotas').value = '';
+    document.getElementById('modalRegistrarAbono').style.display = 'flex';
+}
+
+function cerrarModalRegistrarAbono() {
+    document.getElementById('modalRegistrarAbono').style.display = 'none';
+}
+
+async function guardarAbono() {
+    if (!creditoSeleccionado || guardandoAbono) return;
+    const creditoId = creditoSeleccionado.id;
+    const monto = Number(document.getElementById('abonoMonto').value);
+    const metodo = document.getElementById('abonoMetodo').value;
+    const voucher = document.getElementById('abonoVoucher').value.trim();
+    const notas = document.getElementById('abonoNotas').value.trim();
+    if (!Number.isFinite(monto) || monto <= 0) {
+        mostrarNotificacion('Ingrese un monto válido de abono.', 'warning');
+        return;
+    }
+    const boton = document.getElementById('btnConfirmarAbono');
+    guardandoAbono = true;
+    boton.disabled = true;
+    try {
+        const res = await fetch(`/api/creditos/${creditoId}/abono`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ monto_abono: monto, metodo_pago: metodo, nro_operacion: voucher, notas })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'No se pudo confirmar el abono. Consulta el historial antes de volver a registrarlo.');
+        cerrarModalRegistrarAbono();
+        creditoSeleccionado = null;
+        const actualizado = await cargarCreditos();
+        const mensaje = data.mensaje || 'El servidor confirmó el registro del abono.';
+        mostrarNotificacion(actualizado ? mensaje : mensaje + ' No se pudo actualizar la lista; pulsa Reintentar para consultarla.', actualizado ? 'success' : 'warning');
+    } catch (err) {
+        mostrarNotificacion(err.message || 'No se pudo confirmar el abono. Consulta el historial antes de volver a registrarlo.', 'danger');
+    } finally {
+        guardandoAbono = false;
+        boton.disabled = false;
+    }
+}
+
+async function verHistorialPagosCredito(id) {
+    try {
+        const res = await fetch(`/api/creditos/${id}`);
+        const cred = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(cred.error || 'No se pudo consultar el detalle del crédito.');
+        if (!cred || String(cred.id) !== String(id) || !Array.isArray(cred.pagos)) {
+            throw new Error('El detalle y los pagos del crédito no están disponibles.');
+        }
+
+        document.getElementById('verCreditoTitulo').textContent = `Estado de Cuenta &bull; ${cred.codigo_credito}`;
+        document.getElementById('verCreditoSubtitulo').textContent = `Cliente: ${cred.cliente_nombre} (RUC/DNI: ${cred.cliente_documento || '-'})`;
+        document.getElementById('verCredMontoTotal').textContent = 'S/ ' + Number(cred.monto_total || 0).toFixed(2);
+        document.getElementById('verCredAbonado').textContent = 'S/ ' + Number(cred.monto_pagado || 0).toFixed(2);
+        document.getElementById('verCredSaldo').textContent = 'S/ ' + Number(cred.saldo_pendiente || 0).toFixed(2);
+
+        const tbody = document.getElementById('tbodyHistorialPagosCredito');
+        const pagos = cred.pagos || [];
+        if (pagos.length > 0) {
+            tbody.innerHTML = pagos.map(p => `
+                <tr style="border-bottom:1px solid #E2E8F0;">
+                    <td style="padding:8px; font-family:var(--font-mono); font-weight:700; color:var(--brand-primary);">${p.codigo_recibo || p.recibo_numero || 'No registrado'}</td>
+                    <td style="padding:8px; color:#64748B;">${new Date(p.fecha_pago).toLocaleDateString('es-PE')}</td>
+                    <td style="padding:8px; font-weight:600;">${p.metodo_pago}</td>
+                    <td style="padding:8px; font-family:var(--font-mono); color:#475569;">${p.nro_voucher || p.nro_operacion || '-'}</td>
+                    <td style="padding:8px; text-align:right; font-weight:700; color:#059669; font-size:13px;">S/ ${Number(p.monto || p.monto_abono).toFixed(2)}</td>
+                </tr>
+            `).join('');
+        } else {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px; color:#94A3B8;">Aún no se han registrado abonos para este crédito.</td></tr>';
+        }
+
+        document.getElementById('modalVerPagosCredito').style.display = 'flex';
+    } catch (e) {
+        mostrarNotificacion(e.message, 'danger');
+    }
+}
+
+function cerrarModalVerPagosCredito() {
+    document.getElementById('modalVerPagosCredito').style.display = 'none';
+}
+
+// NUEVO CRÉDITO
+function abrirModalNuevoCredito() {
+    document.getElementById('nuevoCreditoCliente').value = '';
+    document.getElementById('nuevoCreditoDoc').value = '';
+    document.getElementById('nuevoCreditoTel').value = '';
+    document.getElementById('nuevoCreditoMonto').value = '';
+    document.getElementById('nuevoCreditoNotas').value = '';
+
+    const d = new Date();
+    d.setDate(d.getDate() + 30);
+    document.getElementById('nuevoCreditoVence').value = d.toISOString().slice(0, 10);
+
+    document.getElementById('modalNuevoCredito').style.display = 'flex';
+}
+
+function cerrarModalNuevoCredito() {
+    document.getElementById('modalNuevoCredito').style.display = 'none';
+}
+
+async function guardarNuevoCredito() {
+    if (guardandoCredito) return;
+    const cliente = document.getElementById('nuevoCreditoCliente').value.trim();
+    const doc = document.getElementById('nuevoCreditoDoc').value.trim();
+    const tel = document.getElementById('nuevoCreditoTel').value.trim();
+    const monto = Number(document.getElementById('nuevoCreditoMonto').value);
+    const vence = document.getElementById('nuevoCreditoVence').value;
+    const notas = document.getElementById('nuevoCreditoNotas').value.trim();
+    if (!cliente || !Number.isFinite(monto) || monto <= 0 || !vence) {
+        mostrarNotificacion('Complete el nombre del cliente, monto y fecha de vencimiento.', 'warning');
+        return;
+    }
+    const boton = document.getElementById('btnGuardarCredito');
+    guardandoCredito = true;
+    boton.disabled = true;
+    try {
+        const res = await fetch('/api/creditos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cliente_nombre: cliente, cliente_documento: doc, cliente_telefono: tel, monto_total: monto, fecha_vencimiento: vence, notas })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'No se pudo confirmar el crédito. Consulta la lista antes de volver a registrarlo.');
+        cerrarModalNuevoCredito();
+        const actualizado = await cargarCreditos();
+        const mensaje = data.mensaje || (data.codigo ? `Crédito ${data.codigo} registrado.` : 'El servidor confirmó el registro del crédito.');
+        mostrarNotificacion(actualizado ? mensaje : mensaje + ' No se pudo actualizar la lista; pulsa Reintentar para consultarla.', actualizado ? 'success' : 'warning');
+    } catch (err) {
+        mostrarNotificacion(err.message || 'No se pudo confirmar el crédito. Consulta la lista antes de volver a registrarlo.', 'danger');
+    } finally {
+        guardandoCredito = false;
+        boton.disabled = false;
+    }
+}
+
+function exportarCreditosExcel() {
+    if (estadoCreditos !== 'ready' || !creditosList.length) {
+        mostrarNotificacion('No hay datos de créditos disponibles para exportar.', 'warning');
+        return;
+    }
+    let csv = "data:text/csv;charset=utf-8,\uFEFF";
+    csv += "Codigo,Cliente,Documento,Total,Pagado,Saldo,Vencimiento,Estado\n";
+    creditosList.forEach(c => {
+        csv += `"${c.codigo_credito}","${c.cliente_nombre}","${c.cliente_documento || ''}",${c.monto_total},${c.monto_pagado},${c.saldo_pendiente},"${c.fecha_vencimiento}","${c.estado}"\n`;
+    });
+    const link = document.createElement("a");
+    link.setAttribute("href", encodeURI(csv));
+    link.setAttribute("download", `Creditos_CuentasCobrar_${new Date().toISOString().slice(0,10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+</body>
+</html>
+

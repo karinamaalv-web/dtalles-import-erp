@@ -1,0 +1,22 @@
+{
+  "name": "dtalles-import-erp",
+  "version": "2026.11.0",
+  "description": "Sistema ERP Empresarial para D'Talles Import S.A.C.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "docx": "^8.5.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.4.0",
+    "mysql2": "^3.9.7",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.0.14",
+    "pdf-parse": "^2.2.2"
+  }
+}

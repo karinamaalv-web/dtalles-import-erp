@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | D'Talles Import S.A.C.</title>
+  <link rel="icon" type="image/png" href="img/Logo_detalles_import.png">
+  <link rel="shortcut icon" type="image/png" href="img/Logo_detalles_import.png">
+
+  <!-- Fuente Poppins Google Fonts & Local -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: Poppins;
+      src: url("assets/Poppins-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Poppins;
+      src: url("assets/Poppins-Bold.ttf") format("truetype");
+      font-weight: 600 800;
+      font-display: swap;
+    }
+
+    :root {
+      --blue: #0754ef;
+      --yellow: #ffcc00;
+      --turquoise: #00b8bb;
+      --ink: #071336;
+      --muted: #526b98;
+      --line: #c6d7f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: clamp(12px, .957vw, 18px);
+    }
+
+    body {
+      margin: 0;
+      font-family: Poppins, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: #edf5ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a,
+    input {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #1476ef;
+      outline-offset: 4px;
+    }
+
+    .icon {
+      width: 1.5em;
+      height: 1.5em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .symbols {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    /* ENCABEZADO */
+
+    .header {
+      min-height: 6.625rem;
+      padding: 1.1rem 3.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1.3rem;
+    }
+
+    .brand-logo {
+      width: 4.4rem;
+      height: 4.4rem;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .brand-subtitle {
+      margin: .25rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .slogan {
+      margin: 0;
+      text-align: right;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .slogan strong {
+      display: block;
+      position: relative;
+      padding-bottom: .65rem;
+    }
+
+    .slogan strong::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 4.3rem;
+      height: 4px;
+      border-radius: 5px;
+      background: var(--yellow);
+    }
+
+    /* DISTRIBUCIÓN */
+
+    .layout {
+      display: grid;
+      grid-template-columns: 51.85% 48.15%;
+      min-height: calc(100vh - 6.625rem);
+      flex: 1;
+    }
+
+    /* PANEL AZUL */
+
+    .story {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 52.2rem;
+      padding: 4rem 3rem 1.25rem 4.875rem;
+      color: #fff;
+      background: var(--blue);
+      overflow: hidden;
+    }
+
+    .copy {
+      position: relative;
+      z-index: 2;
+      width: 76%;
+    }
+
+    .eyebrow {
+      margin: 0 0 .65rem;
+      color: #13e1da;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      margin: 0 0 .65rem;
+      font-size: 4.05rem;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    h1 span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    h1 .yellow {
+      color: var(--yellow);
+    }
+
+    .description {
+      margin: 0;
+      font-size: 1.22rem;
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    .warehouse-card {
+      position: relative;
+      z-index: 1;
+      width: 70%;
+      max-width: 32.5rem;
+      margin: 1.5rem 0 0;
+      border-radius: .6rem;
+      overflow: hidden;
+      background: var(--turquoise);
+      box-shadow: 0 14px 34px rgba(0, 15, 60, 0.35);
+    }
+
+    .warehouse-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 520 / 279;
+      object-fit: cover;
+    }
+
+    .warehouse-caption {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      min-height: 3.4rem;
+      padding: .55rem 1.25rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #fff;
+      background: var(--turquoise);
+    }
+
+    .warehouse-caption .icon {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    /* PERSONA ILUSTRADA CON TAMAÑO EQUILIBRADO Y SOMBRAS REALISTAS */
+
+    .employee-wrapper {
+      position: absolute;
+      z-index: 3;
+      top: 6.8rem;
+      right: -1.2rem;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .employee {
+      width: 21.8rem; /* Tamaño disminuido y balanceado */
+      height: auto;
+      display: block;
+      /* Sombra de silueta suave y profunda como en la referencia */
+      filter: drop-shadow(-10px 18px 24px rgba(0, 15, 60, 0.44)) drop-shadow(0 6px 12px rgba(0, 10, 40, 0.28));
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    /* Sombra de contacto suave en el suelo bajo los pies y cajas */
+    .ground-shadow {
+      position: absolute;
+      bottom: -0.4rem;
+      left: 1.8rem;
+      width: 18.5rem;
+      height: 1.8rem;
+      background: radial-gradient(ellipse at center, rgba(0, 12, 48, 0.58) 0%, rgba(0, 15, 60, 0.26) 55%, transparent 75%);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .features {
+      display: flex;
+      align-items: center;
+      gap: 2.9rem;
+      margin-top: auto;
+      padding-top: 3.4rem;
+      padding-bottom: 1.9rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #fff;
+    }
+
+    .feature .icon {
+      width: 3rem;
+      height: 3rem;
+      stroke-width: 1.2;
+    }
+
+    .feature + .feature {
+      padding-left: 2.9rem;
+      border-left: 1px solid #ffffff60;
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: .83rem;
+      color: #e0ecff;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FORMULARIO */
+
+    .login-side {
+      display: grid;
+      place-items: center;
+      padding: 4.2rem 3.5rem;
+      background: #edf5ff;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 37.5rem;
+      padding: 2.5rem 2.7rem 2.3rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      box-shadow: 0 12px 35px #2969af07;
+    }
+
+    .accent {
+      width: 3.3rem;
+      height: 5px;
+      margin: 0 0 1.3rem;
+      border-radius: 4px;
+      background: var(--yellow);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 2.4rem;
+      line-height: 1.25;
+      letter-spacing: -.055em;
+      color: var(--ink);
+    }
+
+    .intro {
+      margin: .65rem 0 1.8rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 1.5rem;
+    }
+
+    .field > label {
+      display: block;
+      margin-bottom: .5rem;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 4.15rem;
+      border: 1.5px solid var(--line);
+      border-radius: .5rem;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #0754ef10;
+    }
+
+    .input-box > .icon {
+      margin-left: 1.2rem;
+      color: var(--muted);
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+
+    .input-box input {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      padding: 0 1.1rem;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .input-box input::placeholder {
+      color: #8598be;
+      opacity: 1;
+    }
+
+    .input-box input:focus-visible {
+      outline: 0;
+    }
+
+    .toggle-password {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      margin-right: .45rem;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .toggle-password:hover {
+      background: #edf5ff;
+    }
+
+    .options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: .1rem 0 1.7rem;
+      font-size: .95rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .remember input {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: 0;
+      accent-color: var(--yellow);
+      cursor: pointer;
+    }
+
+    .submit {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 4.15rem;
+      padding: .85rem 3.8rem;
+      border: 0;
+      border-radius: .5rem;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 5px 12px #ffcc0026;
+      transition: background .15s, transform .15s;
+      cursor: pointer;
+    }
+
+    .submit:hover {
+      background: #f6bf00;
+      transform: translateY(-1px);
+    }
+
+    .submit:active {
+      transform: translateY(0);
+    }
+
+    .submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit .icon {
+      position: absolute;
+      right: 1.7rem;
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+
+    .signup {
+      margin: 1.6rem 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .signup a {
+      font-weight: 700;
+      margin-left: .25rem;
+    }
+
+    .secure {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      margin: 2.7rem 0 0;
+      color: #6c81a4;
+      font-size: .83rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .secure .icon {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+
+    .notice {
+      margin: 1rem 0 0;
+      padding: .8rem;
+      border-radius: .4rem;
+      background: #edf5ff;
+      color: #204679;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .notice[hidden] {
+      display: none;
+    }
+
+    /* ALERTS ERROR / SUCCESS */
+    .alert-banner {
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+      animation: shakeAlert 0.3s ease;
+    }
+
+    @keyframes shakeAlert {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+    }
+
+    .alert-banner.error {
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-banner.success {
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #047857;
+    }
+
+    /* OTP STYLES FOR 2FA & VERIFY */
+    .otp-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .otp-input-single,
+    .otp-input-reg {
+      width: 48px;
+      height: 52px;
+      font-family: monospace;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .otp-input-single:focus,
+    .otp-input-reg:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px #0754ef18;
+    }
+
+    /* PANTALLAS GRANDES */
+
+    @media (min-width: 1900px) {
+      .story {
+        justify-content: center;
+      }
+
+      .features {
+        margin-top: 2rem;
+      }
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1000px) {
+      html {
+        font-size: 14px;
+      }
+
+      .header {
+        padding: 1rem 1.5rem;
+      }
+
+      .brand-name {
+        font-size: 1.2rem;
+      }
+
+      .brand-subtitle {
+        font-size: .8rem;
+      }
+
+      .brand-logo {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+
+      .layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .story {
+        padding: 3rem 1.7rem 1.5rem;
+        min-height: 47rem;
+        overflow: hidden;
+      }
+
+      .copy {
+        width: 100%;
+      }
+
+      .eyebrow {
+        font-size: .8rem;
+      }
+
+      h1 {
+        font-size: 2.65rem;
+      }
+
+      .description {
+        font-size: 1rem;
+        max-width: 24rem;
+      }
+
+      .warehouse-card {
+        width: 67%;
+        margin-top: 2.5rem;
+      }
+
+      .warehouse-caption {
+        font-size: .75rem;
+        padding: .5rem;
+        gap: .5rem;
+      }
+
+      .employee-wrapper {
+        top: 17rem;
+        right: -3rem;
+      }
+
+      .employee {
+        width: 16.5rem;
+      }
+
+      .ground-shadow {
+        width: 14rem;
+      }
+
+      .features {
+        gap: 1rem;
+        padding-top: 12rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .feature {
+        gap: .5rem;
+        font-size: .7rem;
+      }
+
+      .feature .icon {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .feature + .feature {
+        padding-left: 1rem;
+      }
+
+      .login-side {
+        padding: 2rem 1.5rem;
+      }
+
+      .login-card {
+        padding: 2rem 1.5rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .intro {
+        font-size: .9rem;
+      }
+
+      .options {
+        font-size: .8rem;
+        gap: .5rem;
+      }
+
+      .signup {
+        font-size: .8rem;
+      }
+
+      .secure {
+        font-size: .72rem;
+      }
+    }
+
+    /* CELULAR: PRIMERO APARECE EL FORMULARIO */
+
+    @media (max-width: 700px) {
+      html {
+        font-size: 15px;
+      }
+
+      .header {
+        min-height: 5rem;
+        padding: 1rem;
+      }
+
+      .brand {
+        gap: .75rem;
+      }
+
+      .brand-name {
+        font-size: 1rem;
+      }
+
+      .brand-subtitle {
+        font-size: .67rem;
+      }
+
+      .brand-logo {
+        width: 3rem;
+        height: 3rem;
+      }
+
+      .slogan {
+        display: none;
+      }
+
+      .layout {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .login-side {
+        order: 0;
+        padding: 2rem 1rem;
+      }
+
+      .login-card {
+        max-width: 31rem;
+        padding: 1.8rem 1.3rem;
+      }
+
+      .story {
+        order: 1;
+        min-height: 42rem;
+        padding: 2.3rem 1.5rem 1.2rem;
+      }
+
+      .copy {
+        width: 100%;
+        max-width: 28rem;
+      }
+
+      h1 {
+        font-size: 2.7rem;
+      }
+
+      .description {
+        max-width: 23rem;
+      }
+
+      .warehouse-card {
+        width: 62%;
+        max-width: 22rem;
+        margin-top: 2rem;
+      }
+
+      .employee-wrapper {
+        top: 14.5rem;
+        right: -1.5rem;
+      }
+
+      .employee {
+        width: 15.5rem;
+      }
+
+      .ground-shadow {
+        width: 13rem;
+      }
+
+      .features {
+        padding-top: 12.5rem;
+        justify-content: flex-start;
+        gap: 1.5rem;
+      }
+
+      .feature {
+        font-size: .8rem;
+      }
+
+      .feature + .feature {
+        padding-left: 1.5rem;
+      }
+
+      .secure {
+        margin-top: 2rem;
+      }
+
+      .options {
+        font-size: .77rem;
+      }
+
+      .remember input {
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ÍCONOS: NO NECESITAN LIBRERÍAS EXTERNAS -->
+
+  <svg
+    class="symbols"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+      <path d="m3 6 9 7 9-7"/>
+    </symbol>
+
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="1.5"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    </symbol>
+
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+
+    <symbol id="eye-off" viewBox="0 0 24 24">
+      <path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a21 21 0 0 1-3.2 4.1M6.5 6.5A22 22 0 0 0 2 12s3.5 7 10 7a11 11 0 0 0 5.5-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+    </symbol>
+
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h18m-8-8 8 8-8 8"/>
+    </symbol>
+
+    <symbol id="cube" viewBox="0 0 24 24">
+      <path d="m12 2 10 5.5v9L12 22 2 16.5v-9L12 2Zm0 11L2 7.5M12 13l10-5.5M12 13v9"/>
+    </symbol>
+
+    <symbol id="chart" viewBox="0 0 24 24">
+      <path d="M2 22h21M4 22V10h4v12M11 22V5h4v17M18 22V2h4v20"/>
+    </symbol>
+
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Z"/>
+      <path d="m8 12 3 3 5-6"/>
+    </symbol>
+  </svg>
+
+  <!-- ENCABEZADO -->
+
+  <header class="header">
+    <div class="brand">
+      <img
+        class="brand-logo"
+        src="img/Logo_detalles_import.png"
+        alt="Logo D'Talles Import"
+        onerror="this.src='img/logo.png'"
+      >
+
+      <div>
+        <strong class="brand-name">
+          D'Talles Import S.A.C.
+        </strong>
+
+        <p class="brand-subtitle">
+          Control de Inventarios · Bazar &amp; Menaje
+        </p>
+      </div>
+    </div>
+
+    <p class="slogan">
+      Juntos hacemos crecer
+      <strong>tu negocio</strong>
+    </p>
+  </header>
+
+  <main class="layout">
+
+    <!-- PANEL IZQUIERDO -->
+
+    <section class="story" aria-labelledby="story-title">
+      <div class="copy">
+        <p class="eyebrow">GESTIÓN DE INVENTARIO</p>
+
+        <h1 id="story-title">
+          <span>Tu inventario,</span>
+          <span class="yellow">siempre al día.</span>
+        </h1>
+
+        <p class="description">
+          Controla tus productos, movimientos y existencias
+          desde un solo lugar.
+        </p>
+      </div>
+
+      <figure class="warehouse-card">
+        <img
+          class="warehouse-photo"
+          src="img/almacen_login_estante.png"
+          alt="Almacén con estanterías y productos organizados"
+          onerror="this.src='assets/referencia.png'"
+        >
+
+        <figcaption class="warehouse-caption">
+          <svg class="icon" aria-hidden="true">
+            <use href="#shield"/>
+          </svg>
+
+          <span>Todo en orden. Todo bajo control.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PERSONA ILUSTRADA CON SOMBRA DE SILUETA Y SOMBRA DE CONTACTO -->
+      <div class="employee-wrapper">
+        <img
+          class="employee"
+          src="assets/encargada.png?v=2026.hd"
+          alt="Encargada de almacén con polo amarillo revisando una tablet junto a unas cajas"
+          onerror="this.src='img/supervisora_dtalles.png'"
+        >
+        <div class="ground-shadow" aria-hidden="true"></div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <svg class="icon" aria-hidden="true">
+            <use href="#cube"/>
+          </svg>
+          <span>Stock actualizado</span>
+        </div>
+
+        <div class="feature">
+          <svg class="icon" aria-hidden="true">
+            <use href="#chart"/>
+          </svg>
+          <span>Reportes al instante</span>
+        </div>
+      </div>
+
+      <p class="copyright">
+        D'Talles Import S.A.C. © 2026
+      </p>
+    </section>
+
+    <!-- PANEL DERECHO -->
+
+    <section class="login-side" aria-labelledby="login-title">
+      <div class="login-card">
+
+        <!-- ALERTAS DE SISTEMA (ERROR / ÉXITO) -->
+        <div id="errorBox" class="alert-banner error" style="display:none;" role="alert"></div>
+        <div id="successBox" class="alert-banner success" style="display:none;" role="status"></div>
+
+        <!-- 1. SECCIÓN INICIAR SESIÓN -->
+        <div id="seccionLogin">
+          <div class="accent" aria-hidden="true"></div>
+
+          <h2 id="login-title">Iniciar sesión</h2>
+
+          <p class="intro">
+            Bienvenido. Ingresa tus datos para continuar.
+          </p>
+
+          <form id="loginForm" autocomplete="on">
+
+            <div class="field">
+              <label for="correo">Correo institucional</label>
+
+              <div class="input-box">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#mail"/>
+                </svg>
+
+                <input
+                  id="correo"
+                  name="correo"
+                  type="email"
+                  placeholder="usuario@d-tallesimport.com"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="clave">Contraseña</label>
+
+              <div class="input-box">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#lock"/>
+                </svg>
+
+                <input
+                  id="clave"
+                  name="clave"
+                  type="password"
+                  placeholder="Ingresa tu contraseña"
+                  autocomplete="current-password"
+                  required
+                >
+
+                <button
+                  class="toggle-password"
+                  id="togglePassBtn"
+                  type="button"
+                  aria-label="Mostrar u ocultar contraseña"
+                >
+                  <svg class="icon" aria-hidden="true" id="eyeIconSvg">
+                    <use href="#eye-off"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="options">
+              <label class="remember">
+                <input
+                  id="chkRecordarme"
+                  name="recordarme"
+                  type="checkbox"
+                  checked
+                >
+                Recordarme
+              </label>
+
+              <a
+                href="#"
+                id="olvideClaveLink"
+              >
+                ¿Olvidaste tu contraseña?
+              </a>
+            </div>
+
+            <button class="submit" id="btnLogin" type="submit">
+              Iniciar sesión
+
+              <svg class="icon" aria-hidden="true">
+                <use href="#arrow"/>
+              </svg>
+            </button>
+          </form>
+
+          <p class="signup">
+            ¿Eres nuevo colaborador?
+
+            <a
+              href="#"
+              id="linkCrearCuenta"
+            >
+              Crear cuenta
+            </a>
+          </p>
+
+          <p class="secure">
+            <svg class="icon" aria-hidden="true">
+              <use href="#lock"/>
+            </svg>
+
+            <span>
+              Conexión segura · D'Talles Import S.A.C. © 2026
+            </span>
+          </p>
+        </div>
+
+        <!-- 2. SECCIÓN 2FA (DOBLE FACTOR) -->
+        <div id="seccion2fa" style="display:none;">
+          <div class="accent" aria-hidden="true"></div>
+          <h2>Verificación 2FA</h2>
+          <p class="intro">Ingresa la clave de 6 dígitos enviada a tu correo institucional.</p>
+
+          <form id="form2fa">
+            <div class="otp-row">
+              <input type="text" maxlength="1" class="otp-input-single" inputmode="numeric" required autofocus>
+              <input type="text" maxlength="1" class="otp-input-single" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-single" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-single" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-single" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-single" inputmode="numeric" required>
+            </div>
+
+            <p style="font-size:0.9rem; color:var(--muted); text-align:center; margin-bottom:1.2rem;">
+              Expira en <strong id="timer2fa" style="color:var(--blue); font-family:monospace;">05:00</strong>
+            </p>
+
+            <button class="submit" id="btnVerificar" type="submit">
+              Verificar y Entrar
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+
+            <p style="text-align:center; margin-top:1.2rem;">
+              <span id="textoReenviar2fa" style="font-size:0.88rem; color:var(--muted);">¿No recibiste el código?</span>
+            </p>
+
+            <p style="text-align:center; margin-top:0.8rem;">
+              <a href="#" id="btnVolverLoginDesde2fa" style="font-size:0.9rem; font-weight:700;">&larr; Volver al inicio</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- 3. SECCIÓN REGISTRO -->
+        <div id="seccionRegistro" style="display:none;">
+          <div class="accent" aria-hidden="true"></div>
+          <h2>Crear Cuenta</h2>
+          <p class="intro">Registro de nuevo colaborador con validación institucional.</p>
+
+          <form id="registroForm">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-bottom:1rem;">
+              <div>
+                <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.3rem;">DNI *</label>
+                <div class="input-box" style="height:3.5rem;">
+                  <input type="text" id="regDni" maxlength="8" placeholder="8 dígitos" required>
+                </div>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.3rem;">Nombres *</label>
+                <div class="input-box" style="height:3.5rem;">
+                  <input type="text" id="regNombres" placeholder="Nombres" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:1rem;">
+              <label for="regApellidos" style="font-size:0.85rem;">Apellidos *</label>
+              <div class="input-box" style="height:3.5rem;">
+                <input type="text" id="regApellidos" placeholder="Apellidos completos" required>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:1rem;">
+              <label for="regCorreo" style="font-size:0.85rem;">Correo institucional *</label>
+              <div class="input-box" style="height:3.5rem;">
+                <input type="email" id="regCorreo" placeholder="usuario@d-tallesimport.com" required>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:1.4rem;">
+              <label for="regClave" style="font-size:0.85rem;">Contraseña *</label>
+              <div class="input-box" style="height:3.5rem;">
+                <input type="password" id="regClave" placeholder="Mínimo 8 caracteres" required minlength="8">
+              </div>
+            </div>
+
+            <button class="submit" id="btnEnviarRegistro" type="submit">
+              Continuar con Validación
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+
+            <p style="text-align:center; margin-top:1.2rem;">
+              <a href="#" id="btnVolverLoginDesdeRegistro" style="font-size:0.9rem; font-weight:700;">&larr; Ya tengo una cuenta</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- 4. SECCIÓN ACTIVAR CUENTA -->
+        <div id="seccionVerificarRegistro" style="display:none;">
+          <div class="accent" aria-hidden="true"></div>
+          <h2>Activar Cuenta</h2>
+          <p class="intro">
+            Ingresa el código enviado a <strong id="correoRegistroDestino" style="color:var(--ink);"></strong>.
+          </p>
+
+          <form id="formVerificarRegistro">
+            <div class="otp-row">
+              <input type="text" maxlength="1" class="otp-input-reg" inputmode="numeric" required autofocus>
+              <input type="text" maxlength="1" class="otp-input-reg" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-reg" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-reg" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-reg" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-input-reg" inputmode="numeric" required>
+            </div>
+
+            <p style="font-size:0.9rem; color:var(--muted); text-align:center; margin-bottom:1.2rem;">
+              Expira en <strong id="timerReg" style="color:var(--blue); font-family:monospace;">05:00</strong>
+            </p>
+
+            <button class="submit" id="btnConfirmarRegistro" type="submit">
+              Activar Cuenta
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+
+            <p style="text-align:center; margin-top:1.2rem;">
+              <a href="#" id="btnVolverRegistro" style="font-size:0.9rem; font-weight:700;">&larr; Volver al registro</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- 5. SECCIÓN RECUPERAR CLAVE -->
+        <div id="seccionRecuperar" style="display:none;">
+          <div class="accent" aria-hidden="true"></div>
+          <h2>Recuperar Contraseña</h2>
+          <p class="intro">Ingresa tu correo institucional para enviarte un enlace de restablecimiento.</p>
+
+          <form id="formRecuperar">
+            <div class="field" style="margin-bottom:1.5rem;">
+              <label for="correoRecuperar">Correo institucional</label>
+              <div class="input-box">
+                <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+                <input type="email" id="correoRecuperar" placeholder="usuario@d-tallesimport.com" required>
+              </div>
+            </div>
+
+            <button class="submit" id="btnEnviarRecuperar" type="submit">
+              Enviar Enlace
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+
+            <p style="text-align:center; margin-top:1.2rem;">
+              <a href="#" id="btnVolverLoginDesdeRecuperar" style="font-size:0.9rem; font-weight:700;">&larr; Volver al inicio</a>
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+<script>
+let usuarioIdTemp = null;
+let countdownTimer = null;
+
+const errorBox = document.getElementById('errorBox');
+const successBox = document.getElementById('successBox');
+
+const seccionLogin = document.getElementById('seccionLogin');
+const seccionRegistro = document.getElementById('seccionRegistro');
+const seccionVerificarRegistro = document.getElementById('seccionVerificarRegistro');
+const seccion2fa = document.getElementById('seccion2fa');
+const seccionRecuperar = document.getElementById('seccionRecuperar');
+
+const loginForm = document.getElementById('loginForm');
+const registroForm = document.getElementById('registroForm');
+const formVerificarRegistro = document.getElementById('formVerificarRegistro');
+const form2fa = document.getElementById('form2fa');
+const formRecuperar = document.getElementById('formRecuperar');
+
+const linkCrearCuenta = document.getElementById('linkCrearCuenta');
+const btnVolverLoginDesdeRegistro = document.getElementById('btnVolverLoginDesdeRegistro');
+const btnVolverRegistro = document.getElementById('btnVolverRegistro');
+const olvideClaveLink = document.getElementById('olvideClaveLink');
+const btnVolverLoginDesde2fa = document.getElementById('btnVolverLoginDesde2fa');
+const btnVolverLoginDesdeRecuperar = document.getElementById('btnVolverLoginDesdeRecuperar');
+
+let correoRegistroTemp = '';
+let countdownTimerReg = null;
+
+const otpDigitsReg = Array.from(document.querySelectorAll('.otp-input-reg'));
+const otpDigits = Array.from(document.querySelectorAll('.otp-input-single'));
+
+const togglePassBtn = document.getElementById('togglePassBtn');
+const claveInput = document.getElementById('clave');
+const timerDisplay = document.getElementById('timer2fa');
+
+function mostrarError(msg, campoId = null) {
+    successBox.style.display = 'none';
+    errorBox.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div>
+            <strong style="display:block; font-size:13px; font-weight:800; color:#991B1B; margin-bottom:1px;">Error de autenticación</strong>
+            <span>${msg}</span>
+        </div>
+    `;
+    errorBox.style.display = 'flex';
+
+    if (campoId) {
+        const inputEl = document.getElementById(campoId);
+        if (inputEl) {
+            inputEl.classList.add('input-error');
+            inputEl.focus();
+        }
+    } else {
+        const correo = document.getElementById('correo');
+        const clave = document.getElementById('clave');
+        if (correo && !correo.value.trim()) correo.classList.add('input-error');
+        if (clave && !clave.value.trim()) clave.classList.add('input-error');
+        if (correo && clave && correo.value && clave.value) {
+            correo.classList.add('input-error');
+            clave.classList.add('input-error');
+        }
+    }
+}
+
+function mostrarExito(msg) {
+    errorBox.style.display = 'none';
+    successBox.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <div>
+            <strong style="display:block; font-size:13px; font-weight:800; color:#065F46; margin-bottom:1px;">Conexión exitosa</strong>
+            <span>${msg}</span>
+        </div>
+    `;
+    successBox.style.display = 'flex';
+}
+
+function limpiarNotificaciones() {
+    errorBox.style.display = 'none';
+    successBox.style.display = 'none';
+    document.querySelectorAll('.input-modern-light').forEach(input => input.classList.remove('input-error'));
+}
+
+// Auto-limpiar error al escribir
+document.querySelectorAll('.input-modern-light').forEach(input => {
+    input.addEventListener('input', () => {
+        input.classList.remove('input-error');
+        if (!document.querySelector('.input-modern-light.input-error')) {
+            errorBox.style.display = 'none';
+        }
+    });
+});
+
+// Mostrar / Ocultar contraseña
+if (togglePassBtn) {
+    togglePassBtn.addEventListener('click', () => {
+        claveInput.type = (claveInput.type === 'password' ? 'text' : 'password');
+        const esOculto = claveInput.type === 'text';
+        claveInput.style.webkitTextSecurity = esOculto ? 'none' : 'disc';
+        claveInput.style.textSecurity = esOculto ? 'none' : 'disc';
+        const svgIcon = document.getElementById('eyeIconSvg');
+        if (svgIcon) {
+            if (esOculto) {
+                svgIcon.innerHTML = `
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                `;
+                svgIcon.setAttribute('stroke', '#D97706');
+            } else {
+                svgIcon.innerHTML = `
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                    <line x1="2" x2="22" y1="2" y2="22"></line>
+                `;
+                svgIcon.setAttribute('stroke', '#64748B');
+            }
+        }
+    });
+}
+
+// LOGIN SUBMIT
+loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    limpiarNotificaciones();
+
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = true;
+    btn.innerHTML = '<span>Verificando credenciales...</span>';
+
+    try {
+        const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                correo: document.getElementById('correo').value.trim(),
+                clave: document.getElementById('clave').value,
+            }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            mostrarError(data.error || 'Error al iniciar sesión.');
+            btn.disabled = false;
+            btn.innerHTML = `
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>Iniciar sesión</span>
+            `;
+            return;
+        }
+
+        if (data.directo) {
+            mostrarExito(data.mensaje || '¡Acceso concedido!');
+            btn.innerHTML = '<span>Accediendo al sistema...</span>';
+            setTimeout(() => {
+                const destino = (data.usuario && data.usuario.rol === 'vendedor') ? 'inventario.html' : 'dashboard.html';
+                window.location.href = destino;
+            }, 600);
+            return;
+        }
+
+        if (data.requiere2fa) {
+            usuarioIdTemp = data.usuarioId;
+            seccionLogin.style.display = 'none';
+            seccion2fa.style.display = 'block';
+            iniciarContador2fa(5 * 60);
+            if (otpDigits[0]) otpDigits[0].focus();
+            mostrarExito('Se ha enviado una clave dinámica de seguridad a tu correo corporativo.');
+        } else {
+            window.location.href = 'dashboard.html';
+        }
+    } catch (err) {
+        mostrarError('No se pudo conectar con el servidor.');
+        btn.disabled = false;
+        btn.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <span>Iniciar sesión</span>
+        `;
+    }
+});
+
+// GESTIÓN OTP LOGIN 2FA
+otpDigits.forEach((input, index) => {
+    input.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (val.length === 1 && index < otpDigits.length - 1) {
+            otpDigits[index + 1].focus();
+        }
+    });
+
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+            otpDigits[index - 1].focus();
+        }
+    });
+
+    input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim();
+        if (/^\d{6}$/.test(pasteData)) {
+            pasteData.split('').forEach((digit, i) => {
+                if (otpDigits[i]) otpDigits[i].value = digit;
+            });
+            otpDigits[5].focus();
+        }
+    });
+});
+
+form2fa.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    limpiarNotificaciones();
+
+    const codigo = otpDigits.map(d => d.value).join('');
+    if (codigo.length < 6) {
+        mostrarError('Ingresa los 6 dígitos de la clave de seguridad.');
+        return;
+    }
+
+    const btn = document.getElementById('btnVerificar');
+    btn.disabled = true;
+    btn.innerHTML = '<span>Verificando identidad...</span>';
+
+    try {
+        const res = await fetch('/api/auth/verificar-2fa', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                usuarioId: usuarioIdTemp,
+                codigo: codigo,
+                recordarDispositivo: true
+            }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            mostrarError(data.error || 'Clave de seguridad incorrecta o vencida.');
+            btn.disabled = false;
+            btn.innerHTML = '<span>Confirmar Identidad y Acceder</span>';
+            otpDigits.forEach(d => d.value = '');
+            if (otpDigits[0]) otpDigits[0].focus();
+            return;
+        }
+
+        mostrarExito('¡Identidad confirmada! Accediendo...');
+        clearInterval(countdownTimer);
+        setTimeout(() => {
+            const destino = (data.rol === 'vendedor') ? 'inventario.html' : 'dashboard.html';
+            window.location.href = destino;
+        }, 600);
+
+    } catch (err) {
+        mostrarError('Error al comunicarse con el servidor.');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Confirmar Identidad y Acceder</span>';
+    }
+});
+
+function iniciarContador2fa(segundos) {
+    clearInterval(countdownTimer);
+    let tiempoRestante = segundos;
+
+    function actualizar() {
+        const min = String(Math.floor(tiempoRestante / 60)).padStart(2, '0');
+        const seg = String(tiempoRestante % 60).padStart(2, '0');
+        if (timerDisplay) timerDisplay.textContent = `${min}:${seg}`;
+
+        if (tiempoRestante <= 0) {
+            clearInterval(countdownTimer);
+            mostrarError('La clave de seguridad ha expirado. Por favor, solicita una nueva.');
+            document.getElementById('btnVerificar').disabled = true;
+        }
+        tiempoRestante--;
+    }
+
+    actualizar();
+    countdownTimer = setInterval(actualizar, 1000);
+}
+
+let cooldownReenvio = 0;
+let intervaloCooldown = null;
+
+async function solicitarReenvio2fa() {
+    if (cooldownReenvio > 0 || !usuarioIdTemp) return;
+    
+    const btnTexto = document.getElementById('textoReenviar2fa');
+    btnTexto.textContent = 'Enviando...';
+
+    try {
+        const res = await fetch('/api/auth/reenviar-2fa', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuarioId: usuarioIdTemp })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al reenviar clave.');
+
+        mostrarExito('¡Nueva clave enviada a tu correo!');
+        iniciarContador2fa(300);
+        document.getElementById('btnVerificar').disabled = false;
+        otpDigits.forEach(d => d.value = '');
+        if (otpDigits[0]) otpDigits[0].focus();
+
+        cooldownReenvio = 30;
+        btnTexto.textContent = `Reenviar en (${cooldownReenvio}s)`;
+        
+        if (intervaloCooldown) clearInterval(intervaloCooldown);
+        intervaloCooldown = setInterval(() => {
+            cooldownReenvio--;
+            if (cooldownReenvio <= 0) {
+                clearInterval(intervaloCooldown);
+                btnTexto.textContent = 'Solicitar nuevo código';
+            } else {
+                btnTexto.textContent = `Reenviar en (${cooldownReenvio}s)`;
+            }
+        }, 1000);
+
+    } catch (e) {
+        mostrarError(e.message);
+        btnTexto.textContent = 'Solicitar nuevo código';
+    }
+}
+
+// RECUPERAR CONTRASEÑA
+if (olvideClaveLink) {
+    olvideClaveLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        limpiarNotificaciones();
+        seccionLogin.style.display = 'none';
+        seccionRecuperar.style.display = 'block';
+    });
+}
+
+if (btnVolverLoginDesdeRecuperar) {
+    btnVolverLoginDesdeRecuperar.addEventListener('click', () => {
+        limpiarNotificaciones();
+        seccionRecuperar.style.display = 'none';
+        seccionLogin.style.display = 'block';
+    });
+}
+
+if (btnVolverLoginDesde2fa) {
+    btnVolverLoginDesde2fa.addEventListener('click', () => {
+        limpiarNotificaciones();
+        clearInterval(countdownTimer);
+        seccion2fa.style.display = 'none';
+        seccionLogin.style.display = 'block';
+        document.getElementById('btnLogin').disabled = false;
+        document.getElementById('btnLogin').innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <span>Iniciar sesión</span>
+        `;
+    });
+}
+
+if (formRecuperar) {
+    formRecuperar.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        limpiarNotificaciones();
+
+        const btn = document.getElementById('btnEnviarRecuperar');
+        btn.disabled = true;
+        btn.textContent = 'Enviando enlace seguro...';
+
+        try {
+            const res = await fetch('/api/auth/recuperar-clave', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    correo: document.getElementById('correoRecuperar').value.trim(),
+                }),
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                mostrarError(data.error || 'Error al procesar la solicitud.');
+                btn.disabled = false;
+                btn.textContent = 'Enviar Enlace Seguro';
+                return;
+            }
+
+            mostrarExito(data.mensaje || 'Revisa tu correo para restablecer tu contraseña.');
+            btn.textContent = 'Enlace Enviado';
+
+        } catch (err) {
+            mostrarError('Error al contactar con el servidor.');
+            btn.disabled = false;
+            btn.textContent = 'Enviar Enlace Seguro';
+        }
+    });
+}
+
+// NAVEGACIÓN REGISTRO
+if (linkCrearCuenta) {
+    linkCrearCuenta.addEventListener('click', (e) => {
+        e.preventDefault();
+        limpiarNotificaciones();
+        seccionLogin.style.display = 'none';
+        seccionRegistro.style.display = 'block';
+        seccionVerificarRegistro.style.display = 'none';
+        seccion2fa.style.display = 'none';
+        seccionRecuperar.style.display = 'none';
+    });
+}
+
+if (btnVolverLoginDesdeRegistro) {
+    btnVolverLoginDesdeRegistro.addEventListener('click', () => {
+        limpiarNotificaciones();
+        seccionRegistro.style.display = 'none';
+        seccionLogin.style.display = 'block';
+    });
+}
+
+if (btnVolverRegistro) {
+    btnVolverRegistro.addEventListener('click', () => {
+        limpiarNotificaciones();
+        clearInterval(countdownTimerReg);
+        seccionVerificarRegistro.style.display = 'none';
+        seccionRegistro.style.display = 'block';
+    });
+}
+
+// OTP REGISTRO
+otpDigitsReg.forEach((input, index) => {
+    input.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (val.length === 1 && index < otpDigitsReg.length - 1) {
+            otpDigitsReg[index + 1].focus();
+        }
+    });
+
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+            otpDigitsReg[index - 1].focus();
+        }
+    });
+
+    input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim();
+        if (/^\d{6}$/.test(pasteData)) {
+            pasteData.split('').forEach((digit, i) => {
+                if (otpDigitsReg[i]) otpDigitsReg[i].value = digit;
+            });
+            otpDigitsReg[5].focus();
+        }
+    });
+});
+
+function iniciarContadorRegistro(segundos) {
+    clearInterval(countdownTimerReg);
+    let tiempoRestante = segundos;
+    const timerEl = document.getElementById('timerReg');
+
+    function actualizar() {
+        const min = String(Math.floor(tiempoRestante / 60)).padStart(2, '0');
+        const seg = String(tiempoRestante % 60).padStart(2, '0');
+        if (timerEl) timerEl.textContent = `${min}:${seg}`;
+
+        if (tiempoRestante <= 0) {
+            clearInterval(countdownTimerReg);
+            mostrarError('El código de verificación ha expirado. Solicita un reenvío.');
+            document.getElementById('btnConfirmarRegistro').disabled = true;
+        }
+        tiempoRestante--;
+    }
+
+    actualizar();
+    countdownTimerReg = setInterval(actualizar, 1000);
+}
+
+if (registroForm) {
+    registroForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        limpiarNotificaciones();
+
+        const btn = document.getElementById('btnEnviarRegistro');
+        btn.disabled = true;
+        btn.innerHTML = '<span>Generando código y enviando...</span>';
+
+        const dni = document.getElementById('regDni').value.trim();
+        const nombres = document.getElementById('regNombres').value.trim();
+        const apellidos = document.getElementById('regApellidos').value.trim();
+        const correo = document.getElementById('regCorreo').value.trim();
+        const clave = document.getElementById('regClave').value;
+
+        try {
+            const res = await fetch('/api/auth/registro-solicitar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ dni, nombres, apellidos, correo, clave })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                mostrarError(data.error || 'Error al procesar la solicitud de registro.');
+                btn.disabled = false;
+                btn.innerHTML = '<span>Generar Código y Continuar</span>';
+                return;
+            }
+
+            correoRegistroTemp = correo;
+            document.getElementById('correoRegistroDestino').textContent = correo;
+            seccionRegistro.style.display = 'none';
+            seccionVerificarRegistro.style.display = 'block';
+            mostrarExito(data.mensaje || '¡Código de verificación enviado a tu correo!');
+
+            iniciarContadorRegistro(10 * 60);
+            otpDigitsReg.forEach(d => d.value = '');
+            setTimeout(() => { if (otpDigitsReg[0]) otpDigitsReg[0].focus(); }, 150);
+
+        } catch (err) {
+            mostrarError('No se pudo conectar con el servidor.');
+            btn.disabled = false;
+            btn.innerHTML = '<span>Generar Código y Continuar</span>';
+        }
+    });
+}
+
+if (formVerificarRegistro) {
+    formVerificarRegistro.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        limpiarNotificaciones();
+
+        const codigo = otpDigitsReg.map(d => d.value).join('');
+        if (codigo.length < 6) {
+            mostrarError('Ingresa los 6 dígitos del código de verificación.');
+            return;
+        }
+
+        const btn = document.getElementById('btnConfirmarRegistro');
+        btn.disabled = true;
+        btn.innerHTML = '<span>Verificando y creando cuenta...</span>';
+
+        try {
+            const res = await fetch('/api/auth/registro-verificar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    correo: correoRegistroTemp,
+                    codigo: codigo
+                })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                mostrarError(data.error || 'Código de activación incorrecto o expirado.');
+                btn.disabled = false;
+                btn.innerHTML = '<span>Verificar y Activar Cuenta</span>';
+                otpDigitsReg.forEach(d => d.value = '');
+                if (otpDigitsReg[0]) otpDigitsReg[0].focus();
+                return;
+            }
+
+            mostrarExito('¡Cuenta activada con éxito! Ingresando...');
+            clearInterval(countdownTimerReg);
+
+            setTimeout(() => {
+                const destino = (data.usuario && data.usuario.rol === 'vendedor') ? 'inventario.html' : 'dashboard.html';
+                window.location.href = destino;
+            }, 800);
+
+        } catch (err) {
+            mostrarError('Error al contactar con el servidor.');
+            btn.disabled = false;
+            btn.innerHTML = '<span>Verificar y Activar Cuenta</span>';
+        }
+    });
+}
+</script>
+
+</body>
+</html>
+

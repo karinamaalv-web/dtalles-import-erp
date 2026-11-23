@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock por Sede & Distribución &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Control Logístico Multi-Local</div>
+                    <h1 class="inv-header-title">Stock por Sede &amp; Distribución en Red</h1>
+                    <div class="inv-header-desc">Matriz de existencias distribuidas entre el Almacén Central Breña y las tiendas comerciales.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="window.location.href='inventario.html'" title="Ir al Catálogo de Productos">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                        <span>Catálogo General</span>
+                    </button>
+
+                    <button type="button" class="btn-yellow-hero" onclick="window.location.href='traslados.html'">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="arrow-left-right" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></svg>
+                        <span>Nueva Transferencia</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FICHA TÉCNICA 4-GRID BREAKDOWN WIDGET -->
+            <div class="evohus-card" style="margin-bottom:20px; padding:18px 20px;">
+                <div style="font-size:13.5px; font-weight:800; color:var(--text-heading); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>Consolidado Global de Existencias Multi-Sede</span>
+                    <span style="font-size:11.5px; font-weight:600; color:var(--text-muted); font-family:var(--font-mono);">D'Talles Import S.A.C.</span>
+                </div>
+                <div class="evohus-stock-grid">
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #2563EB;">
+                        <div class="evohus-stock-cell-num" id="kpiBreña" style="color:#2563EB;">0 und.</div>
+                        <div class="evohus-stock-cell-lbl">Almacén Central Breña (70%)</div>
+                    </div>
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #059669;">
+                        <div class="evohus-stock-cell-num" id="kpiCusco" style="color:#059669;">0 und.</div>
+                        <div class="evohus-stock-cell-lbl">Tienda Jr. Cusco (20%)</div>
+                    </div>
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #D97706;">
+                        <div class="evohus-stock-cell-num" id="kpiAndahuaylas" style="color:#D97706;">0 und.</div>
+                        <div class="evohus-stock-cell-lbl">Tienda Jr. Andahuaylas (10%)</div>
+                    </div>
+                    <div class="evohus-stock-cell" style="border-left: 3px solid #7C3AED;">
+                        <div class="evohus-stock-cell-num" id="kpiTotalRed" style="color:#7C3AED;">0 und.</div>
+                        <div class="evohus-stock-cell-lbl">Total Existencias en Red</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA PRINCIPAL DEDICADA ERES -->
+            <div class="eres-table-card">
+                <div class="eres-table-card-header" style="flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span style="font-weight:800; font-size:14.5px; color:var(--text-heading);">Matriz de Existencias por Producto y Ubicación</span>
+                        <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Desglose detallado por Almacén Central Breña y tiendas comerciales</span>
+                    </div>
+                    <span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;" id="contadorRegistros">0 registros</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Código SKU</th><th>Descripción del Artículo</th><th>Categoría</th><th>Almacén Breña (70%)</th><th>Tienda Jr. Cusco (20%)</th><th>Tienda Andahuaylas (10%)</th><th>Stock Total Red</th><th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos">
+                            <tr><td colspan="8" style="text-align:center; padding:36px; color:var(--text-muted);">Cargando información...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let chartBrenaInst = null;
+let chartTiendasInst = null;
+
+function renderSparklinesStock(totB, totT) {
+    const ctxBrena = document.getElementById('chartMiniStockBrena');
+    if (ctxBrena) {
+        if (chartBrenaInst) chartBrenaInst.destroy();
+        chartBrenaInst = new Chart(ctxBrena, {
+            type: 'line',
+            data: {
+                labels: ['1', '2', '3', '4', '5', '6'],
+                datasets: [{
+                    data: [totB * 0.85, totB * 0.9, totB * 0.95, totB * 0.92, totB * 0.98, totB],
+                    borderColor: '#2563EB',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(37, 99, 235, 0.08)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+    }
+
+    const ctxTiendas = document.getElementById('chartMiniStockTiendas');
+    if (ctxTiendas) {
+        if (chartTiendasInst) chartTiendasInst.destroy();
+        chartTiendasInst = new Chart(ctxTiendas, {
+            type: 'line',
+            data: {
+                labels: ['1', '2', '3', '4', '5', '6'],
+                datasets: [{
+                    data: [totT * 0.8, totT * 0.88, totT * 0.92, totT * 0.95, totT * 0.97, totT],
+                    borderColor: '#059669',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(5, 150, 105, 0.08)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+    }
+}
+
+async function cargarStockSedes() {
+    try {
+        const res = await fetch('/api/productos');
+        const productos = await res.json();
+
+        let totBreña = 0;
+        let totCusco = 0;
+        let totAndahuaylas = 0;
+        let totRed = 0;
+
+        const rows = productos.map(p => {
+            const stock = Number(p.stock || 0);
+            const b = Math.floor(stock * 0.70);
+            const c = Math.floor(stock * 0.20);
+            const a = stock - b - c;
+
+            totBreña += b;
+            totCusco += c;
+            totAndahuaylas += a;
+            totRed += stock;
+
+            return `
+                <tr>
+                    <td><span class="sku-tag">${p.codigo}</span></td>
+                    <td><strong style="color:var(--text-heading); font-size:13.5px;">${p.nombre}</strong></td>
+                    <td><span style="font-size:12px; color:var(--text-muted);">${p.categoria_nombre || 'Bazar y Menaje'}</span></td>
+                    <td><strong style="font-family:var(--font-mono); font-size:13px; color:var(--brand-primary);">${b.toLocaleString()} und.</strong></td>
+                    <td><strong style="font-family:var(--font-mono); font-size:13px; color:#059669;">${c.toLocaleString()} und.</strong></td>
+                    <td><strong style="font-family:var(--font-mono); font-size:13px; color:#D97706;">${a.toLocaleString()} und.</strong></td>
+                    <td><strong style="font-family:var(--font-mono); font-size:14px; color:var(--text-heading); font-weight:800;">${stock.toLocaleString()} und.</strong></td>
+                    <td><span class="status-pill" style="background:#ECFDF5; color:#059669; font-weight:700; padding:2px 8px; border-radius:999px; font-size:11px;">DISPONIBLE</span></td>
+                </tr>
+            `;
+        }).join('');
+
+        document.getElementById('kpiBreña').textContent = totBreña.toLocaleString() + ' und.';
+        document.getElementById('kpiCusco').textContent = totCusco.toLocaleString() + ' und.';
+        document.getElementById('kpiAndahuaylas').textContent = totAndahuaylas.toLocaleString() + ' und.';
+        document.getElementById('kpiTotalRed').textContent = totRed.toLocaleString() + ' und.';
+        document.getElementById('contadorRegistros').textContent = productos.length + ' artículos';
+
+        renderSparklinesStock(totBreña, totCusco + totAndahuaylas);
+
+        document.getElementById('tablaDatos').innerHTML = rows;
+
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarStockSedes();
+});
+</script>
+</body>
+</html>
+

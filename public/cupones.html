@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cupones y Fidelización - D'Talles Import</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar"></aside>
+        
+        <div class="main-wrapper">
+            <header class="topbar" id="topbar"></header>
+            
+            <main class="content-area">
+                <div class="inv-page-header">
+                    <div>
+                        <div class="inv-header-subtitle">Clientes · Gestión de Descuentos y Promociones</div>
+                        <h1 class="inv-header-title">Cupones y Fidelización</h1>
+                    </div>
+                </div>
+                
+                <div class="inv-kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)) !important;">
+                    <div class="inv-kpi-card">
+                        <div style="flex:1;">
+                            <div class="inv-kpi-title">Cupones Activos</div>
+                            <div class="inv-kpi-val">12</div>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-card">
+                        <div style="flex:1;">
+                            <div class="inv-kpi-title">Descuentos Aplicados (Mes)</div>
+                            <div class="inv-kpi-val">S/ 1,245.00</div>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-card">
+                        <div style="flex:1;">
+                            <div class="inv-kpi-title">Clientes VIP</div>
+                            <div class="inv-kpi-val">48</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="inv-filter-card" style="margin-bottom: 24px;">
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                        <div class="inv-search-input-wrap" style="flex:1; max-width:340px;">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="text" id="searchInput" placeholder="Buscar cupón...">
+                        </div>
+                        <select class="inv-select-modern" id="filtroEstado" onchange="renderTablaCupones()">
+                            <option value="todos">Todos los Estados</option>
+                            <option value="activo">Activos</option>
+                            <option value="vencido">Vencidos/Inactivos</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <button class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; height:38px; padding:0 16px; display:inline-flex; align-items:center; gap:8px;" onclick="openModal()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            Nuevo Cupón
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="ui-table-scroll" style="background:#FFFFFF; border-radius:12px; border:1px solid #E2E8F0; overflow:hidden; margin-bottom:24px;">
+                    <table class="inv-custom-table ui-data-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                                <th>Compra Mínima</th>
+                                <th>Usos / Límite</th>
+                                <th>Vencimiento</th>
+                                <th>Estado</th>
+                                <th style="text-align:right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuponesTbody">
+                            <!-- Renderizado dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Cupón -->
+    <div class="ui-modal-overlay" id="cuponModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center;">
+        <div style="background:#fff; width:460px; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.2); overflow:hidden;">
+            <div style="padding:16px 20px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
+                <h3 style="margin:0; font-size:16px; color:#1e293b; font-weight:800;">Nuevo Cupón Promocional</h3>
+                <button onclick="closeModal()" style="background:none; border:none; cursor:pointer; font-size:18px; color:#64748b;">&times;</button>
+            </div>
+            <div style="padding:20px; display:flex; flex-direction:column; gap:14px;">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Código del Cupón *</label>
+                    <input type="text" id="cupCodigo" style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; text-transform:uppercase; font-weight:700; font-family:var(--font-mono);" placeholder="Ej. CASERO2026, OFERTA20">
+                </div>
+                <div style="display:flex; gap:12px;">
+                    <div style="flex:1;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Tipo de Descuento</label>
+                        <select id="cupTipo" style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; font-weight:600;">
+                            <option value="Porcentaje">Porcentaje (%)</option>
+                            <option value="Fijo">Monto Fijo (S/)</option>
+                        </select>
+                    </div>
+                    <div style="flex:1;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Valor de Descuento *</label>
+                        <input type="number" id="cupValor" style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; font-weight:700;" placeholder="Ej. 15">
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px;">
+                    <div style="flex:1;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Compra Mínima (S/)</label>
+                        <input type="number" id="cupMin" style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;" value="0" placeholder="0 = Sin mínimo">
+                    </div>
+                    <div style="flex:1;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Límite de Usos</label>
+                        <input type="number" id="cupUsos" style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;" value="100" placeholder="0 = Ilimitado">
+                    </div>
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Fecha de Vencimiento (Opcional)</label>
+                    <input type="date" id="cupVence" style="width:100%; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;">
+                </div>
+            </div>
+            <div style="padding:14px 20px; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; gap:10px; background:#f8fafc;">
+                <button onclick="closeModal()" style="padding:8px 16px; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer; color:#475569; font-weight:600;">Cancelar</button>
+                <button onclick="guardarCupon()" class="btn btn-primary" style="background:#2563EB; color:white; border:none; font-weight:700; border-radius:6px; padding:8px 16px;">Guardar Cupón</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle Cupón -->
+    <div class="ui-modal-overlay" id="detalleCuponModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center;">
+        <div style="background:#fff; width:500px; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.2); overflow:hidden;">
+            <div style="padding:16px 20px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
+                <h3 style="margin:0; font-size:16px; color:#1e293b; font-weight:800;">Rendimiento del Cupón</h3>
+                <button onclick="document.getElementById('detalleCuponModal').style.display='none'" style="background:none; border:none; cursor:pointer; font-size:18px; color:#64748b;">&times;</button>
+            </div>
+            <div style="padding:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <div style="font-size:20px; font-weight:800; color:#2563EB;" id="detCodigo">CASERO2026</div>
+                    <span class="evohus-pill-toggle active" id="detEstado">Activo</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+                    <div style="background:#f1f5f9; padding:12px; border-radius:8px;">
+                        <div style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase;">Descuento Ofrecido</div>
+                        <div style="font-size:16px; font-weight:700; color:#0F172A; margin-top:4px;" id="detValor">15%</div>
+                    </div>
+                    <div style="background:#f1f5f9; padding:12px; border-radius:8px;">
+                        <div style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase;">Usos / Límite</div>
+                        <div style="font-size:16px; font-weight:700; color:#0F172A; margin-top:4px;" id="detUsos">42 / 100</div>
+                    </div>
+                </div>
+                <h4 style="margin:0 0 10px 0; font-size:13px; color:#334155; font-weight:700;">Últimos Usos en Mostrador POS</h4>
+                <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 0; color:#64748B;">Hoy, 10:42 AM</td><td style="padding:8px 0; font-weight:600;">Juan Perez</td><td style="padding:8px 0; text-align:right; color:#16a34a; font-weight:700;">- S/ 15.00</td></tr>
+                    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 0; color:#64748B;">Ayer, 16:15 PM</td><td style="padding:8px 0; font-weight:600;">Comercial Los Andes</td><td style="padding:8px 0; text-align:right; color:#16a34a; font-weight:700;">- S/ 120.00</td></tr>
+                    <tr><td style="padding:8px 0; color:#64748B;">Ayer, 09:20 AM</td><td style="padding:8px 0; font-weight:600;">Importaciones VIP</td><td style="padding:8px 0; text-align:right; color:#16a34a; font-weight:700;">- S/ 45.50</td></tr>
+                </table>
+            </div>
+            <div style="padding:16px 20px; border-top:1px solid #e2e8f0; background:#f8fafc; text-align:right;">
+                <button onclick="document.getElementById('detalleCuponModal').style.display='none'" class="btn btn-outline" style="border:1px solid #cbd5e1; padding:6px 16px; border-radius:6px; cursor:pointer;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js?v=2026.38"></script>
+    <script src="js/workspace.js?v=2026.10.03.3"></script>
+    <script>
+        const STORAGE_KEY_CUPONES = 'dtalles_cupones';
+
+        const DEFAULT_CUPONES = [
+            { codigo: 'CASERO2026', tipo: 'Porcentaje', valor: 15, min: 0, usos: 42, limite: 100, vence: '2026-12-31', estado: 'Activo', label: '15% Descuento Casero Frecuente' },
+            { codigo: 'BIENVENIDA', tipo: 'Fijo', valor: 20, min: 50, usos: 128, limite: 0, vence: '', estado: 'Activo', label: 'S/ 20 Cupón Bienvenida (Mín S/50)' },
+            { codigo: 'DTALLES10', tipo: 'Porcentaje', valor: 10, min: 0, usos: 15, limite: 200, vence: '2026-12-31', estado: 'Activo', label: '10% Campaña D\'Talles' },
+            { codigo: 'MAYORISTA50', tipo: 'Fijo', valor: 50, min: 300, usos: 9, limite: 50, vence: '2026-12-31', estado: 'Activo', label: 'S/ 50 Desc. Mayorista (Min S/300)' },
+            { codigo: 'PROVINCIA5', tipo: 'Porcentaje', valor: 5, min: 0, usos: 31, limite: 100, vence: '2026-12-31', estado: 'Activo', label: '5% Bono Provincias Shalom' },
+            { codigo: 'CYBERDAYS', tipo: 'Porcentaje', valor: 30, min: 0, usos: 500, limite: 500, vence: '2026-07-15', estado: 'Vencido', label: '30% Cyber Days' }
+        ];
+
+        function obtenerCupones() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_CUPONES);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY_CUPONES, JSON.stringify(DEFAULT_CUPONES));
+                    return DEFAULT_CUPONES;
+                }
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed) || parsed.length === 0) {
+                    localStorage.setItem(STORAGE_KEY_CUPONES, JSON.stringify(DEFAULT_CUPONES));
+                    return DEFAULT_CUPONES;
+                }
+                return parsed;
+            } catch (e) {
+                return DEFAULT_CUPONES;
+            }
+        }
+
+        function guardarListaCupones(lista) {
+            localStorage.setItem(STORAGE_KEY_CUPONES, JSON.stringify(lista));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof protegerPagina === 'function') protegerPagina();
+            
+            const search = document.getElementById('searchInput');
+            if (search) search.addEventListener('input', renderTablaCupones);
+
+            renderTablaCupones();
+        });
+
+        function renderTablaCupones() {
+            const cupones = obtenerCupones();
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const filtro = document.getElementById('filtroEstado')?.value || 'todos';
+            const tbody = document.getElementById('cuponesTbody');
+            if (!tbody) return;
+
+            let filtrados = cupones.filter(c => {
+                if (q && !c.codigo.toLowerCase().includes(q)) return false;
+                if (filtro === 'activo' && c.estado !== 'Activo') return false;
+                if (filtro === 'vencido' && c.estado === 'Activo') return false;
+                return true;
+            });
+
+            // Actualizar KPI
+            const activosCount = cupones.filter(c => c.estado === 'Activo').length;
+            const kpiActivos = document.querySelector('.inv-kpi-card .inv-kpi-val');
+            if (kpiActivos) kpiActivos.textContent = activosCount;
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:#64748B;">No se encontraron cupones con ese criterio.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtrados.map(c => {
+                const valorTexto = c.tipo === 'Porcentaje' ? `${c.valor}%` : `S/ ${Number(c.valor).toFixed(2)}`;
+                const limitTexto = (!c.limite || Number(c.limite) === 0) ? `${c.usos || 0} / &infin;` : `${c.usos || 0} / ${c.limite}`;
+                const minTexto = (!c.min || Number(c.min) === 0) ? 'Sin mínimo' : `S/ ${Number(c.min).toFixed(2)}`;
+                
+                let venceTexto = 'Sin fecha';
+                if (c.vence) {
+                    const partes = c.vence.split('-');
+                    if (partes.length === 3) {
+                        venceTexto = `${partes[2]}/${partes[1]}/${partes[0]}`;
+                    } else {
+                        venceTexto = c.vence;
+                    }
+                }
+
+                const esActivo = c.estado === 'Activo';
+                const badge = esActivo
+                    ? '<span class="evohus-pill-toggle active" style="cursor:pointer;" title="Clic para pausar" onclick="toggleEstadoCupon(\'' + c.codigo + '\')">Activo</span>'
+                    : '<span class="evohus-pill-toggle inactive" style="background:#f1f5f9; color:#475569; cursor:pointer;" title="Clic para activar" onclick="toggleEstadoCupon(\'' + c.codigo + '\')">Inactivo</span>';
+
+                return `
+                    <tr>
+                        <td><strong style="font-family:var(--font-mono); color:#1E293B; letter-spacing:0.5px;">${c.codigo}</strong></td>
+                        <td>${c.tipo}</td>
+                        <td><strong style="color:#059669;">${valorTexto}</strong></td>
+                        <td style="color:#64748B; font-size:12px;">${minTexto}</td>
+                        <td>${limitTexto}</td>
+                        <td>${venceTexto}</td>
+                        <td>${badge}</td>
+                        <td style="text-align:right;">
+                            <div style="display:inline-flex; gap:6px;">
+                                <button class="btn btn-outline" style="border:none; padding:4px; height:auto; color:#64748B;" onclick="verDetalle('${c.codigo}')" title="Ver rendimiento">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                                <button class="btn btn-outline" style="border:none; padding:4px; height:auto; color:#EF4444;" onclick="eliminarCupon('${c.codigo}')" title="Eliminar cupón">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openModal() {
+            const m = document.getElementById('cuponModal');
+            if (m) m.style.display = 'flex';
+            setTimeout(() => document.getElementById('cupCodigo')?.focus(), 50);
+        }
+
+        function closeModal() {
+            const m = document.getElementById('cuponModal');
+            if (m) m.style.display = 'none';
+        }
+
+        function guardarCupon() {
+            const codInput = document.getElementById('cupCodigo');
+            const cod = (codInput.value || '').trim().toUpperCase();
+            const tipo = document.getElementById('cupTipo').value;
+            const valNum = Number(document.getElementById('cupValor').value);
+            const minNum = Number(document.getElementById('cupMin').value || 0);
+            const limiteNum = Number(document.getElementById('cupUsos').value || 0);
+            const v = document.getElementById('cupVence').value;
+
+            if (!cod) {
+                if (typeof mostrarToast === 'function') mostrarToast('Ingresa un código para el cupón.', 'error');
+                else alert('Ingresa un código para el cupón.');
+                codInput.focus();
+                return;
+            }
+
+            if (!valNum || valNum <= 0) {
+                if (typeof mostrarToast === 'function') mostrarToast('Ingresa un valor válido de descuento.', 'error');
+                else alert('Ingresa un valor válido de descuento.');
+                document.getElementById('cupValor').focus();
+                return;
+            }
+
+            const cupones = obtenerCupones();
+            const existeIndex = cupones.findIndex(c => c.codigo.toUpperCase() === cod);
+
+            const nuevoCupon = {
+                codigo: cod,
+                tipo: tipo,
+                valor: valNum,
+                min: minNum,
+                limite: limiteNum,
+                usos: existeIndex >= 0 ? cupones[existeIndex].usos : 0,
+                vence: v || '',
+                estado: 'Activo',
+                label: tipo === 'Porcentaje' ? `${valNum}% Descuento Promocional` : `S/ ${valNum.toFixed(2)} Descuento Promocional`
+            };
+
+            if (existeIndex >= 0) {
+                cupones[existeIndex] = nuevoCupon;
+            } else {
+                cupones.unshift(nuevoCupon);
+            }
+
+            guardarListaCupones(cupones);
+            renderTablaCupones();
+
+            if (typeof mostrarToast === 'function') {
+                mostrarToast(`¡Cupón "${cod}" guardado! Ya se puede aplicar en el POS.`, 'success');
+            }
+
+            // Limpiar formulario
+            codInput.value = '';
+            document.getElementById('cupValor').value = '';
+            document.getElementById('cupMin').value = '0';
+            document.getElementById('cupUsos').value = '100';
+            document.getElementById('cupVence').value = '';
+
+            closeModal();
+        }
+
+        function toggleEstadoCupon(codigo) {
+            const cupones = obtenerCupones();
+            const c = cupones.find(x => x.codigo === codigo);
+            if (!c) return;
+            c.estado = c.estado === 'Activo' ? 'Inactivo' : 'Activo';
+            guardarListaCupones(cupones);
+            renderTablaCupones();
+            if (typeof mostrarToast === 'function') {
+                mostrarToast(`Cupón "${codigo}" ahora está ${c.estado}.`, 'info');
+            }
+        }
+
+        function eliminarCupon(codigo) {
+            if (!confirm(`¿Deseas eliminar el cupón "${codigo}"?`)) return;
+            let cupones = obtenerCupones();
+            cupones = cupones.filter(x => x.codigo !== codigo);
+            guardarListaCupones(cupones);
+            renderTablaCupones();
+            if (typeof mostrarToast === 'function') {
+                mostrarToast(`Cupón "${codigo}" eliminado.`, 'info');
+            }
+        }
+
+        function verDetalle(codigo) {
+            const cupones = obtenerCupones();
+            const c = cupones.find(x => x.codigo === codigo) || {
+                codigo: codigo || 'CASERO2026',
+                tipo: 'Porcentaje',
+                valor: 15,
+                usos: 42,
+                limite: 100,
+                estado: 'Activo'
+            };
+
+            document.getElementById('detCodigo').textContent = c.codigo;
+            document.getElementById('detEstado').textContent = c.estado;
+            document.getElementById('detEstado').className = `evohus-pill-toggle ${c.estado === 'Activo' ? 'active' : 'inactive'}`;
+            document.getElementById('detValor').textContent = c.tipo === 'Porcentaje' ? `${c.valor}%` : `S/ ${Number(c.valor).toFixed(2)}`;
+            document.getElementById('detUsos').textContent = `${c.usos || 0} / ${c.limite || '&infin;'}`;
+
+            const m = document.getElementById('detalleCuponModal');
+            if (m) m.style.display = 'flex';
+        }
+
+        function exportarReporte() {
+            if (typeof mostrarToast === 'function') {
+                mostrarToast('Reporte de cupones exportado correctamente.', 'success');
+            } else {
+                alert('Reporte exportado');
+            }
+        }
+    </script>
+</body>
+</html>

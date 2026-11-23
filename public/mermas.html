@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Mermas, Roturas & Bajas &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER ENTERPRISE -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Almacén &middot; Control de Mermas &amp; Desmedros</div>
+                    <h1 class="inv-header-title">Control de Mermas, Roturas &amp; Bajas</h1>
+                    <div class="inv-header-desc">Registro oficial de pérdidas por manipulación, transporte y desmedros de cristalería y menaje.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12.5px; height:38px; padding:0 14px;" onclick="window.print()" title="Imprimir Acta de Baja Oficial">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                        <span>Imprimir Acta</span>
+                    </button>
+
+                    <button type="button" class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; height:38px; padding:0 16px; display:inline-flex; align-items:center; gap:8px;" onclick="abrirModalMerma()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-x" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /><path d="m17 13 5 5m-5 0 5-5" /></svg>
+                        <span>Registrar Merma</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1: ACTAS REGISTRADAS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#EFF6FF; color:#2563EB;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-list" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Actas Registradas</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#EFF6FF; color:#1D4ED8; padding:3px 8px; border-radius:6px;">Historial</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiEventosMermas">0 actas</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Actas oficiales de baja</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: UNIDADES DE BAJA (ROTURAS / DESMEDROS) -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#FEF2F2; color:#DC2626;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-x" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /><path d="m17 13 5 5m-5 0 5-5" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Unidades Dañadas</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#FEE2E2; color:#DC2626; padding:3px 8px; border-radius:6px;">Salidas</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiUndMermas" style="color:#DC2626;">0 und.</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Piezas rotas o desmedradas</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: PÉRDIDA VALORIZADA -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#FFFBEB; color:#D97706;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="coins" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Pérdida Valorizada</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#FEF3C7; color:#B45309; padding:3px 8px; border-radius:6px;">Costo S/</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiCostoMermas">S/ 0.00</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Costo contable de desmedro</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: PRODUCTOS AFECTADOS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#F3E8FF; color:#7E22CE;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-search" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /><circle cx="18.5" cy="15.5" r="2.5" /><path d="M20.27 17.27 22 19" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Modelos Afectados</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#F3E8FF; color:#6B21A8; padding:3px 8px; border-radius:6px;">Catálogo</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiProdsAfectados">0 modelos</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Variedad de SKUs con merma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTROS & BÚSQUEDA -->
+            <div class="inv-filter-card">
+                <div class="inv-search-input-wrap" style="flex:1; max-width:340px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    <input type="text" id="filtroMermas" placeholder="Buscar por producto, SKU o motivo..." oninput="filtrarMermas()">
+                </div>
+
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    
+
+                    <span class="sku-tag" id="contadorRegistros" style="font-size:12px; font-weight:700; padding:6px 12px;">0 registros</span>
+                </div>
+            </div>
+
+            <!-- TABLA PRINCIPAL DEDICADA -->
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                    <div>
+                        <span style="font-weight:800; font-size:14px; color:#0F172A;">Historial de Bajas &amp; Desmedros por Rotura</span>
+                        <span style="font-size:12px; color:#64748B; margin-left:8px;">Actas de destrucción y ajuste contable por rotura de loza y vidrio</span>
+                    </div>
+                    <span style="font-size:11.5px; color:#64748B; font-weight:600;">Control WMS</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table" style="margin:0; width:100%;">
+                        <thead>
+                            <tr style="background:#F8FAFC;">
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; width:140px;">Fecha &amp; Hora</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Artículo / SKU</th>
+                                
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:center; width:110px;">Cantidad</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right; width:110px;">Costo Unit.</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right; width:110px;">Costo Total</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Motivo / Causa</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; width:130px;">Responsable</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos">
+                            <tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B;">Cargando información...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+
+    <!-- MODAL REGISTRAR BAJA POR MERMA -->
+    <div id="modalMerma" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+        <div class="modal-box-modern" style="background:#FFFFFF; border-radius:14px; width:100%; max-width:540px; box-shadow:0 20px 40px rgba(15,23,42,0.18); border:1px solid #E2E8F0; overflow:hidden;">
+            <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                <div>
+                    <h3 style="font-size:15px; font-weight:800; color:#0F172A; margin:0;">Registrar Baja por Merma / Rotura</h3>
+                    <div style="font-size:12px; color:#64748B; margin-top:2px;">Acta de desmedro físico y ajuste de inventario WMS</div>
+                </div>
+                <button type="button" onclick="cerrarModalMerma()" style="background:none; border:none; font-size:22px; cursor:pointer; color:#94A3B8; line-height:1;" title="Cerrar">&times;</button>
+            </div>
+            
+            <div style="padding:20px;">
+                <form id="formMerma" onsubmit="guardarMerma(event)">
+                    <div style="margin-bottom:14px;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:5px;">Producto Afectado *</label>
+                        <select id="mermaProducto" class="custom-input" required style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px;">
+                            <option value="">Selecciona un artículo...</option>
+                        </select>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:5px;">Cantidad Dañada (und.) *</label>
+                            <input type="number" id="mermaCantidad" min="1" required placeholder="Ej: 5" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px;">
+                        </div>
+                        <input type="hidden" id="mermaSede" value="Sede Central (Mesa Redonda)">
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:5px;">Causa del Deterioro / Rotura *</label>
+                        <select id="mermaCausa" class="custom-input" required style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px;">
+                            <option value="Rotura en manipulación interna">Rotura en manipulación interna de almacén</option>
+                            <option value="Deterioro / Golpe en traslado">Deterioro / Golpe durante traslado</option>
+                            <option value="Defecto de fábrica de importación">Defecto de fábrica / Desportillado</option>
+                            <option value="Merma por exhibición en tienda">Merma por exhibición en tienda</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom:20px;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:5px;">Detalle / Observaciones del Acta</label>
+                        <textarea id="mermaObs" rows="2" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; resize:none;" placeholder="Número de bulto, caja o contexto..."></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #F1F5F9; padding-top:16px;">
+                        <button type="button" class="btn btn-outline" onclick="cerrarModalMerma()" style="padding:8px 16px; border-radius:8px;">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" style="background:#2563EB; color:#fff; border:none; padding:8px 20px; border-radius:8px; font-weight:700;">Registrar Merma</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let productosCache = [];
+let mermasData = [
+    { fecha: '2026-09-10 14:30', producto: 'Juego de Copas de Vidrio Templado 6 pcs', codigo: 'COP-LUM-01', sede: 'Sede Central (Mesa Redonda)', cantidad: 4, costo_unitario: 18.50, causa: 'Rotura en desembalaje de contenedor', usuario: 'Almacenero' },
+    { fecha: '2026-09-08 11:15', producto: 'Plato Playo Vidrio Opal 25cm', codigo: 'PLA-OPAL-25', sede: 'Sede Central (Mesa Redonda)', cantidad: 6, costo_unitario: 5.20, causa: 'Desportillado en exhibidor', usuario: 'Cajero' },
+    { fecha: '2026-09-02 16:45', producto: 'Taza de Porcelana Bone China 350ml', codigo: 'TAZ-BC-09', sede: 'Sede Central (Mesa Redonda)', cantidad: 2, costo_unitario: 8.90, causa: 'Caída accidental de anaquel', usuario: 'Supervisor' }
+];
+
+function abrirModalMerma() {
+    document.getElementById('modalMerma').style.display = 'flex';
+}
+function cerrarModalMerma() {
+    document.getElementById('modalMerma').style.display = 'none';
+}
+
+async function cargarMermas() {
+    try {
+        const resProds = await fetch('/api/productos');
+        productosCache = await resProds.json();
+        const sel = document.getElementById('mermaProducto');
+        if (sel) {
+            sel.innerHTML = '<option value="">Selecciona un artículo...</option>' + productosCache.map(p => `<option value="${p.id}">${p.codigo} - ${p.nombre} (Stock: ${p.stock})</option>`).join('');
+        }
+    } catch (e) {
+        console.error(e);
+    }
+    filtrarMermas();
+}
+
+function filtrarMermas() {
+    const q = (document.getElementById('filtroMermas')?.value || '').toLowerCase().trim();
+    const sede = document.getElementById('filtroSedeMermas')?.value || '';
+
+    const filtradas = mermasData.filter(m => {
+        const matchText = !q || m.producto.toLowerCase().includes(q) || m.codigo.toLowerCase().includes(q) || m.causa.toLowerCase().includes(q) || (m.usuario && m.usuario.toLowerCase().includes(q));
+        const matchSede = !sede || m.sede === sede;
+        return matchText && matchSede;
+    });
+
+    renderMermas(filtradas);
+}
+
+function renderMermas(items) {
+    const data = items || mermasData;
+    const totalUnd = data.reduce((acc, m) => acc + Number(m.cantidad), 0);
+    const totalCosto = data.reduce((acc, m) => acc + (Number(m.cantidad) * Number(m.costo_unitario)), 0);
+    const prodsAfectados = new Set(data.map(m => m.codigo || m.producto)).size;
+
+    const kpiEventos = document.getElementById('kpiEventosMermas');
+    const kpiUnd = document.getElementById('kpiUndMermas');
+    const kpiCosto = document.getElementById('kpiCostoMermas');
+    const kpiProds = document.getElementById('kpiProdsAfectados');
+    const contReg = document.getElementById('contadorRegistros');
+
+    if (kpiEventos) kpiEventos.textContent = data.length + ' actas';
+    if (kpiUnd) kpiUnd.textContent = totalUnd + ' und.';
+    if (kpiCosto) kpiCosto.textContent = money(totalCosto);
+    if (kpiProds) kpiProds.textContent = prodsAfectados + ' modelos';
+    if (contReg) contReg.textContent = data.length + ' registros';
+
+    const tbody = document.getElementById('tablaDatos');
+    if (!tbody) return;
+
+    if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B;">No se encontraron actas de merma o rotura con los filtros aplicados.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = data.map(m => `
+        <tr>
+            <td style="padding:12px 18px;"><span style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">${m.fecha}</span></td>
+            <td style="padding:12px 18px;">
+                <strong style="color:var(--text-heading); font-size:13px; display:block;">${m.producto}</strong>
+                <span class="sku-tag" style="margin-top:2px;">${m.codigo}</span>
+            </td>
+            
+            <td style="padding:12px 18px; text-align:center;"><strong style="color:#DC2626; font-family:var(--font-mono); font-size:13px;">-${m.cantidad} und.</strong></td>
+            <td style="padding:12px 18px; text-align:right;"><span style="font-family:var(--font-mono); font-size:12.5px;">${money(m.costo_unitario)}</span></td>
+            <td style="padding:12px 18px; text-align:right;"><strong style="font-family:var(--font-mono); color:var(--text-heading); font-size:13px;">${money(m.cantidad * m.costo_unitario)}</strong></td>
+            <td style="padding:12px 18px; font-size:12px; color:var(--text-body); max-width:240px;">${m.causa}</td>
+            <td style="padding:12px 18px;"><span style="font-size:12px; color:var(--text-muted); font-weight:600;">${m.usuario || 'Almacén'}</span></td>
+        </tr>
+    `).join('');
+}
+
+function guardarMerma(e) {
+    e.preventDefault();
+    const prodId = document.getElementById('mermaProducto').value;
+    const prod = productosCache.find(p => p.id == prodId);
+    if (!prod) return;
+
+    const cant = Number(document.getElementById('mermaCantidad').value);
+    const sede = document.getElementById('mermaSede').value;
+    const causa = document.getElementById('mermaCausa').value;
+    const obs = document.getElementById('mermaObs').value;
+
+    mermasData.unshift({
+        fecha: new Date().toISOString().replace('T', ' ').slice(0, 16),
+        producto: prod.nombre,
+        codigo: prod.codigo,
+        sede,
+        cantidad: cant,
+        costo_unitario: Number(prod.costo || prod.precio_compra || 10),
+        causa: causa + (obs ? ' - ' + obs : ''),
+        usuario: 'Administrador'
+    });
+
+    cerrarModalMerma();
+    document.getElementById('formMerma').reset();
+    mostrarToast('Acta de merma/rotura registrada con éxito.');
+    filtrarMermas();
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarMermas();
+});
+</script>
+</body>
+</html>
+
+

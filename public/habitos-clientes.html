@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hábitos y Rentabilidad - D'Talles Import</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+    <style>
+    .badge-vip { background:#fef3c7; color:#d97706; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid #fde68a; }
+    .badge-mayorista { background:#eff6ff; color:#2563eb; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid #bfdbfe; }
+    .badge-minorista { background:#f1f5f9; color:#475569; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid #cbd5e1; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar"></aside>
+        
+        <div class="main-wrapper">
+            <header class="topbar" id="topbar"></header>
+            
+            <main class="content-area">
+                <div class="inv-page-header">
+                    <div>
+                        <div class="inv-header-subtitle">Clientes · Análisis de Compras</div>
+                        <h1 class="inv-header-title">Hábitos y Rentabilidad</h1>
+                    </div>
+                </div>
+                
+                <div class="inv-kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)) !important;">
+                    <div class="inv-kpi-card">
+                        <div style="flex:1;">
+                            <div class="inv-kpi-title">Ticket Promedio</div>
+                            <div class="inv-kpi-val">S/ 485.50</div>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-card">
+                        <div style="flex:1;">
+                            <div class="inv-kpi-title">Cliente Top (Mes)</div>
+                            <div class="inv-kpi-val">Comercial Los Andes</div>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-card">
+                        <div style="flex:1;">
+                            <div class="inv-kpi-title">Tasa de Retención</div>
+                            <div class="inv-kpi-val">78.4%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="inv-filter-card" style="margin-bottom: 24px;">
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                        <div class="inv-search-input-wrap" style="flex:1; max-width:340px;">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="text" id="searchInput" placeholder="Buscar cliente o DNI/RUC...">
+                        </div>
+                        <select class="inv-select-modern">
+                            <option value="all">Todos los niveles</option>
+                            <option value="VIP">VIP</option>
+                            <option value="Mayorista">Mayorista</option>
+                            <option value="Minorista">Minorista</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <button class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; height:38px; padding:0 16px; display:inline-flex; align-items:center; gap:8px;" onclick="exportarReporte()" style="display:flex; align-items:center; gap:8px;">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="download" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                            Exportar Reporte
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="ui-table-scroll" style="background:#FFFFFF; border-radius:12px; border:1px solid #E2E8F0; overflow:hidden; margin-bottom:24px;">
+                    <table class="inv-custom-table ui-data-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Nivel</th>
+                                <th>Última Compra</th>
+                                <th>Frecuencia</th>
+                                <th>Monto Acumulado</th>
+                                <th>Producto Estrella</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="font-weight:700; color:#17283B;">Comercial Los Andes S.A.C.</div>
+                                    <div style="font-size:11px; color:#5f6c7d;">RUC: 20548796321</div>
+                                </td>
+                                <td><span class="badge-vip">VIP</span></td>
+                                <td>hace 2 días</td>
+                                <td>8 compras/mes</td>
+                                <td style="font-weight: 600; color: #a12d36;">S/ 12,450.00</td>
+                                <td>Luces LED Navideñas x100</td>
+                                <td>
+                                    <button class="btn btn-outline" style="border:none; padding:4px; height:auto; color:#64748B;" onclick="verDetalle()">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="font-weight:700; color:#17283B;">Juan Perez</div>
+                                    <div style="font-size:11px; color:#5f6c7d;">DNI: 45781236</div>
+                                </td>
+                                <td><span class="badge-minorista">Minorista</span></td>
+                                <td>hace 15 días</td>
+                                <td>1 compra/mes</td>
+                                <td style="font-weight: 600; color: #a12d36;">S/ 320.00</td>
+                                <td>Set de Tazas de Cerámica</td>
+                                <td>
+                                    <button class="btn btn-outline" style="border:none; padding:4px; height:auto; color:#64748B;" onclick="verDetalle()">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="font-weight:700; color:#17283B;">Distribuidora El Sol</div>
+                                    <div style="font-size:11px; color:#5f6c7d;">RUC: 20147852369</div>
+                                </td>
+                                <td><span class="badge-mayorista">Mayorista</span></td>
+                                <td>hace 5 días</td>
+                                <td>4 compras/mes</td>
+                                <td style="font-weight: 600; color: #a12d36;">S/ 5,800.50</td>
+                                <td>Termos Acero Inoxidable 1L</td>
+                                <td>
+                                    <button class="btn btn-outline" style="border:none; padding:4px; height:auto; color:#64748B;" onclick="verDetalle()">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="font-weight:700; color:#17283B;">Novedades María</div>
+                                    <div style="font-size:11px; color:#5f6c7d;">RUC: 10457896321</div>
+                                </td>
+                                <td><span class="badge-mayorista">Mayorista</span></td>
+                                <td>hace 8 días</td>
+                                <td>3 compras/mes</td>
+                                <td style="font-weight: 600; color: #a12d36;">S/ 4,120.00</td>
+                                <td>Juguetes Didácticos Madera</td>
+                                <td>
+                                    <button class="btn btn-outline" style="border:none; padding:4px; height:auto; color:#64748B;" onclick="verDetalle()">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="font-weight:700; color:#17283B;">Importaciones VIP</div>
+                                    <div style="font-size:11px; color:#5f6c7d;">RUC: 20963258741</div>
+                                </td>
+                                <td><span class="badge-vip">VIP</span></td>
+                                <td>hace 1 día</td>
+                                <td>12 compras/mes</td>
+                                <td style="font-weight: 600; color: #a12d36;">S/ 18,900.00</td>
+                                <td>Scooters Eléctricos Pro</td>
+                                <td>
+                                    <button class="btn btn-outline" style="border:none; padding:4px; height:auto; color:#64748B;" onclick="verDetalle()">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    
+    <!-- Modal Perfil Analítico Cliente -->
+    <div class="ui-modal-overlay" id="perfilClienteModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center;">
+        <div style="background:#fff; width:600px; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.2); overflow:hidden;">
+            <div style="padding:16px 20px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
+                <h3 style="margin:0; font-size:16px; color:#1e293b;">Perfil de Compras: Comercial Los Andes S.A.C.</h3>
+                <button onclick="document.getElementById('perfilClienteModal').style.display='none'" style="background:none; border:none; cursor:pointer; font-size:18px; color:#64748b;">&times;</button>
+            </div>
+            <div style="padding:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <div>
+                        <div style="font-size:12px; color:#64748B;">RUC: 20548796321</div>
+                        <div style="font-size:12px; color:#64748B;">Registrado desde: 12 Ene 2024</div>
+                    </div>
+                    <span class="badge-vip">VIP</span>
+                </div>
+                
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:24px;">
+                    <div style="border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;">
+                        <div style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase;">Ticket Promedio</div>
+                        <div style="font-size:16px; font-weight:800; color:#1E293B; margin-top:4px;">S/ 1,556.25</div>
+                    </div>
+                    <div style="border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;">
+                        <div style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase;">Frecuencia</div>
+                        <div style="font-size:16px; font-weight:800; color:#1E293B; margin-top:4px;">8 al mes</div>
+                    </div>
+                    <div style="border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center; background:#f8fafc;">
+                        <div style="font-size:11px; color:#64748B; font-weight:600; text-transform:uppercase;">Total Acumulado</div>
+                        <div style="font-size:16px; font-weight:800; color:#a12d36; margin-top:4px;">S/ 12,450.00</div>
+                    </div>
+                </div>
+                
+                <h4 style="margin:0 0 12px 0; font-size:13px; color:#334155;">Productos Favoritos</h4>
+                <div style="background:#f1f5f9; border-radius:8px; padding:12px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+                        <span style="font-weight:600; color:#0F172A;">1. Luces LED Navideñas x100</span>
+                        <span style="color:#64748B;">450 unid.</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+                        <span style="font-weight:600; color:#0F172A;">2. Árboles Sintéticos 1.8m</span>
+                        <span style="color:#64748B;">24 unid.</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px;">
+                        <span style="font-weight:600; color:#0F172A;">3. Guirnaldas Decorativas</span>
+                        <span style="color:#64748B;">120 unid.</span>
+                    </div>
+                </div>
+            </div>
+            <div style="padding:16px 20px; border-top:1px solid #e2e8f0; background:#f8fafc; text-align:right;">
+                <button onclick="document.getElementById('perfilClienteModal').style.display='none'" class="btn btn-outline">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js?v=2026.38"></script>
+    <script src="js/workspace.js?v=2026.10.03.3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof protegerPagina === 'function') protegerPagina();
+        });
+
+        function openModal() {
+            const m = document.getElementById('cuponModal');
+            if(m) m.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const m = document.getElementById('cuponModal');
+            if(m) m.style.display = 'none';
+        }
+
+        function guardarCupon() {
+            if(typeof mostrarToast === 'function') {
+                mostrarToast('Cupón guardado exitosamente', 'success');
+            } else {
+                alert('Cupón guardado');
+            }
+            closeModal();
+        }
+
+        function exportarReporte() {
+            if (typeof mostrarToast === 'function') {
+                mostrarToast('Generando reporte Excel...', 'success');
+            } else {
+                alert('Generando reporte...');
+            }
+        }
+
+        function verDetalle() {
+            const m = document.getElementById('perfilClienteModal');
+            if (m) m.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proveedores &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<style>
+@media(min-width:641px){.providers-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.providers-summary{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Gestión de Compras &amp; Cadena de Suministro</div>
+                    <h1 class="inv-header-title">Directorio de Proveedores &amp; Distribuidores</h1>
+                    <div class="inv-header-desc">Registro oficial de socios comerciales, importadores mayoristas y líneas de crédito empresarial.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="exportarProveedoresExcel()" title="Exportar proveedores a Excel">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                        <span>Excel</span>
+                    </button>
+
+                    <button type="button" class="btn-yellow-hero" onclick="abrirModal()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                        <span>Registrar Proveedor</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Indicadores calculados a partir del directorio actual -->
+            <div class="evohus-stock-grid providers-summary" style="margin-bottom:24px;">
+                <div class="evohus-stock-cell total">
+                    <div class="evohus-stock-cell-icon">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                    </div>
+                    <div class="evohus-stock-cell-num" id="kpiTotalProveedores">0</div>
+                    <div class="evohus-stock-cell-label">Total Proveedores</div>
+                </div>
+
+                <div class="evohus-stock-cell optimal">
+                    <div class="evohus-stock-cell-icon">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="building-2" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" /></svg>
+                    </div>
+                    <div class="evohus-stock-cell-num" id="kpiConRuc" style="color:#2563EB;">0</div>
+                    <div class="evohus-stock-cell-label">Empresas con RUC</div>
+                </div>
+
+                <div class="evohus-stock-cell low">
+                    <div class="evohus-stock-cell-icon">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="contact" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 2v2" /><path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /><path d="M8 2v2" /><circle cx="12" cy="11" r="3" /><rect x="3" y="4" width="18" height="18" rx="2" /></svg>
+                    </div>
+                    <div class="evohus-stock-cell-num" id="kpiConTelefono" style="color:#059669;">0</div>
+                    <div class="evohus-stock-cell-label">Con teléfono registrado</div>
+                </div>
+            </div>
+
+            <!-- TABLA DE PROVEEDORES ERES -->
+            <div class="eres-table-card">
+                <div class="eres-table-card-header" style="flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span style="font-weight:800; font-size:14.5px; color:var(--text-heading);">Directorio de Socios Comerciales</span>
+                        <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Distribuidores mayoristas e importadores autorizados</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                        <div class="eres-search-pill" style="min-width:260px; max-width:340px;">
+                            <input type="text" id="filtroSearchProveedor" placeholder="Buscar por RUC o empresa..." oninput="filtrarProveedoresTabla()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                        </div>
+                        <span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;" id="totalProveedoresBadge">0 empresas</span>
+                    </div>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Razón Social / Proveedor</th>
+                                <th>Número R.U.C.</th>
+                                <th>Contacto Comercial</th>
+                                <th>Teléfono / Celular</th>
+                                <th>Correo Electrónico</th>
+                                <th>Dirección Fiscal</th>
+                                <th style="text-align:right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProveedores">
+                            <tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted);">Cargando proveedores...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL CREAR / EDITAR PROVEEDOR -->
+<div id="modalOverlay" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:500px;">
+        <div class="modal-dialog-header">
+            <div class="modal-dialog-title" id="modalTitulo">Nuevo Proveedor Mayorista</div>
+            <button type="button" onclick="cerrarModal()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <form id="formProveedor">
+                <input type="hidden" id="proveedorId">
+
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Número de R.U.C. (11 dígitos) *</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="ruc" required maxlength="11" placeholder="Ej: 20608945231" style="flex:1; padding:9px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                        <button type="button" class="btn btn-gold" style="padding:0 14px; font-size:12px; white-space:nowrap;" id="btnConsultarSunat" onclick="consultarSunatRuc()">
+                            <span>Consultar RUC</span>
+                        </button>
+                    </div>
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="infoSunatEstado">Consulta automática del padrón oficial.</div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Razón Social / Empresa *</label>
+                    <input type="text" id="razonSocial" required placeholder="Ej: Distribuidora Mayorista S.A.C." style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Asesor de Contacto</label>
+                        <input type="text" id="contacto" placeholder="Ej: Carlos Mendoza" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Teléfono / Celular</label>
+                        <input type="text" id="telefono" placeholder="Ej: 987654321" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Correo Electrónico</label>
+                    <input type="email" id="correo" placeholder="ventas@proveedor.com" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                </div>
+
+                <div style="margin-bottom:18px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Dirección Fiscal / Almacén</label>
+                    <input type="text" id="direccion" placeholder="Ej: Sede Comercial / Almacén Principal" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-gold" style="flex:1;">Guardar Proveedor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let miniChartProv = null;
+let miniChartProvTasa = null;
+
+async function cargarProveedores() {
+    try {
+        const res = await fetch('/api/proveedores');
+        if (!res.ok) throw new Error('Error al consultar proveedores');
+        proveedoresCache = await res.json();
+
+        // Actualizar KPIs
+        const total = proveedoresCache.length;
+        const conRuc = proveedoresCache.filter(p => p.ruc && p.ruc.length === 11).length;
+        const conTel = proveedoresCache.filter(p => p.telefono && p.telefono !== '-').length;
+
+        if (document.getElementById('kpiHeroProvCount')) document.getElementById('kpiHeroProvCount').textContent = total;
+        if (document.getElementById('kpiTotalProveedores')) document.getElementById('kpiTotalProveedores').textContent = total;
+        if (document.getElementById('kpiConRuc')) document.getElementById('kpiConRuc').textContent = conRuc;
+        if (document.getElementById('kpiHeroRucVal')) document.getElementById('kpiHeroRucVal').textContent = `${conRuc} activas`;
+        if (document.getElementById('kpiConTelefono')) document.getElementById('kpiConTelefono').textContent = conTel;
+
+        filtrarProveedoresTabla();
+        renderSparklinesProveedores();
+
+    } catch (e) {
+        console.error(e);
+        mostrarToast('Error al cargar proveedores.', 'error');
+    }
+}
+
+function renderSparklinesProveedores() {
+    if (typeof Chart === 'undefined') return;
+
+    const ctxProv = document.getElementById('chartMiniProv');
+    if (ctxProv) {
+        if (miniChartProv) miniChartProv.destroy();
+        miniChartProv = new Chart(ctxProv, {
+            type: 'line',
+            data: {
+                labels: ['Ene','Feb','Mar','Abr','May','Jun','Jul'],
+                datasets: [{
+                    data: [12, 14, 15, 18, 17, 21, 24],
+                    borderColor: '#2563EB',
+                    backgroundColor: 'rgba(37,99,235,0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+    }
+
+    const ctxTasa = document.getElementById('chartMiniProvTasa');
+    if (ctxTasa) {
+        if (miniChartProvTasa) miniChartProvTasa.destroy();
+        miniChartProvTasa = new Chart(ctxTasa, {
+            type: 'line',
+            data: {
+                labels: ['Ene','Feb','Mar','Abr','May','Jun','Jul'],
+                datasets: [{
+                    data: [96, 97, 95, 99, 98, 100, 100],
+                    borderColor: '#059669',
+                    backgroundColor: 'rgba(5,150,105,0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+    }
+}
+
+function filtrarProveedoresTabla() {
+    const q = (document.getElementById('filtroSearchProveedor')?.value || '').toLowerCase();
+    let lista = proveedoresCache;
+
+    if (q) {
+        lista = lista.filter(p => 
+            (p.razon_social || '').toLowerCase().includes(q) ||
+            (p.ruc || '').includes(q) ||
+            (p.contacto || '').toLowerCase().includes(q) ||
+            (p.correo || '').toLowerCase().includes(q) ||
+            (p.telefono || '').includes(q)
+        );
+    }
+
+    const badgeEl = document.getElementById('totalProveedoresBadge');
+    if (badgeEl) {
+        badgeEl.textContent = `${lista.length} empresas`;
+    }
+
+    const tbody = document.getElementById('tablaProveedores');
+    if (!tbody) return;
+
+    if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted);">No se encontraron proveedores con ese filtro.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = lista.map(p => {
+        const initials = (p.razon_social || 'PR').substring(0, 2).toUpperCase();
+        return `
+        <tr>
+            <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="eres-avatar-initials">${initials}</div>
+                    <div>
+                        <div style="font-weight:800; color:var(--text-heading); font-size:13.5px;">${p.razon_social}</div>
+                        <div style="font-size:11.5px; color:var(--text-muted);">${p.direccion || 'Sin dirección fiscal'}</div>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <span class="sku-tag" style="font-size:11px; border-radius:999px; padding:3px 10px;">${p.ruc ? `RUC ${p.ruc}` : 'Sin RUC'}</span>
+            </td>
+            <td>
+                <span style="font-weight:700; color:var(--text-heading); font-size:12.5px;">${p.contacto || 'Asesor Comercial'}</span>
+            </td>
+            <td>
+                <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-body); font-weight:600;">${p.telefono || '-'}</span>
+            </td>
+            <td>
+                <span style="font-size:12px; color:var(--text-muted);">${p.correo || '-'}</span>
+            </td>
+            <td>
+                <span class="eres-status-badge ok">Activo</span>
+            </td>
+            <td style="text-align:right;">
+                <div style="display:inline-flex; gap:6px;">
+                    <button type="button" class="eres-action-btn edit" onclick="abrirModal(${p.id})" title="Editar Proveedor">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="pencil" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                    </button>
+                    <button type="button" class="eres-action-btn delete" onclick="eliminarProveedor(${p.id})" title="Eliminar Proveedor">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="trash-2" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    `;
+    }).join('');
+}
+
+function abrirModal(id = null) {
+    document.getElementById('modalOverlay').style.display = 'flex';
+    if (id) {
+        document.getElementById('modalTitulo').textContent = 'Editar Proveedor';
+        const p = proveedoresCache.find(it => it.id === id);
+        if (!p) return;
+        document.getElementById('proveedorId').value = p.id;
+        document.getElementById('razonSocial').value = p.razon_social;
+        document.getElementById('ruc').value = p.ruc || '';
+        document.getElementById('contacto').value = p.contacto || '';
+        document.getElementById('telefono').value = p.telefono || '';
+        document.getElementById('correo').value = p.correo || '';
+        document.getElementById('direccion').value = p.direccion || '';
+    } else {
+        document.getElementById('modalTitulo').textContent = 'Registrar Nuevo Proveedor';
+        document.getElementById('formProveedor').reset();
+        document.getElementById('proveedorId').value = '';
+    }
+}
+
+function cerrarModal() {
+    document.getElementById('modalOverlay').style.display = 'none';
+}
+
+async function consultarSunatRuc() {
+    const rucInput = document.getElementById('ruc');
+    const ruc = rucInput.value.trim();
+    const btn = document.getElementById('btnConsultarSunat');
+    const info = document.getElementById('infoSunatEstado');
+
+    if (!ruc || ruc.length !== 11) {
+        mostrarToast('Ingresa un R.U.C. válido de 11 dígitos.', 'warning');
+        rucInput.focus();
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span> Consultando...</span>';
+    info.innerHTML = '<span style="color:#D97706;">Conectando con padrón oficial...</span>';
+
+    try {
+        const res = await fetch(`/api/consultas/ruc/${ruc}`);
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || 'Error en la consulta');
+
+        const contribuyente = data.data;
+        document.getElementById('razonSocial').value = contribuyente.razonSocial || '';
+        if (contribuyente.direccion && !document.getElementById('direccion').value) {
+            document.getElementById('direccion').value = contribuyente.direccion;
+        }
+
+        info.innerHTML = `<span style="color:var(--status-ok); font-weight:600;">RUC: ${contribuyente.estado} · ${contribuyente.condicion} (${data.fuente})</span>`;
+        mostrarToast(`RUC verificado: ${contribuyente.razonSocial}`);
+
+    } catch (err) {
+        info.innerHTML = `<span style="color:var(--status-alert);">${err.message}</span>`;
+        mostrarToast(err.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Consultar RUC</span>';
+    }
+}
+
+document.getElementById('formProveedor').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('proveedorId').value;
+    const payload = {
+        razon_social: document.getElementById('razonSocial').value.trim(),
+        ruc: document.getElementById('ruc').value.trim(),
+        contacto: document.getElementById('contacto').value.trim(),
+        telefono: document.getElementById('telefono').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        direccion: document.getElementById('direccion').value.trim(),
+    };
+
+    const url = id ? `/api/proveedores/${id}` : '/api/proveedores';
+    const method = id ? 'PUT' : 'POST';
+
+    try {
+        const res = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al guardar.');
+
+        cerrarModal();
+        mostrarToast(id ? 'Proveedor actualizado correctamente.' : 'Proveedor registrado con éxito.');
+        cargarProveedores();
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function eliminarProveedor(id) {
+    mostrarConfirmacion({
+        titulo: 'Dar de baja Proveedor',
+        mensaje: '¿Estás seguro de que deseas retirar a este proveedor del directorio?',
+        textoConfirmar: 'Sí, Eliminar',
+        tipo: 'danger',
+        onConfirm: async () => {
+            try {
+                const res = await fetch(`/api/proveedores/${id}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Error al eliminar');
+                mostrarToast('Proveedor eliminado.');
+                cargarProveedores();
+            } catch (err) {
+                mostrarToast(err.message, 'error');
+            }
+        }
+    });
+}
+
+function exportarProveedoresExcel() {
+    if (proveedoresCache.length === 0) {
+        mostrarToast('No hay proveedores para exportar.', 'error');
+        return;
+    }
+    const headers = ['Razón Social / Empresa', 'RUC', 'Contacto Comercial', 'Teléfono / Celular', 'Correo Electrónico', 'Dirección Fiscal'];
+    const filas = proveedoresCache.map(p => [
+        p.razon_social || '-',
+        p.ruc ? `RUC ${p.ruc}` : 'Sin RUC',
+        p.contacto || 'Asesor Comercial',
+        p.telefono || '-',
+        p.correo || '-',
+        p.direccion || '-',
+    ]);
+    exportarTablaExcel({
+        nombreArchivo: 'Directorio_Proveedores_Dtalles_Import',
+        tituloHoja: 'DIRECTORIO OFICIAL DE PROVEEDORES',
+        subtituloHoja: 'D\'Talles Import S.A.C. · Almacén Central · Directorio de Socios Comerciales',
+        headers: headers,
+        filas: filas
+    });
+    mostrarToast('Directorio de proveedores exportado en Excel corporativo.');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarProveedores();
+});
+</script>
+</body>
+</html>
+

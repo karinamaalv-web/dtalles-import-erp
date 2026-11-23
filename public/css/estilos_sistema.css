@@ -1,0 +1,115 @@
+/* ==========================================================
+   Estilos compartidos del sistema (D'Talles Import)
+   Todas las clases empiezan con ui- para no chocar con las existentes.
+   Se carga una sola vez y lo usan todos los submódulos.
+   ========================================================== */
+
+:root {
+  --ui-negro: #000000;
+  --ui-amarillo: #ffe000;
+  --ui-amarillo-claro: #fff6b8;
+  --ui-amarillo-borde: #c9ae00;
+  --ui-verde: #0f8f6c;
+  --ui-rojo: #b3261e;
+  --ui-naranja: #b25e09;
+  --ui-azul: #0f7f9c;
+  --ui-borde: #cfd2d6;
+  --ui-gris: #5b636b;
+  --ui-fila: #f6f6f4;
+  --ui-fondo: #f2f2f0;
+  --ui-radio: 3px;
+}
+
+/* ---------- Estructura de la página ---------- */
+.ui-page { padding: 24px 28px; font-size: 16px; }
+.ui-page *, .ui-page *::before, .ui-page *::after { box-sizing: border-box; }
+.ui-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; }
+.ui-title { font-size: 27px; font-weight: 700; margin: 0; color: #0f172a; line-height: 1.25; }
+.ui-subtitle { color: var(--ui-gris); font-size: 15.5px; margin: 0 0 20px; line-height: 1.45; }
+.ui-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Botones ---------- */
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px;
+          border: 1px solid var(--ui-borde); border-radius: var(--ui-radio); background: #fff; color: inherit;
+          font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.ui-btn:hover { background: #f0f0ee; }
+.ui-btn svg, .ui-btn i { width: 18px; height: 18px; }
+.ui-btn--amarillo { background: var(--ui-amarillo); border-color: var(--ui-amarillo-borde); color: #000; font-weight: 700; }
+.ui-btn--amarillo:hover { background: #f2d400; }
+.ui-btn--verde { background: var(--ui-verde); border-color: #0b7357; color: #fff; font-weight: 600; }
+.ui-btn--verde:hover { background: #0b7357; }
+.ui-btn--rojo { background: var(--ui-rojo); border-color: #8f1e18; color: #fff; font-weight: 600; }
+.ui-btn--rojo:hover { background: #8f1e18; }
+.ui-btn--chico { height: 32px; padding: 0 12px; font-size: 14px; }
+
+/* ---------- Franja de resumen (indicadores) ---------- */
+.ui-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); background: #fff;
+           border: 1px solid var(--ui-borde); border-radius: var(--ui-radio); margin-bottom: 18px; }
+.ui-kpi { padding: 16px 20px; border-right: 1px solid var(--ui-borde); }
+.ui-kpi:last-child { border-right: 0; }
+.ui-kpi span { display: block; color: var(--ui-gris); font-size: 15px; margin-bottom: 5px; font-weight: 500; }
+.ui-kpi strong { font-size: 28px; font-weight: 700; color: #0f172a; line-height: 1.2; }
+.ui-kpi--positivo strong { color: #0f8f6c; }
+
+/* ---------- Filtros y formularios ---------- */
+.ui-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; align-items: end;
+              background: #fff; border: 1px solid var(--ui-borde); border-radius: var(--ui-radio); padding: 16px; margin-bottom: 18px; }
+.ui-field label { display: block; font-size: 14.5px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.ui-field input, .ui-field select, .ui-field textarea {
+  width: 100%; height: 42px; padding: 0 14px; border: 1px solid var(--ui-borde); border-radius: var(--ui-radio);
+  font-size: 15px; background: #fff; color: #111827; }
+.ui-field textarea { height: auto; padding: 10px 14px; }
+.ui-field input:focus, .ui-field select:focus, .ui-field textarea:focus {
+  outline: 2px solid var(--ui-amarillo); border-color: var(--ui-amarillo-borde); }
+.ui-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+/* Campo de búsqueda con icono */
+.ui-campo-buscar { position: relative; }
+.ui-campo-buscar svg, .ui-campo-buscar i { position: absolute; left: 14px; bottom: 12px; width: 18px; height: 18px; color: var(--ui-gris); pointer-events: none; }
+.ui-campo-buscar input { padding-left: 42px; }
+
+/* ---------- Tabla ---------- */
+.ui-table-wrap { background: #fff; border: 1px solid var(--ui-borde); border-radius: var(--ui-radio); overflow-x: auto; }
+.ui-table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 15.5px; }
+.ui-table thead th { position: sticky; top: 0; background: var(--ui-negro); color: #fff; font-weight: 700; text-align: left;
+                     padding: 13px 16px; border-bottom: 3px solid var(--ui-amarillo); white-space: nowrap; font-size: 15px; letter-spacing: 0.2px; }
+.ui-table td { padding: 13px 16px; border-bottom: 1px solid var(--ui-borde); vertical-align: middle; line-height: 1.5; }
+.ui-table tbody tr:nth-child(even) { background: var(--ui-fila); }
+.ui-table tbody tr:hover { background: var(--ui-amarillo-claro); }
+.ui-table tfoot td { background: var(--ui-amarillo-claro); font-weight: 700; border-top: 2px solid var(--ui-amarillo-borde); border-bottom: 0; padding: 13px 16px; font-size: 15.5px; }
+.ui-right { text-align: right; }
+.ui-center { text-align: center; }
+.ui-mono { font-family: Consolas, monospace; font-size: 15px; }
+.ui-positivo { color: #0f8f6c; font-weight: 700; }
+.ui-negativo { color: var(--ui-rojo); font-weight: 700; }
+
+/* Enlaces de acción dentro de la tabla: Ver | Editar | Eliminar */
+.ui-links a { display: inline-flex; align-items: center; gap: 6px; color: #0f7f9c; text-decoration: none; cursor: pointer; font-size: 15px; font-weight: 600; }
+.ui-links a:hover { text-decoration: underline; }
+.ui-links svg, .ui-links i { width: 16px; height: 16px; }
+.ui-links .ui-sep { color: var(--ui-borde); margin: 0 8px; }
+.ui-links a.ui-peligro { color: var(--ui-rojo); }
+
+/* ---------- Estados (etiquetas cuadradas, legibles) ---------- */
+.ui-estado { display: inline-block; padding: 4px 10px; border-radius: 2px; font-size: 13.5px; font-weight: 700; border: 1px solid; }
+.ui-estado--ok { color: var(--ui-verde); border-color: var(--ui-verde); background: #e8f4ee; }
+.ui-estado--pendiente { color: var(--ui-naranja); border-color: var(--ui-naranja); background: #fdf1e2; }
+.ui-estado--error { color: var(--ui-rojo); border-color: var(--ui-rojo); background: #fbe9e7; }
+.ui-estado--info { color: var(--ui-azul); border-color: var(--ui-azul); background: #e8f0fb; }
+
+/* ---------- Pie de tabla y paginación ---------- */
+.ui-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; color: var(--ui-gris); font-size: 14.5px; }
+.ui-pages { display: flex; gap: 8px; }
+.ui-pages .ui-btn { height: 34px; padding: 0 14px; font-size: 14px; }
+.ui-pages .ui-btn--activa { background: var(--ui-negro); color: #fff; border-color: var(--ui-negro); }
+
+/* ---------- Ventana modal sencilla ---------- */
+.ui-modal-fondo { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.ui-modal { background: #fff; width: min(680px, 92vw); border-radius: 4px; overflow: hidden; }
+.ui-modal-cabecera { background: var(--ui-negro); color: #fff; padding: 14px 20px; font-weight: 700; font-size: 17px; border-bottom: 3px solid var(--ui-amarillo); }
+.ui-modal-cuerpo { padding: 20px; font-size: 15px; }
+.ui-modal-pie { padding: 14px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--ui-borde); }
+
+@media (max-width: 800px) {
+  .ui-header { flex-direction: column; align-items: flex-start; }
+}

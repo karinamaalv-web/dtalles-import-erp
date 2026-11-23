@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Diagramas Draw.io · Nueva Plantilla Capítulo 4 y 5</title>
+    <style>
+        :root {
+            --bg: #0b132b;
+            --card-bg: #17283b;
+            --card-border: #334155;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --gold: #eab526;
+            --gold-hover: #ca8a04;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 30px 20px;
+            line-height: 1.5;
+        }
+        .container { max-width: 1300px; margin: 0 auto; }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #17283b, #0f172a);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        header h1 { font-size: 26px; color: var(--gold); margin-bottom: 8px; }
+        header p { font-size: 15px; color: var(--text-muted); margin-bottom: 20px; }
+        .master-box {
+            display: inline-block;
+            background: rgba(234, 181, 38, 0.1);
+            border: 2px dashed var(--gold);
+            border-radius: 10px;
+            padding: 15px 25px;
+            margin-top: 10px;
+        }
+        .btn-master {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--gold);
+            color: #0f172a;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(234, 181, 38, 0.4);
+        }
+        .btn-master:hover { background-color: var(--gold-hover); transform: translateY(-2px); }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border-color: var(--primary);
+        }
+        .card-header {
+            padding: 16px 20px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .card-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .img-preview {
+            width: 100%;
+            height: 180px;
+            background-color: #0f172a;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .img-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .img-preview img:hover { transform: scale(1.05); }
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-secondary {
+            background-color: rgba(255,255,255,0.06);
+            color: var(--text-muted);
+            border: 1px solid #334155;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.12);
+            color: #ffffff;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--card-border);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>PORTAL DE DIAGRAMAS DRAW.IO · NUEVA PLANTILLA CAPÍTULO 4 Y 5</h1>
+        <p>Tesis de Ingeniería de Sistemas: Sistema Web de Gestión Logística e Inventarios · D'Talles Import S.A.C.</p>
+        <div class="master-box">
+            <p style="margin-bottom: 12px; font-weight: 600; color: #fef08a;">Proyecto Maestro Completo con todas las pestañas juntas:</p>
+            <a href="https://app.diagrams.net/#R7X1pc6NGt/CvcY3nrRoXq5aPWEviJ96uJE/uc7%2BoWoBlEkQrgJyZ%2BfVvn%2B4GsTQSkgEtVirlkRA0cPatz7lSe4sfr45rXynSGw7CK7V/pShoubyxHDT30SK48eyQHCK/L7DlvDq2xc5RJKX1TZa%2Byd2JJF2pBv9zI0nS/7Hz0dz2%2BIIP%2BJfjuuhKGeo3Evv13fYDB3t8MflGin4Ify5tdtSy3x3ThqPq4EoyyG/wv9rjj0a%2BOPxhLJld66EFv1ad9tlZaPqbHYTkTtN7PHfIJxNNb58fHvmy8P6/%2BWj59oAt2yVLWD/YArIGK8Ki1k92pN3V2IG5H91XXh8YO7/4rWX%2BIvOVY9lB6sQQYzd0lumDJvY82wxTx5Dv43/Tp71iN33XJQFw7sDYRG7%2B6J%2BOFb7xoy1JWv/wu%2B3M36Jby%2BwXChUf4zCCT8923QSw2eXDgl/ju/ox9hMXECwKrlkSsExdPOeUgdwVf4X%2BnfHbyHgA1PcH5M9vg/Hk7qqnXnXVx%2BjY/dNvcKTTJz/14Mxv8MuXiXF/PxiTj3cPz0%2BjCfkwvjFuejfsHkH4MwJT8K%2BzcJFHvt2%2BhQuXHJTJR/PNca179BOv4CWCEJl/R99ufTsgyH6O3lDOHHpAQEKEUG/JZX7ICUOFA2/Yd35hL0QuP2N9YAy34EcJQ7o97GKfPqEqt5WOegvHyZmJ40P6H72Pj/%2B2E79IQ3KNwa8Y83eF54x5L7R/FOJLzrMcYRIbL%2BzQ/0m%2B8ys1Tkc/01//TdBafPAtQWdtnR9EnMDn8dIpMiGfOaUUEg7gbRpg1zFzpENpQvZtBJiHM5wQeaFdEv1JzCl6HiUDaagMB0LQKx2t194X9ElOiKRTDvBqGvAiuMsCuMvb4V4K6N6UQicP8SxoyWVE1gFkgzdEhToDa4hCOw9SRenpuhCkst6RyIeSIEzTRCEQM9Sr6zkoimhXqwqEvv1PDoADF82wj3xylPy8sn1n4ZDXwldKi0DhByIQsEBRLwj8fIfI%2BSAHch%2BvPIuqaCC5f9%2Bc0B4vkQm//ku0XJrIMwjYIE4imq4SAXKGjLV2no5bAhREmPogCixsCpHAZcXKAs1vJ0CfQUlWjHAK9zCl7S2QnxFZP6e4elqFruNFMsJC/t9P5ConBKAQk0ggeoaDYW/QEaHpVtNVqVsxmtSsmM8zSkeApdYejLJBxouMg6SEp3xBDDw4ZvSplVeRpC/BFY1J%2BliCNyjrCcBzkB8Rwzygcuon%2B8Gx4FtJVvmIjCqhd8sT/zboK/p2CaXXKKFsc%2Bp47wK6V65uh30nWGLPmblJGWV7cL33Tt4T%2BQ6%2BUod56L/hxWwV7K4dBkOpY4gg3zM6hqTtywelMKFlMKHmhZAsYoNOVVyAfWsaCDjhN9uzmcYmZwD005o6oKxxuhzQkrdzgFavji6C/BODd1pHF8D7RJXzNuy0O1tVc7si1SxkChMDciwnyPsCPfjJ8ShnwAm%2BM1uZDmjnW9VryJ5tlFM6neas2Q12EnIXOVwY7gKZ1DDqemfo/qrSARxg8pgmXiw36INg7UekqR2u89Hxem6chIp1sXpQq8ibLn17OSUyIwf8Z/ID8lOW6Cm4ytsA3tG2A1ypE%2BC%2BPReq4JENAXVO7lzzpmk9YYqeLPi73e3gV%2BuOU2xEAD5vM2gbgmQ5cgcOZAeRxyUYAjbIBvTiH85KIMmSlIlLSHo5kVRZ%2BPTV8faJP9ueVRB9Hgw18p%2BQYrtyT%2B5VTLH6dgBWFX7eYC0KoZiIqg2JBe%2BZju2fYzBNO0AwDS19sd2YjqiR0/AsJTaCTFS6DiuyUn%2BJk9bxWpH2wgmnOJ83HJDjTmFA59TB3lIObswIYC6M5RSA%2BkSNmG2IaTCWs0EhELnzLnCr8LttW9g/w%2BBB6wDBA2J/eJaIDQz4wU6KfZxgjKMPHETE8yHho9Uq8713YeBg4L07J2elbwV3Rzq4rJ%2BvHJSPka1YlhblM%2BwLJ1gHic9D8G9FU7d1YMkPAR5TyBcj27SXpoO9s4%2BpNe/BQkzH8eYbg2rkd98O8IYE7%2BlG1TolEKDWh4AorLYBBbmwWoyOTxpXE%2BGoXWuUwp7K%2BaiONbcj2xD74RueE/nkDtZHb9dMIKVBz9aCBTbXvkL2ZuWbtqDekXya22Gmii8PQt92Uei8p%2B/zQZK1p8oewLBQ8BYLhApgEdfMJSGRKKZrChbq4QkjVUKYJgxeNdUUMLRj4JK4UixFGesipqaAoedrOp0q4SN2TncmnmR1V5p4EiUvTcGsdQSSJVXpk5UuB4BJ%2BzgkTCFYsgU4TcGlcwzCJlt7lAZMskSgKbB0c2LnEZ%2BU2EkWtTQFtCjSdmD7LlXOk4ZKMmXTGFSOwupNJ6vSUElkTxoDyjFYv6msUU5HNQuPI7GARdBIB7kbg8hRmMHp8H6GbdYB6MaAoh8D2yQD71m2iYLEjUGkdRyMsw6OZ4MKZuNE0j4GzkmFobMwiUN1jcGkcxwwScQoD2/kyt1jAEq6AjhPKQ07iop0LJRS4CcmCxQbA8pR2LDp0sw0VApLMioACDmy7qBBf040GYkORn1MtnY3UbLdTbRkdxPYceBOeyjAwdSypy8sQ3HpbXIcvU2Cn8F0hn8IYpJBaC8gB/6nPYtKPGirmjgBntvQLME5d4nsX9TrBLk0GyvdLZYYMhWFvU54psqnOEkyGCSMyD1cw3Xm0JQnxEtBzCGbjuoMjWFP2LIhalnCfolwpFTcgqRED5K2aNdVW9uvBYkYxcgMIYRQ1EqAtR2Js4jXyQrbVbAimERfCzG1WriGGQJYYxTdo5ntPuPACVn/pBkOQ7woxOHGLb1d8iyihC/976P9YwqqgLKJ3zzOohKIJMq61eR9AVeiZgLPth%2BANsrmfLf1FPgsaIoTvc2hqXAvI2g8/HlRoR0AFZYAFdbC8WipirA09GyxIUvZ0pVW4/j4yMaNz4OYeI9BDYgR48ZcRQUrCcTIN9RqI6YA2ylpF9c4rncs7dyco6Au6GMATxivpaVTHubCBkFaNVWmBOJKDuLKTWRLs9LFdDutILK2NxQyngEiRIZVzZhQc5hQARPPLvKcVyJAABVL23IsfJ4QbzUOcS0HcS1L%2B0zWwEYCO9iyleAMcCBqh1gzDvL1RnoWBxsqds8B5p3GYd7KwbwFMBcWT38GYa82r3bbORS0syiI%2BhB8BgxozavbTg4DHSZ4oh40vg3hwDOBt6Yc3L7Jl3h1AeA97AUrN%2BRS5xX7C5TodSW5m0NIZ4GL5jVAlIlIOloSYGPwA4j%2B/Olfad7alAXOrZy1dVhIG58n0A%2BgZ%2BW8fysrXOy8OvMVE/XkxaiQkeEu3MWFhYIozXSGyNDqtPWL8tqBIK/tWQbkNOkWsOxu%2BP0y16mUUjJtHUWYmkrjB8qhX1dp8nXdxrAbJ6EOiV1XPfTrqo2%2Brnbo19Uafd3OoV%2B30yzvSgdnXqnJF0aNCas4FXtIYYX0Q7%2Bu3ujrtg79uq1GX7d96NdtN/q6VnPMax0D81ry4V%2B46TdWDv7GjRrPr41hOK5/OCRJv3YP/brdE6lfVrP1y/qUroSn5M%2B0j6GQiH1%2BtOfYdC4FzMc0nFGfvvqAuXy/3ZYLVcQz8mEOHxhO49ATx2v8PcatdE1%2BQo73re8TKoUQed8OoLKI1zP3%2B1%2BjtcmTxctX1H7wA9MUKyhSKjE0Udh3qlXRKBvx0LMcKsm/aAGRQDf/beCF0KMoOpY%2Bn3%2BTRsmKmwee%2BRNjlR1786Mj3/jjGjSdAtXsV/rt8x9Xej9%2BzNS5JracOZ6mh07Rq9%2BRb74h/1qVvoovJWhD0yBRpp26jLBcwXWvNjlhum7KSy%2BzEK3zFpxuE5q0%2BDMNHl8err88E00BD2p/uVJ6Xwza79fCX77moXGl3K5nbEVDnxz4Zl1/ZUvOMHbzN2YXWgQk5H2MHq34iK54xwTA5TcHiELEpcdDyQOlS/kN8epB136F9QPodeXN7%2Bm3fqd0l8%2BEOCo93FEQJxYxmdyqiskIQq0GuGzNWBI8nyI9k/uuTDoysjZOK8lbHl7M/CxH6UVnm%2BRN5pi8yzT3QMNNDxREvG7ZprNA7jUo%2BJ5ScJcloW1nlwvI8jCVN36ewnOmoOsWOHdqlpGJObcijPAL%2BWO47NpMcaSYh4nRAAlNesEDvU2a88%2BXj1VlT0buVsXIjADq52SK3Gfs8w0O9fAvYovvxGJLLlF2uoixBKP1DLcp27iN9hzxAV2OlWbVIp7y7cD2iYh5Rj4aU0UZs9W5M0hL2pNB9KoYRLRLp3r2qJUtCIaJDt2JwJlym3KGKms2Eu8yZQX2Bo%2BTkXFPbcDJ3eCxbxRbgKGPvOCVaHuuOD4JgWfn6okIXBIRuFYVgQsatVdP33QCQo9XZdfoJJGXKWe9LaOm/zuxBfOLaBtv7G3zikIc7qQd8l4UndVhIco/617V5EAhF6FVSIxMYn3xHVKIuYuf1C8SbeoUq4vKog8LwYCJGvwi/M4DAcnd8nXw1V7mUVYPwJwwxOmYGTBfCnhggUPnHZd3qjzgD2uLA7PA3hYvKm9x8SLvPxARXD8e73rKZ2GhrEtSnofaFQYXmmCixNyXOjjHX2V0kVJExj76haFJo%2BlE%2BiIm/U6hqWUTWsBe2WCFiX3fxsV2XJYBbDol6reVg0Zc20X0/1vc1etzeBzl6b%2By4NoqsP0G6P%2BFFTLHsTUCeDTDfLt7HRzBnQrwf107xGW9im20mznbRe%2BZqJyi60Wch92knkKw5Z9qKRfP6b/EAdoQtCbeCt322YN73pr%2Bz2X4Wf0WIZtINaoJX7gT/eZxj65cqeRa0WiQdKMf%2BUYvl/FOZxeTie%2BC3vrr2HozeX5fsL/8xOC4TkakARnHNpuCpHrqkBSXjjUPSO3UASlqj2tumJVVDxj1c%2BXsRY1wrLY0SMuWBrWmqdKBYDpceTSsw/cNX8qCjqQsSCtbFjTKNl9JYZS4mQ4NydGmINL18x%2B/fZNkACf8Bl/USzVQrhpIr6xlEcHj8u953lbkeKDG%2Btier3waSFJ6kIwxTTug2Ip9JnCPUMh2IBLfAJfETunNhT2jY0ja3pNhtTKBna24UIXDSSsKjZJn9F8luQQ7DWO8GKuQvCPxsJLbzZWhkcHM6NbobfJY1z7fd%2B6xJddb2ERs0xaW3HdUJObKAbeC3IQ2D%2BFXPro8JHiDq54mz%2BRvC0Qx2/w%2Bdxjz2zBr1QKvegl%2BtDR%2BoGfS9BYymVy4EVVCsCNOdICJjTi4abhhMnPiFIqJeiYkbnExyYHWDsQaMWQhrSrbaVXkW3b0CklVKUeqCg%2BLpTvb0oYgiYAKaIIyBMrQTCltAUTpRfV%2BVCVD8ejjHVD84PFu0GPSCmIY/IaICq74%2BpConeinpe0vHCbU/jN%2BeozJc8Ge2Vq5%2BEKVu1GlfBCyVMuRpcoQlFFa0viPl4DTx8B4/AYzVsqQZWZiaJwVCmK6JAszcjQ5QTnz%2BOwZsRxRkLhlLyptC9hnVrYGZywcj9BXAFQ1XKCf7POFMHcjzMPIS60cYWoMQUO0gKqUiBh/xwsCvXlKMY9fHo1JSbE591fL1MVUSfOiSz6OG%2B71xu9joTXpJig2biBn/4C%2BEpBAh0P4FZpbMnOeP5U0QTMXRLWk7kGeD2BzfFr6VOukz01egCL2ArgKz7bC7kV1WfRo18tYnSw1DPs%2B7uBM5RRdgu4x%2BAR6OcGhMyzxOpg1p7OZAAgsa8qg/RejnNC4WzfQc4j1HvdGB7FAeN/mZhuXEkRFcU1qrly8PjWgxhkt6LScyPaKq6BTjgYKnPeLMuNseNS2f6scSbYYfmJJ8B251NxPCoUylNgjBJcw421WLsONI9ZkMFKU5BsLJM3QX5jmVH06ZCO%2BH5Q1RKT4jAk58Af6mdBdsnojX%2BhwNzo8jLXfLkeIbYagW/QXJRTm2j0Qly%2BmmxEOV9QI39Hcp93%2B1g6mz9yJPshAaiwhKt9kHt2kVldIPFboijm07CWTfoGT8GBpPUnGUybyEq3trAtp7kaah5GRnXKk2WEImmAqpobcwmLjfuCVjL9WAQ2%2BjVmSsQx9PqyDFmtFHNpUIL7Gd1jH4JZE87qMYKl2jm4J1bILptVDdj5dy3IC07eXKDL/4%2B7GIJQv1v6O1Hkwa18VW/s8MvIdUErzM09jpmh7OKQWG7cjU7F/PPOR9wsFJ2jkt/VjMPK75aRFl4et0qh4iCJBsY6BBFrPdcxy8oJ1DDazWocY7VS9BbGeS9j765gUkyHv2F0t6L1/snMIbpJ6zPFoIoHqMURR510iVxEXHrOxL2i0KyJNchrFz/OKheMpBVEhEskQacRUyRL29ZVMR7HL/fhCFBH4AseThyK7KeAOqAfVoXGoNeOQvq9sN4zsfZGpRRTd33YYxFWfM%2Bza4V5q7VNT6kHcAblc%2BlTm6dPeKtJxTIRRLeZnVRsjvq7F8pd7uKuWvWL%2B6SIhpoE%2B0QL7KTlOYB7FUXsspOLM1lYZ3QUeR2DfIfrKkl8X2tyNNg8jRsvlS2UebL11eGLKxD51DDB55cCOsG%2BsgB6jyP3OXqvpY48QKJV8c2bZOx5yQ2IFzFw7FqmrqAIeqPHumf27SDoXPZZVTQhRllr1TbQWqPZiiWnOANzYi3%2BwI7Wq9VJrteV8eracr50t53vEyYq%2B6d34SdGldN/US2nfwTt%2BmdCbqMQmm/HdeDJ4AJL4c3DLZhEb9/cDsPbuHp6fRpPELOJSkYt1CzGanXdZ1Rn7Osav4b/kRfKXDQIuLT2LKnBCVeQ%2BtAREYuSlGuSTXKnAKCodHBi3utLaWDqYn4qc9W8jUcMRUVG14fYJEqpw65ZcXbmhPvW91zJ22uO6zm0AcU%2BabY5IoW8HRKvYLLhacmvv1UC5Ij67AXe%2BR2G0HsuE8xEuqcAGX1OSbyjV2HNCK2sbcCZc2PD/WREiMiGaDE8Obu63e4yXkIMgxH3z15YFnvHacqTVdeTR7B%2BRhRg4C/KYkZ9DH/fh5/h/7qvVhNvDMYWasFMNqerbuz50qiLUQipVSlKpkquSJV6DswzxnDuurzScuyuNUjcCBZzImZ/i45BYccydyFRhEpOOHP%2B6hTyLK0aZycfqNpOlmZuWu3UxUe4gr2Gn%2BbdXouh/AdnP/BUL9ABQ9ZDZlyEr1DsvQm13j4FS1ZKUymO7QwfxFoJAEr27/u7EOVnX67KyH5BBUSkAdt0ZgmRFPoOwiZrImr8SD8b6g8ROdGAif10zFySzIeLl0s0SIX22JP5N6LyjpJBnlwHMpG73htiv%2BpnL0tJzo6olUa0kifL6t5cgQQnJeMzL/0bxxF1JltDD2mCApmGEOgLopgHA9Aituet8B3Vjn3tb6NVZEhGPXmMvXHKxSUmW8QFyo7QuyHFRG5zkao/o3U4X%2BDG%2BmTtuLJGJYeGuyxWWxJ3HtMguVVR63gL2QOSrlyRfPdqZkY7PrOM3u1JtNhDkeAuiW5NRGgjMUHp4CWz/mzG3RX1ekktmq5VRvJ8HVpkxnR4HGoO1WbNpUSgzCxLCllU2Y5%2BX19Cvbw7z025VnyqDs5azWvsghNoqSaitKJO4WBKdKJa1WyuMxSSbTyfGFWDJCitOb5lKMDF1vXjweHZRiXK2jF9SNy%2BXe2u%2BzBvUhrGoJmzv5U84dHz7lc2mO2fJWi/BFtKsLe%2Bx4Zog/y2GfDEI99xyLRjDkImJJbdbJ0IazWxcB6ApZwE0pVmgqWcBNLVZoGlnATStWaDpZwE0vVmgtc4CaK0T6bzRyqbqOtM%2BOwtNb1FgTy172keQshuM%2Bpf03PGk58Lp0vYDwgjBx5rgcS9yYw%2B89Z1KOQFxe7u4793dI5j7xsvkaXr3KIinWJ7D602NUe93Y3Qti3rRsc54QfpMYe9HtITJ1pCm2X5uukdkdKqwDWWyx178pMIeexZxFmhYNPtawmV9m7jH06iD%2BOTuYTCeGA/PFXfG27eyIdEZr1iA1twAJe7LUUf7%2BnCanlZfJyut71QTK617DkdsO01dKmaqTLvJzcRdng0SbSZjxhK2mSxsMflue5aoDXKyDfjk7vG/5N2uZcF5K6I7FhhG9Tre1Fmmn6UleuaoB8T0ryBi38ngfyeflRnLc2O7Km6cOSFicc66uTG6Ewwpcd6j4FL9nMmlwGbOjE5KjlCK2U2onxaY1uOlzhRqHCTSTWJFZkNKJFK6jBGy5zjLKfadue2V4C42G%2BANsHtRdvRrq3FtZ7p06FwD2m59p5p4CnroTy1swqaTMNFNX6DnyCl%2B7tyN5h63N6f5zuMxz%2BxgUaq1WJRidUrBwoG/CShFWvRzsmKrVaeqK%2BLGwLaaYEV6mykbclQjQ/IJM%2Bw%2BpXlMeL6YD3aZnrQn91g2IaEQCcSEUJkm9LrtQXkKOHMbNfsnZztVObS/F8%2BZbEIHJu5VE9OJLMSO2JoLTN9ZFjHCJ6W/0gTYrYz%2BUjt3a6fA1N1qFfwlTJ6EuOQWymZhGZ0kdIP0Yh8jNX%2Bsb0wGRScm9tBtOpkOX7Z/TS3g5OLHDVazxEiz/qB392DcF4802%2BXc7Oiz3V3MT8rgarushqmMw4nfzLi8fvbmLnpCqDQRwljfbTP7JuOR2SlpYn5PjSsTnsK6DkxXnsNmuqXZp2iS8xbO/KS8Eae2tvKGWqHTw0emNqH9EreqnysyQ2TFBM5cpNTU2DI%2BkvCCYicpff7F/y8xxUyrkxXEOdx1i%2BDak7jrWx3aBOQcQDselyHn8qZfUkFFftc2bgzCshqE6Z2y6obuTdlgKNIx5wvHcxZ4j1jBJYm8bSShXJKb4wFsH%2Bbmd95JpG5Wju5zJImqVKB5S4bKDjGh0iWab/RjRHZaEZ9RJ%2B5C9FyD6Y2rMPB03lmLpqY8HX67%2Bsmf3ujE/Rvpc/k3WY5oKYfwb%2BJZgDUndagNscR%2BbOw3wBT8VhWzxWpG96NvCyewN2adw0uGzdglUOAE%2B3pCx8KfOwKQHUrbvNezwO/rQXB180jiZtO4Ry1upP6uFOHvam2lb8Bms2%2B%2BIpsyHbDO6TRlOqbNdb4Ii4lC2BZdpn51u0ZbYK%2B0l/WpDbrcxGi58fI784fZQE6KdV2kusvkHRfrLUkgDjLsxt4tQ1XCANw9PxVdsUstEmWg6S7ZInYF8bRQocLLaUoYmzBd2p6VcOi2XrVTFi2fw/qsWre0XdqpLNiI5o0EGuE204jBa2buZMBvtZ1ZGVOgWVydt1Ub5SIWG2uBPB9PaYOZfInFhlT1enFgGlB6HzcTWNvYKSt7FAi9T8p2rVqLjQpGjNuufAozxgX7HLO7zJIbHdPbZhqa1m67ysmCMr3LKA3K5J6HxkCpniwoE0WzaTimEsuNAVI7WUBmEvFpYMZRrMYAqZ8sILMlpWlIpvK8jUGzdbpaJ50XTwMzEz5qDJztkwVnMjGZhmUqe9MYJDuny%2Ba5yt08POO6v8bg2T1deEbBpoy8jFzVxkAoGHAj3dzIp83dHLon0Iekne1D0p32XqY930b%2B9IX7uwbsCr/0IDmiEQHtafAzH1ESDB5MdsX%2BSZsDBmF25hJhEzSjk2HZROHr0a3R2yVSAYECh8DR4LGGEC8FPfWzsYvO0Bj2hLGLqLN/vk9/BYGJEk0v2i3RwDmtoj6R7SmK%2BCmFPcplTjxXi9iQ6g8Uj4dzC/GxWriGCd1O14i4RzPbfcaBE9JoWH%2BGQ2gEXYSpjX0Su4RYRAKV/rfvaMAtsaPt24Q0vZpdQoU4MldSPnbUe5GioQhUQkL/zJUNPYxjbL1EQ3v4ALMEc%2BVVmusS2WZX2L3yY1hZi5UNVR7bs2SiGRbtKnHjeGYeN99pQhVQ0n%2B8iwZLjAaPdAxJjJ6frAs/5m1X2Pko9neaQU5VyND0/QoKdL0qSUYwkQ8L9mjFx4zC9sVzzERL4hgPPbb/nimlfpyPOwMkyAfBQj6i%2BDu05qM46NFmQFGX3WhuRYyK5PwKNsI9jPpO46/ngJHD8EU%2BNGkEROlSjIzokBkwsxgHxLh4QKEPLiwzzJ55RyTy8T/jp8dzwIV6EFzko5u8CTvFBp0ShLnKiFGR7fwuHPx3BjqjToQU4sSGSsI8%2BDzLAD%2BOfPNwdmj1nv1CU9Z2ql3o2sZrqMcqeW1HOHqrMOtPSNddWVvy/h9r2loqaJIZsRYfL4GTpKuaQczaxM7gJbLvGsSLcsFLKbwoDeNFveClFF7UhvGiXfBSCi9aw3jRL3gphRf9RMLznWx4Xpamxrpn5iVQf%2BSB%2Bs50SSeKFgcSh/cv/3miBZF0GuDk7vtd3%2BjTGb7PxoiGGkcDYwSxlPGLMbp7WocWn%2B6N26eR0X8a5YPD/zoLF2VtaPPNca179BOv4AWCEJl/R99ufTsgiH6O3k7OHHpAQD4SZWPkh5woVDjwhonPij1aId1PHxjDLXab31tc0xjP760h5Lw9KSDLorhmq6I9zIRQAF3ytqyAFGcDpGsiZ2CqJ8TW/rRnX0vSQBJ9ir5LTWlXM9Tbzt7B5TUrFPdISWNBMB%2B5VS8OKHAEKrTQz4%2BSMAyqIYLi/SxECbvr%2BkCY6dI7EvlQHoIxjRSCUG5tnYiqCWCoVQZCJKBh07TZqDsYmJxKUmZyj6k4/RLkDzEuyMcvPM2SPP9LQxPBdgzBlEFSJsEli7YkSKIYTHVYyju8d96cABxFCZQeVeAsSt9jY2UzwUozPSGZDshcLLEoV3mqmFGk5jGTd3kH3vt6lOUr9hcrl%2BcYf5/QgdHPT%2BNJAjFswu4QLR3yN138fA446TSOkxCjIJzavp8vuVjZoJupBUzOoXzyF9v2EaPjS5zswnF28iei3saca/aqZdlAGSgi7Nx25Z7cqxM76qGwg/Pb/nuO7VPcLLAFQomKMZt2CqZO4Qym96ZUziKHTqq3KPd1fzgVD1Dv9wgXtRsyDDolxk3WiydiqoqwVMK6IlcepW2l1WdcbXQTRDl3oouxy52EwQ%2BwnWgtVyT%2BbwihhnZw81dQmaNQWMDVgKPQPbSnMCuqQKEd0GAaM8j7mevMUYj54KGkpCHGU7ByQ5pZXC3duEqClq08/Bz/z/0xK2zlyBW2ZQu20veUq9vh4IfDZsFHyGDQp3ujh3mQv%2BHFbBXsA26pY9RQoVUG/HLGjVYF4xVkEfw71XFHXkKxwAXcEQVviToUidWfQNnJ1wyPEG8C/bOyKZMst9RCnCpz1KqHNyqRvJ8Bcycjk4cXxUWiKDWYfEsVxOnFndr6VnWi1atOBAWNd4/jwWjCtpk/pYZB8vhvYqRdkmsir6JwzNbxco66GUvHwDn2B3em7FnGkgpNptJZUcStoSRjZ7/h51VAAMni11eafX31UK%2BviF9fbfb1tUO9vip8/VnDxK8f6PVnYuLnhm5z75/f2jxmdgBvLeT71APVpO7HAJXJCvZ7SouoOYGiiX/ZG7Sxs5CBbSrq1xyE87udH6M%2BMqwgFQYsVwrcOFSyLYhSIXBnDUvtzqH4Viy1zYbFVrfOOp6PU4kpb%2BBA/HezsIrKXBqnlXQgOwOLdfT0BMqWurmyJXk6tqFRmOmgS9HSkRctdQt2qLKjVBVlylJKbxXetQgo6/J/0M%2BUd9ncKCoCatVYO9GdrpwczMkh1mvOC23/Ff3KFEycB%2BCV7Z2R4zar9UDeDP18lR49SKHPZVXA0yyufTY0r8uHBv0sH6qfsdgwBT2LE49t/90hqvJMoN7WDi1qrFkO6uQQhXgU8r222Aj6qQNVPeHXcwF%2Bt4Sc79Sbxu1OXblEIjxhdfINcUU2eX7rXHEYfU/7NGEVfMAC5Zc%2BY8cLEykrrWA4XrQEM4b5VRlwx4%2BxA/m7yumBn1kHlcNebekNw149PdhH9kHl0Ne7TUNfOz3oz8xaYN9RmpY6%2BunBnhkK1Ut8Sa8N%2BIXwXwjaQTObx2HFzz5New/jEttry3MKSqHpQeis8bXqVnXRNpeyKKtdG8tyBjWMRHKo2apacgtVzWCLvFpXGIJZibSoLFq6at%2BWQPNVu392iM7hp7UnorNaLLdQ5YjO2xAqQ/R4cD/oTdjZijQcPT2kSiWkP38fjAYJTEv0aklU/XXq6M1iRdmXj3PCWqmdkfNWisbwe6XfxqiznGCJPQdGY9Df3pHJkpGYDmw47p3LcjN6VamKp5XaeTpvHekMr1AyOP7pmddMElOhLEtfz55h1X0ZNmvZqrXza74uoBXzq2%2BH2Kf7%2BCj%2BfmcFoLZn%2Bs4yRBb6tMyaQ1NVvKrWzqv5KoV2NBSndNmidH1zc3P%2BXKxVpna12tk43yC%2BI0aruLRUuv4C3Qp6d0%2BPXz4BYluVIbZ2fs13qu8yxPItpAr0SqFdbUPbYk4R/pudEforrnOjwVdyZz9v6AxEdpYG9Kp8Y7123hZ02ieHKEIXmDZDnEABygD2OV5/zdT8832T/gR2TV5//ZzIz%2BFsbwGQibDoVfJ/taU8EdUkankUGBFwB519kT8d0yYNl/qdI6rfkaWy4wGMVUjWpQPA10MB6MwAxHsz95wZMeASUwSun/40xs%2BX8QB1jQcgyFsFti/Y4ZtoJB9v%2BBnFLQQu8wEanA9AkGSuJEXY10uJCraofKT8FKy5K8Yc3ej7TNQRgo4eiDVxOv4RAWvZcswzAshTbhkSQCxdi1ajuqm%2BQ9e/Z3anrvdjH2Ev9BLIOPSMAIaJPKd8t33nlYgawMXdM%2B3s5L06fMpxcjtjH2K8IKlo/6cN8u4UsSEfBh1qwe5snyv9gffORFePmwzOPDnj5Il6jC1ADgu3zx22WXhJ9/6MH%2BD3M8DOgZhF2yS2kgiRlGGyz9D1d2dORRr5RQep5XgrgpfzkFvqYXCxeXJASrPHdnNm2Ex6r7w0xAQQgX0eyuQAwwPIYzY3PSBljKc25CQswIZ2JsGLf8L5AUlnNoubtQ2exU3DIwQobpQLbsripnG%2BUS%2B4KYsbtWncaBfclMWN1jRu9AtuyuLmVEYKyHIuoK%2BmZgpcIvvHG9mXi%2BcJKKJ5Ai%2BTwePkrmf07sAD6aqPdG4A/O0/3d7DKUOjN4EBAtJ/2U%2BT0dN9dPnwZTD6P7oJb/QyMS5DBk59yAAhH/GUgezU2kf0bs95M1FRWPrIWrwl2OJYZwuQRzzu4QJJ2ijdAVdrdroAeUbBeIF143ozOVWW14qmEy6p7uk0BXqP51Grg2NrilcKJZ2CvRpNNVsFnCibW9Zn916gFXkyZeieGeS7zUPe9v3pzMX/5Kf/sqouLaryghEcAdA8nL2yaf4k5oxobAPMYLbjMD6EkBcshHyc3en3QVLjvYjJQ%2BJwKerssR4dwNvT03A%2B9ZcixKxitezEMo4lX6joggyMlcrAVIimW2PQGvY3uln1oekQvT35c27rrW5Q4ZWqjWMJL%2Bka5NoJ9VkvZTV1D242iTqt8%2BRxLM%2BARZAXOt9m/oqKMKLnzaTyv85EIeieL50yFlRA0ezlK3KhtZ4Accekk5Rj10mWLSi8YM3XbyNkrUfVmDSxfwqt10vBP9t7XYkqRpvqvQ4MIxJhi6W/smdobRdDOCVR6JKZ6rTu0041zSzRGdxC4bFOE9qHRdR28ywyU4vb46%2BLK9KqPTV6y06a17HX8/vk4X5zFcbJYumABkEeV8%2B2H8AUCV5rIWqRn6oMOP3gyaEb5JNnFCgV2K0CoE1VYfj2PzfkCISub2L7%2BWAN8isb8ZQkxqPokF/kkcI80qOc8FQKgrJ%2B8BFPAMTDDBlIxyjTKS652TEDAATlUEAQDhqI41wNQkA9GAQUMQRmTdOAdigIzApoIPJuGoSBvrnl/u06oncSDfdTLmIWvMmAZoMgbhX23Ifgj%2BNR88JAJ9J1fyOEZ00LsfbBWLhIiKkNQ6BTYdHLB8ChisGxDk83CJJuxc0BKmCZZJg%2BC6PGZf6BZhAk/KycZGaG/SkUOCm5AictMX3gUt50vOVNinjvKz3I1XFiF%2Bxl6kAV0kYRJSdpbv7ljpeUxUUT4mKJy9SBfSEvHDsAacRePHoA8o2XsQM1wP4Td8AvM36gUy/0F8jJUz4cjCT9I1HE/DtBBGQzzmcAQfvgAwgIBk5vAkHCPDj1CQQAf%2BUU4X8WMwgA%2BuoJQv9cphAA/LUThH9NvfA7auOyRz9B6EcmQw09k1tNzyKA19k6jCDZo%2BY62Zn%2BMnfgqOYOADJLDx5IF79Dn80cZi%2BjBo5n1ADgdvusgf93GTVQ0aiBrC5U6mfdTaMG1q3LedUQjisnKatO31L9wj5tI/Ms1vSqhg7otaO/cOqATbtg9SjzXlM5Tdsu0d%2B%2BaB2lK0tfmNReulB87rpIeUVEeH%2BCwQTS3p2vM6aWWrutWzyaIG59LTFF7Nv/rBzbtwGLmc7XTIQ/oMBEPro0v46Qp1dkoKn1s3nhwALe%2B/oZwV5yFz1NnnPNrwPsOqZDninRfu3SAzuzQ%2BijPbBzC1VPA4XTDWKPi4p4IIFIwJ%2B/l6VpFTFxbqHqEVg4xaDAy3qPuox%2BA5nOvS2qxT%2BBi6V1KjLCcgtVj9gNswmyWjo/lsK3LYelgKhpBrUiRM7OMPKtG0DZl4vCjsrZ1aqmVaj1k4QgPsYDZBThztzxjX6E6MFftrmCvYQXvcwx1K5qNkX7eGdTqLlKL31K1lq5eBqXqlyqu46lukudzubb8w5bk/mxpk1zJ888NNOnSRJud6usPkKdEpulxEaqj2xNkwdKNzFHI/GLqmqyrucmbMg3OtuxZdFMT0VNsdRMQCDeHZ3acSXatKZUB20Xz3EO2v0vE%2BP%2BfjCGDvUPz08w/Wzf%2BpN4U3p2D0CEg9w0FPjOhI0s3HPbMzqGpJXf/LamqOK9b1I2NNPw7kF1GqzyRVlj2Gq7HpDBNqHfee/k5XhzFHiHITLDlZ%2BcYxPv%2BYx73/SwD31u%2BCgB2q47v2mGgDGDS8SHoZjQHscXTElZOJZFzYgMdtMbczk25UpxlmEeUbsHUSWRWiHrzASFRL0o4zFwCWv4HCeOuQu4Xfs1FFRsRd1QkjBV9t/8XALGZWY2iPiiQvnkeMs8kJG1IBaOJvEiRVajeGPiRaVqItUQsVRbGq2t661uHpMBuaXjze/pt74s1YokQd8NVaqzpJFyQkHzIOieASwgozOgf9Hu/wboX1AtN1CuiHAzjubDhe3iuVsNst0s9PItIR/venfGiKbox%2BvWtxXiZ2Dc6nQXbDYQUNQ/NsmvakMWXXaGiqhvhxA7eoWc%2B5q3rK%2BG0lV3eEVc7a7C9tjaPxItPEzn1Yex4NkeRdTQozNveJcc1ukmKq%2BIDb5nH4f23LF4rp61%2Bnhd2f4v2vPDX4UoHmQIOyzG38df97EDM6hvaW2tc5tBdbXsVpQySSJUqYzdKg7WaLlgTSsK1kTJN7Y5D0/jsN4lgHNMARytogDOrawqt4cN4IgbbbeqUkvaNCBkNUO%2BaH4CnZVAXNkW7UUoCDO0%2BGyFYXxSdOzNj49wGapedYDtEhzD1xecabSyrjNr9z3%2B4yUovu6WSennlRfGXZO/wxIs77bphh2NivfQ%2BUVsEILeDXdRiPCHk1ew8nqYXA/P6KytosvkK0NP7wvddBMVLlCkPwicCHEpEjETQKVsendDvhoMr4gb3xnuMs7r41uTCg29ODy32dDTC%2Be58hMn8IWd1wjPKZWxXDHXkRcUMd3YJlTLNhDbYA/AZQ%2Bsn%2B7ItrBHjY3r//g3lAIDiFNILaX1leszyDv24s9Rs3y2PROccD6SEuiV9fFzhRcOghDatER9RQhl0K4tUkRsQ5ETUZ6QkrHE/QjJZ3iJCGTE0aTUNMe3xNbnbt09/rTp30vxVLW0lJ48ESkNAm/01H/pTUDsSQM6TcOYgDToyPdPvz1tEt0J4cKPAEgB2ZFN0vpnBer8Vl9/pIZHhLD1wcj9SBzK3Cw6QF6tpymdjJAXPR85xh6o6LG/IxdmbsQkPGbKQwEh39MV6UaS6klQlB7ekSPo2FSvglq7JTrti3bqd6smV2U7uX4fPE6MMZ3jch/Nae30AWvXRGV/bYxOefe%2B7XTKiQmchF6nK90Aj3%2BAVjWg%2BImPvACZkeURN360UHDOhKp3joVQ1e2E2htR0uz275hMfaaziHpPtyMI3zREpcNOW27L5alUJdTVUyQm8T5ApdRydR3AfRBHO95hy9cCDuJkGSpfUWpb50y7nfZR0G7IBpFvI17jfjCaUGuOUXEfRm3xgsSEncBouj%2B4NfhkLhDJ48lT7w8wQ9mVj3cP8Nv1w2AMl48G/afHvvG1pC/Ij/DHTgAromgaNNCLKTzMrwXbWiIUry%2BkvkZumfRYamJpJJ4bFvrA0n07MH1nmUzsVrRyD4X2POHL7b4up/zcyuMQm3/TqSvhCnyB6ld%2BYE/t3VS5OPdPNq0IB/0SxGNFR54H998kSU5eb20423ZX5huQ8Dh0QhMeX9NNCCP%2B5swRnU6zyzrB1tN3gA5EJ1aeVeWSsl79muvY%2Bq2WlkxPG2%2BzM2Ynxv99kzSlJEYmiAbfGd3Kcza8g3pORtdfsK/GAvsllxvZc%2BKNVIrfGnBBvf5TxW/P%2BM83WeqUREgP/QUoHGN/yQcV9bCPfq2TOiP8Fy651mCxRP%2BsquXeTg3YrZF7hxB3VCRmMeyKVTjILIGWeObugQ3Gj8UrpXrceVG5W0fY6l09hmSank2mae3pLfJ9FEyffZv4E%2BH0GQfw7yWFdjwpNPMN%2BaEoidZ7eng2Rqkxvc%2BjwWRAdzX9l29wYt%2B%2Bwbd74/FumJnrS0f2Er%2BjNxhTt%2BPaGN6NHlKnyPsMJaPzd3NSQDVEBa11D9ZNcEWViT99e4I8YuIyHiQBpzslenC7Bynf0CJJGreIylwR9xqkpU0sIzaRkWCIbWQjX6jdIy19DGWtQZSRWyA%2BQMh0Ef0XwAITBle0MNZCN2JfshJy2CD8bzvKcFOdTCn0J/lmOxVkmhEIapLi9pMpwd7ajwgEFDBDPuB/KtjC1Llp69QVr1AnFwG5fHtDua8N%2Bp1Ntc3liliSlL8zuyptEb8KMJXr57M/ptyZW4Cpx5Vnon3LgrKVX3tTfhaie9cFCQGpVhY1iyg%2Bn5vQWzfKheKjFTIbMjulEVU5xQtqlVHggE15QoSfhecBKT%2Bf7FD0Gx52vVD%2BusVH7G/pJYX99mrUXUk/jyoP00FyJ0L1WVgegOr5g%2BIg3M/I/Zfu5ToHCzeeh9Sghau3j8PEJegX2bgKTd9XK/eKwFxe7nW78q18W5Xcw3FkZTcjV5VKyr12tWJPjKojk3s4Ha46VjsXYNmQoXuyZH8slq4YV9zUDRx7Ecdpjp/8j8XaBZgKmqLKF/rfYO9KZYMbneoZQBXsqj8pym/U4t0rWcPPI%2BRL4DL4/w%3D%3D" target="_blank" class="btn-master">
+                🌟 ABRIR PROYECTO MAESTRO EN DRAW.IO (TODAS LAS PESTAÑAS)
+            </a>
+        </div>
+    </header>
+
+    <div class="grid">
+        
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 3: Diagrama de Gestión de Logística (BPMN 2.0)</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/grafico_3_bpmn_gestion_logistica.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/grafico_3_bpmn_gestion_logistica.png" alt="Gráfico 3: Diagrama de Gestión de Logística (BPMN 2.0)" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R5Vxbb%2Bo4EP41aHcfDsoVwiPQ0D1Se1qVSivtS%2BQmbrBOErNOoO359TvOBeLEELaFENiqasPYzuWbbz6PJxY9fRq%2Bv5IA9zRlQeOkp9/0NA0tl32PIJ%2BhMO5HOAETtIfUI68Ee1kfTdEG31Tlmzp6VpSePs7/9BVF%2BTvrj3wc5Se8p79IEKCeNjP7Sta6xiwmNMpPpvaVoiH5WOLM6uE1cTG36nZPn%2BZ3BF1Ifg%2B3rDfVe2P1lbjU0eH6zk3WBzkedm5xnBDeYaJH/PMd9dPuN2B2kfP75PH%2Bh6P1lT%2By60YoxPXTQgM/MfwrTg2HHoerfPrCJl4CDOlF4H9xmfRBwvdbhpaLe%2BrhgI98zy6rGvw%2B%2BK14H5llODIyg8%2BKR1a3hjn5ld%2BwmkPnr4iHY6FjQmmQkKVodGkUYTcRbIgx%2BiZ2e6WBeNUluLRmmLsoqFv/Il6yyK0DRdk2/ImJvygurRYtISp654Z4gTz6VjKlyDFKkwLDKQ6CEheycbMdrZs7YxtOlgYoY9mYJUDnBODRjK8oWOWPefN9fPs0vk9JYXMm2PPn79zvI/1HYbt7uOUW6waaprznN97y2/P47s6ew%2BH3%2B8eHp2c4mPfH/Wk/f%2Bjko4AyfiNhgCL4NFkkYQBGFQ7dBQm8O/RBV/wh4gS5P4tPE4ZjIMRj8YRqxXSPOM0gSCcwjCU5eXRuWFBGftEoQUHeY2uY80vkVpCJYEoDytI71NWhZukTboeeJfss/Umvw%2BhPXGpRZjBmnI%2BY58/K73OjCAl%2B3%2BkvNWeBwtHkv2kgYRrihH3A53ykkRPoQ/z4VuLjxrgocXFo5kaUB4G/ObVAEzjOmbKTONxvTkwD4taok3JCZZhrw5z3IAmKEnyg%2B8ue08y6S2xlps1sKfSaZUyHn4W%2BHAmFgtWA10XgZbirEtzVZtwPAj1yUnTqiFehhWGghxxZ0Jh0qslgTVCC65Bq2tQ0pZCqpqXAwYEQipzYCWKFvaZZQ1HGXeNYEDL8Tw1AO0AvlCEGVmheYUZCAo8FM%2BMAUHhHgEA694GEQxvMBXENckZXkZcmDpxybwuS4PkSubz1DWZCkeQVB%2ByRk4LTx3SAWqGxMazzeCBxQeGpL7rAo67UCblWrLw809hAX3FJVUZyhkc05XYD8i%2Bg9X7qq4dVEpCo0AgPsZ8PMIokHBRI1CTSM7NnU9uSuWlimLoyOrKb9KrM1wPFknhp8IlA2aPxsuSgrPDSnPAoSn9AVLSm9BsFb1HrAfAa8k%2BwXIhTnfrIGojHPx0YKl/RqAPm3cPJ34S%2BZjYrlHlChcKuQ6K1hPdabzK7IfGSRuQlKGsU5usjGAPPiRihPX1WR39Bw5dV/N9nB3umWGMZ8tOxNVaMz8bBQZ4wKp7Q6yKkysLAOlYUUOY5sSQSbnGEsxkbenD0xZk6TkPjciNgoDZHgHHaOXoX8g8Z3uIcvQPvC52cm7wztBqn5uGRpmZpULiUO8cjcX0tMOVNJEojg3dg5GXlbms4reSzrUaKZbWXze7Jk1AQ1nwxDkLkponRKLrC5a%2BunGEBDLfp0nC5Zz6It%2BsIke18HEPdXbnlFNo9F%2BtnzYoiZ8nw0gHNqIH/CA2ICZnoJSyVmwC3jGbAtVMCzrAvnYKfsM%2BlPaN7PvOKXC%2BlohcL/2jUDL9%2B6jrFXgfQ606DmhykqsVy4Ex5ENwueIiHQbWgt2m4KkFSFaVSl1DMwyTpaOXTVxJ9pv6MI29H9dmeGfAjZexInarTIzPWbAbwWOXnPdmiFMVSVW0GGXzkEsyusZhmnKGYhpZMnjeKFTXoRl8E2YgrVelTZJFHXS/l1OpuFolDkji0/t7QBjvZWdC5dNgH2tmTGQnm0lrODqgvNIlpckyLtZw9EwLozlqyrKJrjD3KrrB4MDhD8QDyj8iThcGYN%2BCy7NNSYHS%2BcFCQ50viY5xU86O1tHBgR2tycVl6I9yWcnat91cE1Wtkq%2BwtLaq/YQ9JvC0SX4fwN7ppNDiz8vMCjyuNiyfs4qVLaHT1NbX2V7C8pkMif29RDdoZjumeF7yXW1WzDnCAfjoHFGW1PS6oldU27vif1tVkPhqetEqBHbVe1fF8XOSGlCUL6oM%2BBfbWOtkGgSJCn52Ln2D/3lf%2B9mbFXCzZ7whHPk4qu/jqEDIcoISsxet8kbLY0T4BhofixUYQjoDFZs9cGYnSZrq2sNDPTwxhC6FIjHzXVFtgGF2Iks1OMYEZ201MbYFh1vd0kmPiI1%2Bc/mfylHd3ieQpbXlpC7NBB5RF2OlTVZczYDLshsLshKW6AactXKwuiE1175EITHmLQFuwjGqy84NelOyUN7W0BVpRaTtzfids5xFRKb%2ByaQ2VTmS94ssqEZXS25PWQOlC9iu8NarNUe3i0ZEMWIaGWORuDZFOpMFieb8SNtsCdGugmF0Im3LhvRo2RZG4NUQG3QicbXG8WlRwWyfJsAuRI5Shq5hsSnWtYWJ1A5NSjfL8Sa466gIo4g7gOlNaXihqSleYsmOdWN6g2Boonchhxa2ZIio7t2QcARCwbL9BI20ufRFJYSy%2BZmXbKf1%2BGN3%2BFw%3D%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/grafico_3_bpmn_gestion_logistica.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/03_Grafico_3_Diagrama_Gestion_Logistica_BPMN.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 4: Diagrama General de Casos de Uso (12 CU)</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/02_Diagrama_Casos_de_Uso_General.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/02_Diagrama_Casos_de_Uso_General.png" alt="Gráfico 4: Diagrama General de Casos de Uso (12 CU)" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R5ZpRb6M4EIB/TXS7D0UYCCGPKW16K%2B1Kq8uuVroX5GKHWGcwZ5w23V9/YzCEBHp7p72aU1JVLYzNmJlvbI9tZn6cH7aM05nn7kSlZv7dzPNwWTqE4UzivHIKqkAE5bkgbMsoaep4rhfeIPcGLb%2B47sxfmT%2BO67q/N/VxRguj8JP4zjjHM289d9ym9InKionCKEOO2xaol5I2UkKfWEq11L%2Bf%2BbF5I6jCzDs8yFnsz1Zoy1KRBNB%2BctfUwckDLajEPCE0iXElKn3xtRLJO%2BQl8df3TVMFzulQExRoXfCv1QaXRh9cEe2rWmd7A3rhL2jWBY3u%2BoXzw4PE5e6TILR%2B8NC0hQLduK5MXhrJYhk0gky2pqGjYMO%2Bm7dExkXZnhFanVRUQnDFylNhKoqCpupEhqUUz6fVtoKftloCuoFgk2I%2BlH5jRO2MNHTdY8GvlGW7tmnUluS4rW0E1Q4T8dwT1Z6TQqjWhzHlvMe8eW79Smn3ZrKLvd4D7mrsmeqlSh7FwYQl5ntj5YZVitbwv9HHlvUDrRTTsXLrF3D7UWR14NyBNNVVdZ0PxRO0jiXTYXGj4%2BiXL5hzqgPmQ14KCR3K3TgrJ3aME9RL61rwRx3%2BsuZ2u1M5hzsEl9BhdBt8xVmmu40SJUi3olAb87iuBX2Zx4ILWavz19F6tY5BXikp/qC9ErTwIv%2B2K2k5AoDbroMqenjVrcjAcnVH0b91vFORUyVf4N486QUGtAn19vb5GDeL0Mh2vZBZtBWxidWsU31CE64N0EYyjhinKqkEHyIWnKVM4UIBtxC8csBg/zuNNEKSaqD7ag8k8ftXSe1zvkqVdmuH6CN%2BpPyzqJhqRrhHoZTIX2XYg3yO7369hHcZwefWPyMB8K/gjTMLT5F1nbfHLJgPkS1/SGyI6xVWHLrVOavPMGGIohuCO1rnXfBaMXkL65gwzweYVjzHqZ4sxfWiCCZAQUZQkJwVMIlJmGLlFdFAbnQ2goXWeWxZMeDRn1bWrMBFyiCnvGYwgf92YMbZpPsEDcAgp87aIBXAUrOg1THFO4MD2iDLhpvb5x1TdFPCYAclz5Do/8jh8X303zu8l7z%2B49Fp6HMvGknBWhA/2RvA497A457T5tIwpWufS/rnnkqWM7DsuLKC5QIIcZ06Xx6IscTqjUn4AxK%2BJvGZ4wLW9mmNoqSEEXGZHg%2BtezwYeDw4j/1mrJEEsqYu8lORlyNzwwUw6Jb%2B9hjMBwzm5wxYb81%2BgT6PrPs8HPg81D7/jWZ1Rtr4PJO03ju7gsHetz/tLgYIFucIKswZwddBILA/3UYDApHTbSY3aY/eDrwQfwfe5PnNcuDwpXZ4LIpqz5UZdbZC5jjt7eLyv99CuggW9meA9rSiv9ByNY37gw76y49/z362iUYWt%2Bg812m2tMVlOn2CeRYN17fIM8POlmX7ZqgHw5ozRt2KWeJqRVV7zHSBMIK3zPXHedCkQkNfFmSlzz3hrhAFPfVfU5uSwZnn2bYWaBR7mdKRIyUYzDKqTneYhk6SlGPFnk6b%2BcnwA3O9qc31bJrLrdHtDqGmpMv9qc31rZobTG1uYNXcaGpzI7t9152887o2DcbWBqvuKHbKwQrPpzZ3btXccGpzQ6vmLqY2d2HVXGKv85L/Q%2BclaHqDbVvsTW6x1eR5a41w9/3DlCG9XU5t7vLNzAXJ8SvZurj3sXErbD%2BZPlaqv/X27/8C" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/02_Diagrama_Casos_de_Uso_General.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/04_Grafico_4_Diagrama_General_Casos_de_Uso.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 5: Modelo del Dominio del Negocio (DDD Clases)</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/03_Modelo_del_Dominio_Negocio_DDD.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/03_Modelo_del_Dominio_Negocio_DDD.png" alt="Gráfico 5: Modelo del Dominio del Negocio (DDD Clases)" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R5VpRc9o4EP41TJKHMLYJCXkkBnqdNrlM0s7N3ItHsYXRVNa6siAhv74rSzY2xg30gJs2eYjl1e5KWu2n3ZXp9PzkZco47XjODDLV6Y06nkfStBsxEkuSZF1BFZKwP4GITRmNDI/neJfnrnPuXn9xnE5vaP91Hcf51/CTmAqr8BZeGeek4036Xcf0LqjMGAirzO06RYdaptRQI7pgIdXU3rjT8%2B2MkIXZOXyQHb/XGbpTFkLQx/GDW4gohwD/BSNImGCmfUdjCLF9OhqNAp%2BTjGZnZjRBEtpUhh1aHT6MQmzgA/9bpeW7VYwtrRofFeX5pJOXD5Kks1yNlnoxg7kXenQ9gWhpKFfXF4YQy2J57orwyF7tNF1rpnjOIprVGBUAVyytE0MQgoaqRiNSwnOdbQq8PmqK29cgPIaEN6n/sEjNLPXScVYdf1EWz4qh3aInIQW3JWQzEsFzhZRbTgKowoY%2B5byy70Zu0tJbzkyW/lcRcIabZNJ%2BMJXaFYxvEj63y%2Bx4lxyV3DxhI9aNHRwCEsLE%2BUiyBRWalWYs1o1z/TIanRW6cWalemsRtSzsnD2zhBOBbzczlXAkutjMFJHKOoWHrnqDGOY%2BcJC5VM%2B98gaoDOkgVIU%2Byf9yBRK%2B0UqPM0GZYTkDhKeiL60GdasOTiGhSi6RxQpc2I1d1l%2BfK37iFps/q/jI5cASiXXOuFS92m9s2O1r3c0wkPT721uJT5Kk2ODNt7FQTC1LWp3fvjkP9PucSpYwtAvcEoVtwjfvqqHNZEE5t9PVZwxDq6I5%2Bjf3nzr9UTnNGm%2BIh28Mel2rEY30gshwRuRpzznbLIrbRoIMOAuZIkLRuhjCskVuSpGhEJzbuUa4ys3sFH0ysnMa3329PT25pyLSE6UnHc8/GaYSnpDj5KxpjY53Y/aKRUSOWJaCYE9Mv0WnZ0blEx5uzYGNYIQmwfUMfUhSSQqJBaCBG3CakTy8yPxMrELqecYUfUxJqLuf8dBuomoynjiD4Sb0uGPvOscbLiHWQY3TqdafoT4m4s/522iwLbyqx9G2KOs3UeZtAhke0XsCGW5odASUrYDl6Pl5zj2OOw/R/w%2BItC2xJSB5kuuI6rdxh7iSGHAtQWNCk59NKCuwHtGQJYSf6iTA91pGSdG32S4CqD78VplPK0%2BgY10CDdZ1IJNQzREIr0Q%2BarHTsIbIzRjGxEIqK3CbD1NH/p%2BL4573i0C%2B3heQjQMcHsn55t6DHPIEt0ccBr/EKN8JYqk9UXYSMpAwvr6GNu8ttAWhDlV6u1hUh2obpiTNqMQj5p5I8pgHyhJWfzpAyppiV4D09wUQ9KkjwOOgsMAdxhi6k4Ob4BZYQG2bNmIFWssC/fHdl4fh5zwH/PJxfDcatmeAShKRTTHa28DxThx8MHjbwZ1NDn6xLweH8Aj%2B/beMqDA5%2BkGLJFzMdtkbnsALSiOQO8HC1EU0Yeb%2B6udVkQK1U3RoVlHjhGGQIDl%2BHmhIU0zuBEFCK4rIXGGSidnXhAkiQkZMufhO6yLvattwsbfbhwQWx6iLYGEvAj6KBT6IZAcqiX4pPVqPA7gmSawfmwTmpAUDCSi2gO2LKqHxEb1RwCQg3qiimhlXzNChifxE8OB6ufvoe%2B8FQuslyfYYutrj5cIxQHRfhIDDIEfO12KR1%2BbGkryCCDIIWREvStcftKZaFH0BxLaXFSFISaE9j1sHANWRR36YM/Jgo13h/5r2niqO7f1/b5drcyz3juD/X7O5iRv2bg0NT54AD%2BpDIcIWFbr%2B5VTBtlXFW767xs3JYu1Wzuv325AHvBqnSJQwkUcpDnH%2BxALoJ5fWWK1MWUikr8e8CeUyVe%2B1btkIE%2BeAYUIGbgMjbrd71zA6jWL6aF9BqhnEmEPz8Ypa/7i2/m3MG1z4V2VP8b3T7fZLc%2BoBtjImTgvmMqSNL1WYv8VUrd%2BtN20vKSeYH9VH%2B8929H53O64%2BRtQNWd5tHsuSvd/dkuVl1/9syIvf3ZDFpUoD2YtjmrH/pyI7OaAdkbL6/UneXfkZT0EsfpC0Ysp/SdUb/wA%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/03_Modelo_del_Dominio_Negocio_DDD.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/05_Grafico_5_Modelo_del_Dominio_del_Negocio.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 6: Requerimientos Funcionales del Sistema</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/04_Requerimientos_Funcionales_RF.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/04_Requerimientos_Funcionales_RF.png" alt="Gráfico 6: Requerimientos Funcionales del Sistema" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R7VrfU9s4EP5rMnN9gPGPBMhjMAnlelCG0N7MvTCKrTgqsuWT5UD462%2BllWwnhOIw16GdhocQr6SVrP20%2B%2B0qvTDKHueM017gLUSpeuFZLwhIURwmjKSSZOVhThWIoD0TCZszmmCfwAuODnzvwB/eel4vHNmPQ8/z/sH%2BJKW5VXgpnhjnpBdMBoceti6pLJnIrTL/0HMNalVQlCZ0yWKqpeG4F0Z2RdCF2TWcy14U9kb%2BnMXi7gjmv7uh/1ZUsozB1KK8m1R5DJMQTsu7hPK7KSsVzQhOlJOMPtcDDVoT/FvXBYKWNngCffDZ0mgWmT2eS1IsLgU2J484g9/XU%2BpZkxVKjod9FKTSvY7fCKbsya7Nt9uSViyBedsdlRBcsWJdGIs8p7FakxEpxcN6t7ng67MWYK5ngmkML/tM%2BjdL1MJKjzyvafhIWbpwU/uuJSOutxWUC5KIh5bI7JwUQrk9jCjnLTvjuMkLrfXKZI231gBvtG1M0b%2BbS21/xCLhlX3NXnDEQcnpDL6k%2BssrKLiWTEj2BC%2Bkn/64/nR%2B4Pl6y3Wbfgg/OJWwoFqr3Qi1cttbPrCMkxyeThcq4yD04WupiFQWC8EABHBUeSS4kGZU6B8HJ6AM5CJXLfnE/BkFUtzTVos3gTGjegVwChV9fHEf/TauqciokivoYgf0rT1X648PLXj4zuaLFjSOBlZILCbTWnVjZvhirYZGfNGOxX3qPzOjtYM5x1OaVnCkSNILQKs3imNaGmuBMUhWmL3wIqLQB3CRio7W2TDGZDyJxifbNj0anYy8vjXT1Kr1uxqhjdUXbRG%2Baouwv8UUg5M3mGK7HeTc8zscp0ltl1Gl4B1ZTGKmt/40zEEYTEYblrk5HUXbj5BVLZ3kK5zT%2BYa%2BjELYyJWObzEnS/3/NJarQunTqn2rVxKuPpid0x71nupRn2%2BvTRwAd21QcZYyPPw0XzI469pCYFzA1qXpqSTJSxKjXzh8vjInYU6AbkNjEreCK9J6R/aim5CiyhMTgjV8HhZM0WlBYt36AHHn%2B/h80Sn442Bo3AjhLNUhmdO5nr4E1SxPQXC0A1jdgXwRq8HrWPW2YPVk8D9CNegG1QDtc05L1QJVomEE%2B0dmQgIapI4EXQCKZjZIyzQocxtWMGzD59nVhUb8%2BOpiHKG3koK7CYlxXPV4BWHHNRVUZgyd2p/Tz1c1PDNcc1JxsUflbqj03wWWYTdYhmigjaDlTT99KS0%2BxqOrAz/sBssbmjK9%2BzWapEiqGB0e4hIUIxxjCyiW1r1nwC5J2ZrS9INcQo%2BPjDoKjlH3yFgO%2BCo1qiYZWeH3PTB3A%2Bb7%2BMt%2BN2D20UATkjHOiAPjR5HB7qVrgXn65Wp029FtprIq1gabIB0TRVOBqduZmWth50lIA90WYksHWfqoszag8aafAM7ALJ23q/JuyUynq54XvgGel5pz/Lb4DH8kPr%2BXBQTbswAbwv8SKSKl1JTTpgI8IwYfo2G%2BwTo/EZnAvgTe1YXuGfyKKcHwZ8gJBt0cx8DVXGJatE/6RQZMRhHNrM0BPfsy6uY0LvJUIl2Co88UqWkUuAU4%2B9TSNuslIETZSBoDV2q6loacQUDUeYTjXiRWFRytp/VEg5RsuQ9m9hj%2B1Nz/qBskbRmw9gRfCTd0v%2B0UuiAxAsC1aDxsl8QIFWH2yZI6UMITFpJm5JueB%2BiSri0283nXDRSvBcDBLmjVil1%2BeOjvcbgbDt%2BH7R93A%2BIxGuiUfDNAwdTuElK%2BGjc3QlWGhO9I9%2BcaX02CKTGdONM%2B0JAlYvybb6ubhnUpyFgTTeATWqD3K1krg6WQh25myuAvScOz9tDcDZrv4yNPukHzBA10K4ybmliGZQiWAeboW1Wa4ttUifi%2BGz4vm6JFE4gVNQ5xXs/Q1OAKiLwcAWuis5uSVEpkGNUV9je6ElbGkhbE0X%2BWL8E8RDLtlPdsf0d0vhvbD7ezfVsZ%2BapNau5nPk8x0EZCGcZmeeRa7V/MJMmfdP9fjuQfD34Gkj/s5i2Gtmy1bopLVwmqY4y%2BQIs4i7v5i3Ng83KNi7sqlglvZR3nWny/qUmhD1kKXmVm7hX2MdfTjUaWm4sEE8eIMV2%2Br1y5U/gzk313ff4KNH0P7XNdYTneIMg4EedDvBsMJQXThLvbdRQOl/VA4gCeQWJpbg4a3lTaBBSw3Cq1biSky4py5fj%2BNqoFge6eKnRwE51HCE7Vm8Lab43Ud0kH/G7Xp769Po0qF%2BPQhZkoJjdDG4JvmOD95RvS1YRWmJ9mLTet8UkyIdf8OOy5q6NGWFJhs4aVcTASqSuwS119xcuvPTZ3w%2Bb7uNFu96W%2BLbaeMnsxFQtpEgMBr1xSZ/1RpfHoKvc7Z62xFDkA1Hi%2BFJk9ywlXwAJmnNYutSorYPUC0Xhxjf%2BzdnIR4a1qy4ni1ao0%2BYt1qDQrhLkz0GnsPj/YEa3hj0UrSJrfjZnm1s/vnND9cLDpZH7xGI7/Aw%3D%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/04_Requerimientos_Funcionales_RF.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/06_Grafico_6_Requerimientos_Funcionales.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 7: Requerimientos No Funcionales (ISO/IEC 25010)</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/05_Requerimientos_No_Funcionales_ISO25010.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/05_Requerimientos_No_Funcionales_ISO25010.png" alt="Gráfico 7: Requerimientos No Funcionales (ISO/IEC 25010)" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R3Zlbc6M2FMc/DdPuQzxcjJM8YoK3nua2wZnt9MUjgwzqCsQKkTj59D26cPE6cZJpNtvxiw1H0jnS0U9/CbC8sNisCcWWa%2BesFpZ3ZrkuqqpRSlDGUVGPSizABOUFS8ma4FTXcW13cuTYR87pwrYtLzA/I9u2/9b1UYZL4/CCPRJKkeXO/JGtS%2B8wrwkrjTNnZLcF4qHC2priO5JgafUiywtNj6AKMX34zK3QswJnTRK2PIb4yxv8vcGcFARCs3p5yZazpkwgDqK4Xv4%2Bj6%2BgD/MoXLq%2B7difdMQSFXjXIRRIl/C37RQMl7Jw4Bjuetdw0ztXHS82nzmq8guWYgql6UYHc8YyuuxA%2BqAtx6djbch4O0SnN8Tk0XTTManKGpJC9GFFwRgVpNo2JqwscSK2bIhzdr9dbc3odtQKpnDHECcw5B3rV5KK3Fgntt0X/IFJlrehnbakQG1tY6hzlLL7gUlljjMm2hyGmNLB3Ot2s2dKu57xjsFBAzt4qk3lLxOojbkBFNHGjNNyJxS8TFdwkcmLeB4vogvJxtdoCr9nvy2C8/Mohsv5xfXVzQIu4lEwCkdtU4jcte7c8dai0JBQpXIhhoiSFKXtbczW4h4GstssggWreC1TxGXsHxkEfuHKJKMWD%2B3EcdaUqVrJDri5z4nAcYUSWXoPqIItFwU1xSAPNGSUcdXWc47dExgD2FkpBvYomPruBOy14OwbHpTYM2gTdCUtKq7xEZt%2ByVgw8kxqgpkImSsjFgJvnp1aZ7jUMCuw4A9QxTQYt9CZVeZOzP19z6zXcphv42rWilknWee7Rw8uDEkarGfZ4uXaeZmsm8vZke1o3YlAhkBzEoJaFM5wjQuQR5j0qcP2sZV3kFiRa53YViAjnyPR%2BsOlFoa6oQJJBYP6qJBTb3zazkhRgzNgRcrej/QNHQf8ewMQJaLh0nl0B3NzdM5YpdQyxaN/XnBwDbrVjlKmXXYNb0BflbrWpIBuGtax6u7FQ/zl/F3BnkWzMDp5CuAwOAns8QBPitdyADW4JmUGhpP3QdXfJtXfBdU9eS9Qn6XUfSWlrqY0BkC40auQk0qwrN9F0dsZDUESOKoN5GquK84EziCGvJkm/KEScstVnHAG4ld/egHPBrgX0J2EKLeehN%2BdBZoz%2BL1aXMs4TKpofCFv9rmbUgYnAqnXCLwereF08CixX/FGyH8kk%2BoLWYGUMjI7NFCPT/8PpHqvJNXTpM4IWpF2aw3C%2Bdnb4VxwVNYoSVphUhpkGOKM0hVKvsnRNYIVehEIdZTcRxP4fBx0TDCBOimE412CeNYdDWrBZIB97s5IXbGS9A5ZhTkS5A4NRV43kzmzT09HvuX6B66lT%2B36H4Do%2BJWIjjWit/WAhG6yZMFfcpO8it%2BOLPDQHxhsjiUdNbljKpklsEaVrCrftszfdfgCr6QCiUdrxfeZpIqyRCGr1wGiSvkSreMC7/d2ie5wtqXLet1khHaKDAcLCo8Hpn8VgVUgHybtRDdKSXbwAvuL8PVfia%2Bv8Q2alAjGezJmDAZc47dTOyXmuJcwdaIkZQF760q9qNCYza8ND7c15keBetmwl7QbOELICW21FGQc1%2Bp5XnpZ6T297pS2P9bsczovKlYPxFa1XTHONa/qNif6OW3qcbUZHLTOjo9/CaiTV4I60aCGrKhgT3xaa%2BPby2DxdmQ/4xI22qGS/Yl4CnntPNqON3IMb5dz9ZS%2Bn67bUnZPnTRyVsDkZkgfgvUSCJFZJFAgaYODzl53O6M2bnIOmbdc2aEozbDp4YxwvGabQ1fWnwvss8zi3bcyGHLfvgxhXOQwqSWiUW%2BdwuTnXeafT%2BH2exYHjndt5mSI/XmDHrGGJ/jJd2ICzqJY7LzS2M01x1QeObdj/feFjt2DSJr7sUnzDiJp3scmbXwQSRt/bNL8g0ia/7FJmxxE0iY/LWlg6b8DqeLB57TW2H4c7Cupr5pe9C8%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/05_Requerimientos_No_Funcionales_ISO25010.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/07_Grafico_7_Requerimientos_No_Funcionales_ISO25010.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 8: Diagrama de Base de Datos MySQL (16 Tablas)</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/06_Diagrama_Base_de_Datos_ERD_MySQL.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/06_Diagrama_Base_de_Datos_ERD_MySQL.png" alt="Gráfico 8: Diagrama de Base de Datos MySQL (16 Tablas)" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R7Vzdd6I4FP9rPJ15GA9gtfbRqp3p2bY7O3X264UTIcXsBMIJ0X789XsDAUEi4o7Q9dg%2BVLjc5Iab%2B7sfSbTTG/vPj4TijmUsWCQ6vUnHslAYdl2CPI78qBtgASR47jOXPBLsJjyWYQ0%2BmcYn83JmGJ3eSP3rGobxd8KPPByoDu/YK6EUdazrftdInq4wjwgLVGdm10gfiJcQJ1QXr4iDJbU37fTGakTAQtQYPvPOuNcZmY/EYfYQ5NuThAfZLravUITl5wQJFtl3Lw%2B/3dofzIE9Q3OKoo%2BJtAD5uNwZPJDdwUfaIVy6Ukmy0/Q67hg%2B467hEzqH/7nu42H7z585Chd3zMVUtnxOxJnnUr4cgvuSUC4uzxOCx9MXNNeEB/KqBmoqRXlL4uKowCgYo4KERaLDggA7okBDnLOnItsjo0WpIUxgifDgIFqm/kFcsVDUgWGsH3zBxFukos30iY9SbkWIFshlTzlSrDnOmEh1OMaU5mY%2BaXe95Wk2Mp5ZYK6BMdK1EXYIFskCFCn7RHSpXrRjDSh0czWHC09ewCfyQ7ig5TsB048zUpFd3RlrSQPVw3W%2B75i24Bmlf/X1l05/ogYrrfLmfgb/R99nv9o39%2BNsfFkTNyAJ4%2B%2Bjb%2BMvo28fzP7HMlfA/DmXFpTnHBoaThSCsojL6vAKTPEjC1iR1dKxOoxzvMEIRqLhdAnHjhP7i%2BJrabvlGMzJxop5dnM3fZiN7r4qWxMvqQWD2cW%2BhsfwuFoIn8KdCZdPCyLwQ4gc%2BfgJ8As0cJN0zCjjcePedfwH9Ehw9gPnnphT6xKmDdRGiSc9HChE9h9BfyTwbuO7yTBrmqLH7PZjA1DuUeDnreZs5t0LZj4W/AVYVINzBauX4u3TGqVWT9EWeYD2FREpz%2BBlPa/BBhcKOxVQWkZLxAlrAUprSQ1BCZpcqyYKtnahqR5UtsP8kGJRy7jrw8ChaIU3gNXXQZszmrBN77/ffThDrk%2BCs441PlvhwD3TNMCRAMykgLn/C97tg6nhW0J88ZlNmUcCm4TFsQx0Ywat%2BSSCCPxPlMJ3Nv1zdqpgrI/Gi0OhcU4EAhtDzaMxlWQjR5AVcZFMUFpApvIC1chMmRKEbsBNG58g413SDWBqIw7SxSZ9IMMCUZoG3QQImzwktBknHg5qoOsROwtkL%2BTsvge7%2BHbQerRzKIGx4hai3VpSQ5iC4oHZLnOWPshh6xCiiXPAwku8lemeyjdtjl5ZYEfMIYhuYGaPjLLXSEapD6exWpTyq5SyLYqeJhQHgyZD3TY0RthtA4qxGBvmBoy4QUA6zCUeU3JqY0zLr8eBNO18qjie3s%2B%2BjW7jZHF2M72fjM5%2BFj0uBhMSSOMmtME0F9dx4CDuyWKuMrKfOOx61lvXew4S2IOcpY3Fk7yshkCnyxCH%2BmwucjgJtwHhRO2vtgFeHsz%2BmCCvSE5DK1lYQVqjjr9GypNzlypDqXaWKZO2DOpvrzEwVPGZnU9Gs%2Bk2xhV4beKTtbfXM8MMERe/2q5E8vbhRsu5YCKNZZPp%2BOZudAv1GsQnSxfO9uDNhw19PrerxDxRgPcu6kaYgyEc6uYE5c3DW5XoOafSxhLGWlo1fPPrkZy5S0fsSI4cFAi5ElPBEoLBgmkvAyKkjW/Ax9gCnx3IPFFsZNtfO7HRO2DRg6gP%2Bmsl%2BuVENY%2BKpI7ZYeBJiaTGVb9G0jbYXiQV%2Bd/rfw0WMtvftxDpHSpMpC6xjU3ctai3TgEVAuaIp8vA1eZcP/XLB6i07tqFxkjUjSBJ3KkbbgRzflQlivK57ZOA%2BOw/rBW8byLvAHN27mQXmi3jUGiGSkK0saSQyvmfbFQVFpp37FBhwcBKQ%2BRV1jG6PG0bzuIi7t3oVQTrtx7CZKUTG2R7lY4S17z5x4KOvL4xTqu%2B2UTEwHqL%2BiYJ/s1v6sQ5RMh4luy3AAol6sCwWM6JU2M5IXlj5Ihl7WWzpIk84MTlhBKXnfYKwHD41lWPz1ZqwbWFZCknzCZB7NGlT23j/F0tw9832yoKWGHsAvwrW2xumU4DwZGL4i3TB7mqjc60h4kEWbFa51d3RzSfBbWrrJNO6DbBWbuKOdzxO%2BfZaWFPahnXMHHscticI970kQQokF0i9tyhqpEA7r8/lbbY5yxSDCB7n92ipAVUWmhrwCtFSkRlcYYDN1fQ7Wy11y5aeQ/rVKNu7bx0eLDFRqi621holGLsFOANgzu/4LfcDdYEFGienc7bGY1KKxaVZ4ECzmwWYo7KRywqtqrXnUvQyKD382mCLCHnzE6OPWqc3onCbtDoYSM98jimZgl2Zrd7X5oF7Hr4Qd0yLhbMYwGi0zU1PzElZRvW8Hx8UalLKaBakzAetuQO1n/LDHJnDwvd12bKMwCvjSCFLMr7SScGfVpHq8rit4yKqsx/56E1VfaOVpW5Q7NFPRY2lltT5PnRKnJjI76ozGwVqzVF9o9WkZtHSouaLOzztqbNwfFGneK%2BeFGZG8tHranz4mjVmd%2BYLOqysHvTmiaHxwvz0sndsj6zc3%2Bt6fPyePWZLjZt%2BMu0VG1Nhek6W06HRrdrHje6lXYbUSJQ1j94ET/O/W5ISkx/A2XNFP94S2/6Lw%3D%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/06_Diagrama_Base_de_Datos_ERD_MySQL.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/08_Grafico_8_Diagrama_Base_de_Datos_ERD.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 9: Diagrama Caso de Uso Crear Usuario Administrador</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/07_CU001_Caso_de_Uso_Crear_Usuario.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/07_CU001_Caso_de_Uso_Crear_Usuario.png" alt="Gráfico 9: Diagrama Caso de Uso Crear Usuario Administrador" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R7ZlZb%2BM2EIB/jYHdhzV0%2BMqjLNvZLZp0ETct0BeDkWiZKKURKMpHfn2HInVZdtdovQ4QxIAlcjjiMd9wOLJ7rh/v14zTnmNtIJM9d9ZzHJKm/ZCRSJA46ydUogjbYwjZmtFQ6ziWM/piW1/su98tq%2Bd65tK3LOsvrU8impgOH%2BCVcU56zmLYt3TrloqMQWI6s/tW2SAPKdXSkG5ZQJXUnfdc38wIVZiZw73o%2BW7Ps9csgNUdjr%2BaaR2y8kkGq5CunvHmC0oElnIiGKy8MGYJy6QgIQg9ZEJi2u0RG1SfeCt7xaLqF2%2BhMthzUSx6L2pF/1jqjFBMP97fC5JuHiCkXPWw1yPaAzUFNYvwoCXju4EWRKJcqF0LluzVzNU2BotyFtKspSgBuGRpWxhAktBAtmRECNi11dbA26OmCLIjWAaEd6V/slBujHRkWXXDV8qiTTm0XbbEpNQ2gmyDJts1RIXlBIAsbehTzhseoJ9bnGmtZiYqT2w8YHmnnknHq%2ByQGR8lPDeLfFB%2BMXXDnFf4lzTKEQgJsXzA7z3NJNNqSanjAycvUDgCInKsT09Tz/9sFisPpQlx3YXTi4LPdCNjjjUbi7hNJENbe5xFarNISFG6hkQuzeNKC3cwx6HQ21R37mKy8BY%2BytEH4W/aaLHHzsSdVi0lLzT0tNqWku7Pms9uujOFmEqhlm4ecAaGo/Hksrqr3WI8MrJNwyOGpSIxrhhVXdd0sWBg/Rs7ovZeh97RjhyhJfYE13xPEyoIP8sjj7kXSGW8CsSv5IXy75AxqaPXC0gJ8VlSDZTHkOaLO3SWE5Cs4nMC8xUQTdqETiEaDLuE7v4DoLOMgtyyO4j8ZwulRbgtI%2BpjTrfQoFVHWDVma3N1COKgGP%2BwMt1tmKTLlASqZYch%2BEdU/Pnk%2BlTqsHIWzegIjd1FUwXKJpvxNdmwJOiy%2BYNwjHMKyezxG16pim9P88dvc7%2BBRy3FyyUEEKecSq1PJGS3hHMtGIPhD0MZjnoilA2vFcmQhNPdJWhbAS864UhYYI4fddZUHHwQgoI5lGYQ5DEuHN4DBPtNKLgdCl9JttEhyudkS3VuhddpIA6pbKD4pPawJSAJiTr9M8KluqnEAT6/ByJvsy8G3QM%2Bw0O3IPIESl%2BlWXoHVCweiBTstUzMvlMRs0zFJuuX5W%2BP74GF%2ByYshh0WTzQqUi1FY77Vsac4MioUUyb1a1aAp3dJxMtDplIt1TAj7%2BLM%2BJlAzjKhKxLIrvmS0FPvelhLIKFtk2ltGnbe846ySuwRchHQU9k2nvcRlZ0cr2ssQTmRbNse6v%2B7ImXdvAVdjsTKPbgsVtmsoevyvDg3tTBqqZjasRHRQmXmB0JuIIKE8HktnYbqZAiNWRsW7jqfMxn4Y5NNnpJfwKT5qnoEpk6xj7iU%2Bd0NuTgfXC7i4tyYi/vB5SIu7o25DD64XMRlcGMuww8uF3EZ/jQuKKl/Cy6aGz%2Bpl8Lyb4Jaqfh/w53/Aw%3D%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/07_CU001_Caso_de_Uso_Crear_Usuario.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/09_Grafico_9_CU_Crear_Usuario_Admin.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 10: Diagrama de Actividades Crear Usuario Admin</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/08_CU001_Diagrama_de_Actividades.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/08_CU001_Diagrama_de_Actividades.png" alt="Gráfico 10: Diagrama de Actividades Crear Usuario Admin" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R3Vpbc9o4FP41TNqHMr4AgUdjTEsnCV1I2pl9YYStgFrb8spyAvn1e3SxsbFDM1kC2fIA9tHN%2Br5zFW7ZbrS5JyFuWcaaprxlj1qWhZKkHRC0YihK2zHmIIL2iAbknuBA9bEMq/fJND6Zg1vDaNmO/mobhvG36o9WONYTXtMnEoaoZY27bUO1PmCWEhrrycy2kTfwbYKVNMAPxMdCanst29VPBF2IfobPrOXaLce8Jz5dmOIBFiPVCS0CvHB8Th5IgAKcLlyGEVvcpRlihC6cICKxWi5GEa7PBg1yPvjNZ4TLQMBUmhXu5Lzwq2cW7fnc8qGjzWeGkvU1DXAoZtiotcyOWFysH2yV5HLQUYIVy7dn7gRz8qSf0tQwrTIinqDckVMacpJUhT6NY%2BzzigwxRh%2Br3e5pWF01AfpqgrmPwrr0Bwn4Wkt7hrFr%2BILJap0vbeYtEcp7a0G6RgF9LIkkcoxSnmPo4jAs8a7GjZ9pLZ6MFfpXGmA4TWOS/iIB9LRqojDTu3TvDMNUejC%2Buvs6FfrgCZLd28n3ycgZeXO4%2B%2BbMRA935jkzoQvzO2c2EX3FmiCfXjnD6cwZTWd6w3ybw5g%2BkihEMdwN1zwKQQjLDf01CYMrtKWZ2EDKkf8rvxsynIIyfMt3Z%2B6JrpFQMdDdIQxjXCuOLQRrysgTjTkKdY%2BdYC6W0LOBOwhdGlImn9A2L62%2BPRRy6FmSj%2BVHrsPoL1xqMcYwxtEj5nqvYubC8jnePMuVWbYdTCPM2Ra66AEdrTPb6u1jSQXNXK/WJfUr9BJpvV8VU%2B9UCS60ZhxSFEGXWdMUafYEsABdFg7hM44xQ2LohzEDHHAcwPUPvPz4Qh0o02d167w8j/%2Bg49jD/mvxL5nCsyzYVRbqJNi9t%2BVAglPjoIYsjAN/KIAFHyPDikKVI47riIK5d7teE6Jmt2/AxcsRLHTkWQjNXhXDbh3ETgOGnaNBiBp02PexjHEi2F2LaDi0gywUUQ3AQEsqlVvEvR6AskEAiNhRIvwPjcWgi5sMP%2Bz1v6jRwmgWBzKREFr5uCYczxPki9ZHiJZVO9hXe2/sev1GtyM/RyWpX%2BXIbNB0y2hgqXs8lqwaS5N4BYALtEc3k5blyiDPGKbqmgnbhSfecQQpALglMANBqCkGchwlVHqnP4SZgoUTMmPXmPHiB5lCjpDMqFiUhTop/HJ7%2B00kCtP5bYkYpFIElBD4zlQGmf45nPRPzgmnKOULzFiNmusMi9gss2ToI%2B3kJ5WZXUHHhavNyKC5cRlbMYThlY7sx/ZlnuVZTewMB6Zrum/Jjn0uduivepZNgDKkSkzhlKQbwz5iK0kYWorSsRJyohqdMm5J6xtsCKdH5WnkghVdnigx2OOpc3lyniBVbWLpBdkVjHyXuVXn7ZKrg2VCPXi7IhZDbqSKBG8jcidxjvAhd/9tUFSO0/bP9GiFQn/sjN0zFQqDc1cKy3qa%2Bx2FJBC%2Bw0eQBgn06TIkK8Spir8VTwPJU5qFXB7/ZElIfHH0Azc4Fjnydv7X1XsO2NY7D9gB9ut%2BxrVaw7G3gZCLS2Qo9MFwWva4DvmaRsssfQ3cRt85CPdrbeP38Jt7ZXRhCuXTjCb8%2B8ezjrqHUgcXYkWUruFn6LNtIiLsB3H0aKQo5B/3bASqCfRPhqWRJJhFJJVW9XU%2BvfljjONN4/DBIFKvM4aimNMpzwjcVrpzRbB4D7yaRMJwsgBSIVbUJP/7c6fL7m/DSedtw4lfDyeTm7k3g7LOmNzcTpUFpDRGaXH%2Bu6vsKlaTVxVwuSQcQQ2PFqj858L7tRz7MEvvwXLyI9pyvhqscK6WlPE1XQFNobeTlgFUo8WQwyfVsALNmI%2BbjibhaoX53olbHTaGQwS0Vxc6QhpvnQmB/GRxf/vWabdvn2v7VvP27dNuv3Ou7duN21%2BeWPm7Z9r%2Bsln5daJ7uv33anFqrvIA9W%2Bmx5isQDvG4L8Btfev4Mi1ehDmGgJN0fJqaItiYQ/byqnf6RC%2BrCF8ow4Uje/qRQKoMulRwS2OSn53iHJEcJcn9tr9c9lts9f2T%2By2XmONARRqRV5YyeSPriW%2BecAC1Znh6bDKX4U5ua5UD7L3sNidnr4JEiDZvRkjm0svGOXC/FWpXSf5jpft/Qs%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/08_CU001_Diagrama_de_Actividades.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/10_Grafico_10_Actividades_Crear_Usuario_Admin.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 11: Diagrama de Secuencia Crear Usuario Admin</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/09_CU001_Diagrama_de_Secuencia.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/09_CU001_Diagrama_de_Secuencia.png" alt="Gráfico 11: Diagrama de Secuencia Crear Usuario Admin" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R5Vpdb9o8FP410ejFUD4IH5eQwjppXbvCq0nvDTKxC9acOHJMW/rrd2I7IeC221BoVcoFcR4fHzvP42OffDhBlDzcUkYc313xXDrBueP7KMvamKKlQEneTokECOoTjuktJVjb%2BK7f/ey5n73BzHWdYGj%2B2q7r/q/t0ZKkxuElf6SMIcefhG1X194RkVOeGmde2y0r5CYjGsXkjsakQIOxE0RmRGBCzRi%2BCCcKnKF3S2M%2B9zwYwPxcG6E5JvMpidckjSmaR4IgMf8vXyNB%2BXyIE5rqzlKUENsXVChvcCz9QREXJFU%2Boay8wtH4hVLlWQ04efgiULa65Jiwov2D7snrFF0XveONRnqDjgaWorw0bwtM6aMZo2coWq4pJvmOoeScSZrtgjFPUxLLHQwJwe93zW452%2B01A%2BksYBojZqM/KZYrg3Zdd1txQehyVXbtlTUJKq0NkK8Q5vc1SDEnOJclhxFhrKa5bjd5prYamajmXq2BO3yqTTaYo%2B2MuENsbS5To2oaKGFpLgWMVpiRy03JB1yEmrNCkT1ayYTBGcygEYQWiziDNoVh4PX8fjAqcJ7KGj5RP4NPjeOiPfTIf5Gapat%2BUFNFkSQPz167V5%2BLhCdEig2YmAZdo4GZhR1zer8jqcZWNTVLO2Rm0bJyvBUGCobnl2hfU4tzgBThX1NJxC16hEtHC65ohxl/IsT7/T8z3zsq87EUzOJegYp9s6LlEbAiOGPkZOZ86L019YvYIn4Ri00mNfUjVZ4SUe59p8B6r/PWSw1eWKwDpBi/3Ex/fINjC0sEUz2f0yTjQp6dCvmDv1jn%2Bw2R/yz/zLP4t/glGLIMc5ryFA4jjPKVyji9XcJJiodFIrO1tCgcdIbBqF9RWDh/mUAYC1%2BLmNhZgU2tIAxJerfr8SmiTNNrTqGvShJvLx6qzKl0IZFYEmla7dFdDeMfpj/z3x/9OjtonPugG74y98H7477MDxpnPxy8Nvud98e%2BThEa577vv/aqE74/7nWi0PyK74ZHI/9Z/hN70zWPNWi6hPspJM6R5PmEi2TNioS/hVNYdCP16EAIwnUZ7gAMyNAdOXtRQkicVnzJU8TGW7Quop3qTCBdGv6DZEffjT1vTxo9RSxp/ri1WI6aDrDE3tZ9LfD11XTmFPE%2BQRlIOlmbO7oC643%2BQmand35yQlv6dA8Uen8Xsxw1LrSdQwRa6On42ziaaWvfndxcXcKhpvbPi/HNuKa0q1rD/%2BTk5N1XxT80jq3F2j96INtZSkfr64SjSjpM84yndFFoMVTWsXpofc6d8JBofW6jtbX1%2B52oZ9/QVvjbrd2WVE3FtH/0mLazo1DrugJdpps0bumVWC3Knnt28gEbHBqw%2B5ltcPR47Vradat4FURykaJyJ70ANQt%2B01jQTCKMPmywWjI1FavB0WO1Z%2BndMy8qvk/HNzNVmF0VLBKRg3S5Tr529%2BJWu90%2B/SjuNLbtdo4exn1L1v7Tsi6oRLAPozmKgSqKUfECFhT9FN2Mh9HXq%2B%2BfPoCw3caEPXq8DixhB1rYi9nsGg6woZo3%2BJJgfVPEf2kLKdZmzy0cFojXP%2Bxu6ASW7P05EDZ1bxwePbbLDupPP1wtaMKLV/lixlEuxw9U8taZWq%2B7KMkU20BbDOMBE7RgqHX2McW3NDt4Adh7whI2Gf%2BAbL8X0S22n92UYPnx0NZIffUUjH8D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/09_CU001_Diagrama_de_Secuencia.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/11_Grafico_11_Secuencia_Crear_Usuario_Admin.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 12: Diagrama de Caso de Uso Iniciar Sesión con 2FA</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/10_CU002_Caso_de_Uso_Iniciar_Sesion.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/10_CU002_Caso_de_Uso_Iniciar_Sesion.png" alt="Gráfico 12: Diagrama de Caso de Uso Iniciar Sesión con 2FA" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R7Zlbj9o6EIB/DVL7UJQLl93HkIVtpaLuOXR3pb4gkwzBOk4cOQ6X/vozdpyQENiiirLqanmAeGZ8m288mYSO68fbJWXQcawVz2THves4DknTbkhJJEicdROQKEJ9zEO6pBAWNo7lDD7Z1if79rtldVzPfHUty/pR2JMIEjPglP%2BkjJGOM%2Bl3rUK7BpFRnpjB7K5VKuQuhUIawpoGoKTuuOP6ZkVoQs0a7kXHdzuevaQBn9to5s3vCiMyD2Huk4yr30f8%2BZLQgBIxn0FGVaeRm8wDnsydiVdMm5AY2qOiQo%2BLv%2BXIeBkqd6nRy%2BtHfWnmwKvaLNjCefDbzKS3Em/vBUlXUx4CU2Nsi5ntnlqKWk24KyTD214hiES5aXsvmNGfZs22cV6U0xCyhqHknEmaNoW4pAQC2ZARIfimabbkrDlrilBbgllAWFv6TEO5MtKBZe0Vn4FGq3Jqu9TEpLQ2gmxFQr6pibTnBOey9KEPjNWioeg3OaGtViaqqKx1sLxjfVLbmme7zAQsYbnZ5bRgG%2BasigAvlzguDUhQAz%2BDKBcqYHYqXugCQ15JaEhCFHz49uzNHj6a3cpd6UPcuD4BQgMarWTMsGXjJZ4ZNQXzGI3UyZE8RemSJ3JmuisrPM7M54wLPZw7uZl4Ex/lmRT8P6hp7KFz444qTQkMPT2qzqiE7Un/2fV4Bh6DFGqjpoPTMyBNKJfNzT4uhgMjW9VCol8aEhOLUTX0Hi9eGFovwsszEC166AGy4AKjC3UD9MOW4I7/hYiiH1B6EkgeMy%2BQynsVia9kAeyBZ1QWuWzBpeTxSVQ1loeUxpNbjJsjlCz9OcL5AoxumoiOMer124huf4PQaUhBbjltSI%2BWZRLvibRakQN11B4YkWTJhc7Pz7BoQcR5MQliY7RZUQmzlARKs8E8/Csw/vjm8mBqueUknsEBHruNp0qXdT7Di/KhSWC3%2BDwRhmlMQfEFhJAgIYY3nj2VD59JtkL1KBC7FCsIS2Oa7mb/fP14TTgXg9Hr/zKf4bRH8ln/YukMSbRPyhMILMsCzeLLgwLCkyUlC1XTVTR2uoDJUp2p1uqu9UK%2B%2Bxtp2K%2BDw23huIcEhIahVjtO1kXq8k3JQCNew/LtuwI2UHB0zXkXUckz5Q6u891U6d8AnVc6LL2X0lYdSFGc73PXE410SkNNX2UtmuTI5W3kLfd1WPRbLMoM1H5gKuvmRvry8pCq4kufE0VmwtERGbyNm8mfhHKaC8xJINsOTEJPPQtiK%2BEJNJ1WWEPYeg48qDlxRJ6LAI4V45KICGS7Amy7SwDWdXTdnOsCAQm0XdJgvJFYhQiTep/1FgYwy9WDnhFGDRPTOnQj%2BqgsC7mQKx7xhLDxXjoKsUTS71Pspo/bAejc9PyhKTWPyc%2Bg0niYPWSzr8EP2ZTV3zXZOO9szmVz9XPjvrM5l417bTa9dzbnsuldm03/nc25bPp/jA1K9i%2BQtbr2Hr4Ulv8z7I30HyTu%2BH8%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/10_CU002_Caso_de_Uso_Iniciar_Sesion.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/12_Grafico_12_CU_Iniciar_Sesion.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 13: Diagrama de Actividades Iniciar Sesión con 2FA</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/11_CU002_Diagrama_de_Actividades.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/11_CU002_Diagrama_de_Actividades.png" alt="Gráfico 13: Diagrama de Actividades Iniciar Sesión con 2FA" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R3Vpbc9o4FP41zHQfyvjC9dE2uM0OhGwg29m%2BMMJWjLa25cpyEvLr90i%2BYLAhu6kx3eaByEdXf9%2B56UBHt4KXR%2BLjjqZsacw7%2BqSjaSiKui5BHkNB3A0xBxH0B9QljwS76RhN0QYfVeWjOl4pSkc3so%2Buoihf0/HIw2G24Jy%2BEt9HHc3ud5W09wmzmNAwW0ztKnkH30U4lbr4iThYSPVpR7eyE8EQkp3hE%2BtYesdQH4lD16oOB1hP0kFo7eK14XDyRFzk4nh9ExKHILZe4piISaYerh0arjXbSLcNUYCrq0KHXBf%2B5ytD0xVwlVaHp2x9aJV2gCfYAz6zXeRrBC%2BfGIq2c%2BpiX6z1ku6q9sQxxEncXSoZjnupwGP5C6t7wZK8ZudVM%2BC8hIizlAdySn1OokMhHCnEDj%2BQIcbo8%2BGwR%2Bof7hoBoRXB0kF%2BVfqFuHybSQeKsu/4jIm3zbdW854A5aMzQbxFLn0uiSRyjFKeY2hh3y9pQjrPPtFbnIwVGlmaoBh1cyJVXUcAX6atyE%2By17QeFEVLVcKePfy%2BEKoxFfrwsJrerm4sw7oR9I/1WxBaC/E5WZgzMcQ2rNXiHhp/pV2r%2B8Usn24/TO%2B/ikXN%2B4dVppMx3%2BXgxs8k8FEIT%2BaWBz4IVWg6W%2BK7M7SjiXitmCPnW/5kMtDDV3yXv7N6JJojoXhgtCZMYzxTJ10ItpSRVxpy5Gcj9oKl2CJbDdyGb1GfMnlCXR1qI90UchhZktvyT%2B7D6Ddc6lFsmGNkM5bZu4qVCw/B8ctJBtWyRWEaYM52MCSb0Ms0aXf4%2BFxSTDXXtm1JKQttRZk1eMXSewWDRqYvZ9VH8KVW9OchThAjwrOI9TTlFj1hD9Rd%2BI4vePMvmS%2BTpvWrbJxGfdwzdHP0XtTLZnESfP0Q/Cr2%2BuDC0Et4KtBXsIWJ4B0FtOBxZNhJceWI4yqmYPv9/rQOU7U/UqDxHzAsdOMkiOrgTRXu1aDYaw5EVFXem9ADJ4JkFGEMU3k8ePBBiTvaAKB4QQADDmUAYUHiZ7ouQ%2BaMeiSskMBoEroyrRBa%2BLwlHC8j5IjeZ4iUh3p/rOZT25qOap2L/GuWktEhI6papURTajjpN8iJVuFkGj7JhGUiaLlbLFepa0EREZ8JnEyz/V8M%2BXH7yGPG1huffq/g/3m1ugNJTxunWYHhODgWOi9GJxhce8kyOA4iypAfAADCJCLp9/siCSJhwmncMElTbarVkWSOVUu1LkpS8dwiSZRH64RUKJonGBBA6SUG%2BVlGLl6%2BICYpwjIpfNxCEitd10A0UjPzSNM0mcZ0YE9qbUkb9azhRWnqDS9I0/nkqOrLLMhJGPWzdMiQzgu2HaAgkiAoy7nk5IPwa13AnOO4%2B3f8W1NZ08g2bOtaWdP46mnTphrx/8QMbv0OKvyZMBEUcvJxwxLpwiDOO%2BXg/6HgyxP3ELmM9HAEXF4obUd5RJB5ubSGuJ8pJmk/e0xysVNlrGNpHdM2c7IKXpAoWNCOblcx39Jgk8TvwVsZGWfxfre5vI2/enTN0Ab96iWvjoBRgwZT58KCiCV4g/Z5cVYFMh22i3iJEUd4OzFui%2BJtHmk2KMZ520XNZwRXNBF92L6JbPQKQ59wiNk%2BvldDu7jTlO4ypfS6uPV8Xs1nRfqWBqVfhaUrJgRVru5EmTiGuOEQgf98t/xjdpwSlAuu///iybD/ZhrQu3AaUBNULIYF/vFBcZvh712QiDp%2Bt8ifC8PZyREeyTLvDeEIzAetUblw3qDRTCwwmmFz5Rn9PE0tGs2pG2novqfEBdNaKnCdR1A9UvT%2BBStcZ0BUq5C5Hs5tmzK%2BpR4NkT/dS8tKmM4WU85XqmEHmjAH19YooeVhflx5qyLHsI/AeA63akKTtGuBkNcYKwhoLSOgXw0BrR6BTds60LsWApsTOpDfblrEoF9xqMs0%2BUtLe%2Ba%2BovcjUB19QzaxtAGEzRq3W/S8H9z9FfEY3nJBs0WIBxWIb2mKrij%2BkFCmFwZqFOEifL0V2JpFeNO2ExtezYRPOTG9ZQRG70DAhdt3kXM2A4deD8e%2BPN0iJOMfU4pLmEy5TH%2BMUes%2BP/8Wr32rOemZ08T%2BIhiAZP87Gtld%2BjlSLsx/arUfJH8jpk//AQ%3D%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/11_CU002_Diagrama_de_Actividades.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/13_Grafico_13_Actividades_Iniciar_Sesion.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 14: Diagrama de Secuencia Iniciar Sesión con 2FA</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/12_CU002_Diagrama_de_Secuencia.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/12_CU002_Diagrama_de_Secuencia.png" alt="Gráfico 14: Diagrama de Secuencia Iniciar Sesión con 2FA" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R7VpZb9s4EP41QpIFYujy9Wg7dlMg3ri1FwX2xWAkWuaWErUU7cb99Ts8JB/MgXrlFHHrB0kckkPq%2B2Y4Q8pOMEgfF4Rix3eXrBBOcOP4PsrzRkxQwlFaNDIsQAT1KYvJguBYt/Fdv3Xtudded%2Ba6TtAzl4brun/r9ijBmVE4Zt8JpcjxR82Gq2vXmBeEZUaZ13DLCrHJsZbGeE0iLKXB0AkGZkbQhJg5fODOIHB63oJEbO6FMIH5jW6E5jGeT3G0wllE0PxjRuDGQVIQ2aUfZPOIZXN/1NODZijFtk6oUFrhXuqFx1iCVemGZ6NdSSv9UIIR4GrGUK%2BQPn7gKF%2BOWYyp1PSox/RCOQk5j3ijJe1uqAUJL1/W2wqm5LuZrWdAS1YkxsVeQ8EYFSTfF8KUMhyJPRninH3bb7ZgdH/UHMi0BNMIUVv6hcRiaaQt191W3GKSLMuhvbImRWVrIyiWKGbfdkQKOc6YKDEcYEp3rED3Gz1TW82MV9a408HtPdUn9/z5qsDcWCqiK/OaSqjsYcAoemAcpmpaFWJTggFvoEyYK6T7S5FSKHnwCJ5GoSf0kQ0Dr%2B13gr6Us0zsyEfqZ%2BRTo1j2LwRnX/FOS1f9oKZyKoEfn31xb9cQMUux4BtoYjq0DAHGBENT/LbHp5Ytd6gs2yFjQkmleMsKPBiQX8acWIhTlpDsr48a9BHj6YoiTtidFJ8L8H7ndeTbp0U%2BEpxa2KOVWA5khQK/J0sAC2eU4rMx%2Bqb307GPHyzkQaQwH2%2Bmn%2B7gfhkLBKgXc5LmjIurc0G/Hb6Ofue06KeI2JYvheVK/ycEa1MGIqbj2eRs4O%2B23w7%2B5xmgnoW/BTCOId0wxYxlcOvHqFiqZNTbRxxncU9mNNuWFobdsBf0OxWGUvnLCMJc2IpH2E4PbGw5pkiQ9b7Gp5AyXSeMwFgVJ96BS1QpVKlCIJ5gYXod4F1N40c8gPrvEX9yEvSDVvOt0Q/eIfplulA7/s3um%2BMfvkP8dcpQO/qd4M3XnuY7RL9MGepf%2B93WyQh4IQOy46%2BnUx%2BSJRwXiA84jtVhB6SglxHjHDPHH8jjBIrW%2BOpFxiBdXbKEZYgOt9JdzuwMZwRZUu8HGDp5DPa8Axq0RVg0vBpOLEW1O1RqB3Nfkzm5n84cefYxQjmRV9jPwY3qnbTrtPsWs0775uy4tShpHcntYaiyFNXPrZ0qBJrb6fBuOJDs/iFPST7fj%2BG2KlbypKSAxy%2B3w89DdfqnCXZVZ7iOzo7eQ1b8Y133MBb6p3ddOxMxh89Os8%2BxYDxDCqCESOCrA2blqvMlhEQo9CO%2ByYXTPMZxn4uqNs1%2BJxy07V1sJf9p9FusNWvybktR/fTbqVBT04%2BzNYEgrJz3Uq3TMUmYrrsIO37Xcy/0qp1TlAn5pcVfIFi8r87evQP3SH6tVCs4ea6btiyCW5rE29lsIr8UySnIQMzxvyuCOZYsqgaCQw8dl5UVjFERIY6Oi89n4OaWGTRrStCC07t527KCtiY5ZcAA4hNwYQQufD%2BbXF6phK2F0lyhDTsRSiICcxror4xyHbi8%2BjVtwKKue%2BxScJDtW4rqt4GOZQOdgx2XWuKlCZQL/PnvssKwJie2FNVPYNcisPviLmuNOVkQWLOv5Zpudlsqiv8CW6ywU1MSZimqn9gyy989DHGfjtLs62Fw5jgm%2BhOQSs1gTLnOPjDE44ak7OJ3wDZMNoOafN1SdAKTeOJ8zByQKcJJQnjvpiR6%2BA%2BOVoDU77hcMtSuKS5biv4P1SDZ/qVI99j%2BM6sUlv842zZSf5ULhv8B" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/12_CU002_Diagrama_de_Secuencia.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/14_Grafico_14_Secuencia_Iniciar_Sesion.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 15: Módulo de Login (Captura / Prototipo)</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/13_Captura_Pantalla_Login.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/13_Captura_Pantalla_Login.png" alt="Gráfico 15: Módulo de Login (Captura / Prototipo)" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R7Vhtb6M4EP416HY/bGTzkiYfCQ17kdpttVRb6b5EDjjEOoORcdqkv/7GYEgCZK%2B646rT6b7wMjMeD88zYw%2B2nCA7bBmnlo12olSWc2vZNimKScJIKklWTnKqQAT6TCRsy2hS29jInn7B6AuePyFkOb65TBBCv9X2JKW5cXgv3hjnxLJDb4Jq7QuVJRO5cYYnqFGoY0FraUJfWEy11FlaTmAiAhNmYvgqrcCxfLxlsVhjDwJY32vJwkn2XKwTur4TKcvXnwJSqL0kawhg/SiFEooV4nM9X04y2ncHisoh3M9cwluioarcwr1xDI/gGq6Xzquws8NXSYrdvUgo1%2BMP9WTY1bPrAJJjLbmZu7Uglc0H4pMgYm8mTGyASvcsoeWFoRKCw%2ByXwljkOY3VhYxIKV4vzbaCX85aAIE9QRQT3pc%2Bs0TtjHSK0EnxK2XprpkaN5qMNNZGUO5IIl7PRBVyUgjVYBhQzs%2BYr8eFV7RtZLLNwLMByB8aU2BnvUlNbhK%2BNx9p4lPH5qtlBeVipzIOAgyPUD48EFzIysBBIb6xYYpFqaT4nTaaXOTgYdEmv6KHq8Hi8%2BShIqNKHsHEDHANaMfL19czDlAj3J3hP22ExBCftq5PWMKDgeanSMVEJu/ASuzzpFowNE6vO6ZoVJBYa1%2BhJn4KI17ac4CrCyNoHMfFntdqmtzDk0rWZBIeB2xneol2m8NncLtoAG3PHg9tLlLRQ/v2lyf/7m4ZgXR1//jw/akHP2BRLaV/mrLhMkQznbJbkashDrQ8Mo5x814vSHg2xFHgz3zkvpeC84y6ykSLvGHC6RNhDxIxHg/lftOjIWKlopneAZ7pptkfVvkLfByRTFTx2igksd4nYlbvJbB3TAGlAwGE/DimpbYLhCyEJIq96LeIpnspepwCjB0uCWep3kZjmJEC/AsNNoNl2jeKjCWJHt5ld%2B76zmLWYROPylmneOYDlM0GKHNGLJ0Nxz3OAGlJNchLDqUhDSfVrv9uuDndqj6m4Sz0w6CDqT1QQeNh7HUWKPeddTHi%2BsTyog8ySTLokVyUKMI5LVkGya0mschG3Sba3fYaEb2lyb3xvOm8z2QJU7I8vavebqHJ%2BidJmno9kpwhktxRK8EeqIRcSVLSqgQw%2BQ/kf5vXH5v/fWitpW3B4ub/ax7%2BLzvb/fiy26i8lxqrb6tg5X/Xu/wyWunamzvfRuVn6S88aDF6/Fzwdq2jcz6oo%2Buw4wxU7jA73oiVu%2B131laIrHlowe/43K76spweTo0bitlWkoTUf9ZwXcTyWCjT6NmhPjJ4eHrUgAB22qhuNtqGT58R0JQlovagquOD7Z7KN/2wkXul758env1Ie/GjH9Hnv9IHdqifujfubNGhetxy6/yZOgP9Xkvy3y83kJxOCCr12UFLI2wOjU5G1WmXs/wD" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/13_Captura_Pantalla_Login.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/15_Grafico_15_Modulo_Login.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 16: Módulo de Pantalla de Inicio (Dashboard)</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/14_Captura_Pantalla_Dashboard.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/14_Captura_Pantalla_Dashboard.png" alt="Gráfico 16: Módulo de Pantalla de Inicio (Dashboard)" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R3VlfU9s4EP80noMHMpKdBOfRsR2OFgiTpL2ZvjDCFo5ax8rJTvnz6W9XkhOnCSGU0OmVYUBarVar3d%2BuVrLjhbOHO5FzxyVTWVaOFzmuy%2BbzVipYptisbBW8AhKMz2Qq7gRPDY9L3O4JJSe0NyHE8QL7p0UI%2BWL4WcYLK/BSPok8Z4476LSIGf3OVSlkYYXRFqkHqsc5N9SUfxcJR6oXO15oNQIWYXU4U07oOQG9E4m8oV1Q4OYSKX0vXeTyJuU316yoGKyM7fNCJELeHEWsnN5KptJjs2DBZnxTHgxoifC/IRN6Kdqqllv3jWxo/CBdKz57OFNsPr2UKc9xwoNZjbZxedQgfTSU017bEDJVb5GuCGPxZPWk1lTZQqS8XGOspMwrMV8nJrIoeFKt0ZhS8n6d7U7m66vOwYUbhHHC8k3qPyKtppbaJWQ18DcX2bRemtYjM1ZzW0I5Zam8b5C05ZSUVW3DkOd5w/dm3uCZ0aVmaonBxgQSbJszp%2B2b28yik%2BULu0mrX/VY71ppU/an1SwHAoUmBFAeylwqzeCRPvXcPtDLSslvvB4pZAES%2Bkv4V/zhWWVpEzxcznilHoHFTmhboz2ud%2B8bPqC1YacN%2B3e7lsis47Ol6JUtoWFNs9NSJUDvlqkt5urmaJ5baGTYiP6aBBcX8Rij5PJ6OJrUHLDQkqmmTdWSMiBOb%2BD0PMfHGFyG1VL%2BFs6gq0PxO5iRKR2OuCuXjD9%2BKp%2Bf13d6uIfrRVEt4/szikDicLxrQR/ilYSyEk8Mwr/gO1ZxIYMg8wIll%2BhuAAVOvlVoxeemUSfoaLac3UoFMaJ2LeLhBJd8BDsBuFxydQ7uJO6uvQfUiQdO33d8tFSwSEUlTRqM0AADWLAo%2BUYQQLzqNP1iMNBT1/cwGO5kUTXoA38QDMKNIIERz2vTTgdGWC4yPCByfodrlHMwcpFd6F5EkQOjSEA%2BCixnJecrxgl2DN8viTn3YCH3fNTBBrcF3ZgDavVZFcJ2FMNpl7xEB454KosUW0cfVEsjsNSnW9ftHusI0b%2Bn4bL9qVzo6NHygnQmCgE%2BQuhB/4wX3MjfnBiXFXBZPSSeONiFIQu2gRO4bwBS7PbeCCRl/FIDZGTdBBoaqWOrFj0MZNzui5jpkS2Y6RwUMt/mgr6cpSdDyNKY8EbD6FM4wbRH4it0ZDDBbODTi%2BHZcFfqbiQXS0GTorPruqX77wKP835n1dTFSe2wFdGLg37H7TZJPyxWE2BrYdv1f0jy2/QDmlHoObU/M1AEMnkN4bE5PFxM8mHHxdJ2sxaQiyLVJTFi5n4qKj4GcOHoPdR8Pwdo/bMXoBNAIlcHQmtvHa2Ubklx3S1w7R0aru7LcP0cX00CxGgUI2ojDdEIvXYER/bxL8OpC8joxHvg1IKJIpb8HmlhjL8Bq21E/ESxomRJXXkQxTOTqbG%2B%2BHOB2vF/F6B6LwM1HGlo9qJzk1OhAMakOuyPgtEvQ%2BnAP6WndH%2BUeoCu0CUm470BpbpyzQX6vjTXUO37IhEzJJoCvctmCD8rkZymfzJ2/dPfArsVu835y%2BANLuLRRFdzBsXR5DwMzOHYrBMMpqO4H3wYLlPyeDIMP9aPJ350dX6JY0eX8Rinj%2BJoeBUFx3veBS3Fqt0wVo1o/bDQeR7h1aasKVrTung1Ud81NsSE9gVIZNJUGg29UdAbREe8TJSYJ8IsURxOcsgqnjXucq%2BXa5G/IXlcyeQbXg6SaoF3gcNLvjRaF61DCrf3k10Skaj2AE9aU67jixNCaHN%2BuoOb54tkihAeV6JKUP12J8EnzTORMdD6dXLKF9lfYR18nYA8e0iRtHN4mfVlsu302%2BuZabhzmVd7dhJ8OSFtd0%2BPTNgTW%2BKWZiLBnr45BT01M91gJtWe4kY8g9vIQf37Dr7Qt/7/q3/D4MMJJf6eDgnZV3ThWKq5Mg8roVTsaZm0yUh%2BlXvKimdz9u/isNHrv4N33zF6B/ju6BJTMbzWq0g0lUBN/70Kxre9V5L3uc673mal6be3VJpt76c%2BEgBl9bVGDzc%2BetXE%2BhPeikl/e/Ti/wA%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/14_Captura_Pantalla_Dashboard.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/16_Grafico_16_Modulo_Pantalla_Inicio_Dashboard.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Gráfico 47: Diagrama de Barras Comparativo Pretest vs Postest</h3>
+        </div>
+        <div class="card-body">
+            <div class="img-preview">
+                <a href="fotos_png/grafico_47_pretest_postest_barras.png" target="_blank" title="Clic para ampliar foto">
+                    <img src="fotos_png/grafico_47_pretest_postest_barras.png" alt="Gráfico 47: Diagrama de Barras Comparativo Pretest vs Postest" onerror="this.parentElement.innerHTML='<span style=\'color:#94a3b8;font-size:12px;\'>Vista previa disponible en el botón</span>'">
+                </a>
+            </div>
+            <div class="card-actions">
+                <a href="https://app.diagrams.net/#R7Vldb6M4FP01SLsPRRhCPh4JIbOVth9qKq12X5ADbmKtwcg4TTO/fq/BUAhkh85EnXTUqmrte%2B1r%2B5zjmxswHD95eaKMGLa15bk0nIVh2zjLzJjijcBJbqZEggn8CY/pEyVxOca27PEVsq7Q7NGyDMfTf0zLsv4px%2BMNSXXAG/6VMoYNe%2BmaVul9JiKnPNXBkGlVDnnISGmNyTONiLI6geH4ekcwhOo9fBGG7xgeeqIRD0cT2EC4KAfhMCbhHAuB89DnSYYFlvSZh/eCSJLL8DkP7%2BG40CwXTXFCujHBUUSF/1VcaMYKrDI2NBrRoafjq/MpZ2ON4gjJyxeBs%2B0NjwlTkV7KNdFIbULtIz6UlslsVBo2ojosejWs6Fe9W6RB2%2BxoTPLWQMk5kzRrGyOepiSSLRuchO/bw544a6%2BaAZkdwyrCrGv9i8Zyq61jy3p1/EHoZlstjSpPgqvR2pBvccz3DVOBnOBcVhj6hLGGCsp5yxPeemeiVmNjguX1zYm2WMhwvdFKxWynj%2Bnf3dx7D55/rTQyc24VxQ/BY7B6hNbfqne30r0r1fvTu71eXvutCYugmHXnB6u7FTR/85bXDzetIeh3DYU8VADne5ownEJvvpUJAyOCZi5ho1oNDlzAOVxl5nPGRTHLQYHjTT1l56ls2JfFTxFA8H9Jw2Mt0cSuZqz0%2Bmqp%2BtZK8nISWaT5stSVUb%2BF5AlPiBQH6OuZI031od3dN5SDKjlsG6pxq5FYy3VTh24RCm3NaWnpZzkDOFmYCdKh2bDHDJacr6GxUQ1kwoBATc4p3OgiDeBI7rAyZUQkVKqkkAFDkCIjLKDDuMoAmeARyYtmkTcSWFSo6RHDxX8FC6QIsYNwAsfYrBaHQ9Trn0kOp2l35lN7Oe4KpZbDIPqb9%2BbbKnCOVOB2VOCiHhGMxt8ngh4FrLFQ/IeoowA0NSewH7cDvOC7NC4%2BAxXg%2By0Qv8pwpLx7SO1tPo7gPwVyTcvxnevQhBajYDEFjyICdMY8RjfqMzShcaymDeOppfw3X1d70ndfe5iqjT/OFFuzE0zd7tIId2iC08s2F1gjFQEKRPSA/UPKP0Z0EJDObCCQzjdxHJrzKsXbHRzdsWl/Kr6KMHNbTE0HE3V2xXeZ8nFOVcn6gYR/jOdPVL7TwdOG7yTWp/I14O5Rsnfcgcm%2B%2Bvw%2Bn/S7VKXqO1ZOPojqj7H8CarXG%2BXV99y3Frl7sv5FKtyFb4/td65w3clllLhAf1%2BNa5vu2fPeKZiH573ZDM3R/Fx5j9dPX95W5DrWwLw3OW/a66fqwvIebz/SutQ6V2H5ToXuh5X9pVS6/VzpUjenJKmf01y%2B/C%2Bl2lWYdmsoB33q/3/qXWvow43p%2BS9Al6zVx1L%2Bu1a8heX1vUDhbrxeqYzVa6PXQcX7Lif4Dw%3D%3D" target="_blank" class="btn btn-primary">
+                    🚀 ABRIR EN DRAW.IO ONLINE
+                </a>
+                <a href="fotos_png/grafico_47_pretest_postest_barras.png" target="_blank" class="btn btn-secondary">
+                    🖼️ Ver Foto PNG
+                </a>
+                <a href="archivos_drawio/47_Grafico_47_Barras_Pretest_Postest.drawio" download class="btn btn-secondary">
+                    💾 Descargar .drawio
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    </div>
+
+    <footer>
+        <p>Todos los diagramas corresponden a la estructura oficial de la plantilla: BPMN, Casos de Uso, Dominio, RF, RNF, Base de Datos (16 tablas), Actividades, Secuencia, Login, Dashboard y Gráfico de Barras Pretest/Postest.</p>
+    </footer>
+</div>
+</body>
+</html>

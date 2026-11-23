@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprobación Gerencial de Requerimientos &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .badge-req-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .badge-req-status.PENDIENTE {
+            background: #FEF3C7;
+            color: #B45309;
+            border: 1px solid #FDE68A;
+        }
+        .badge-req-status.APROBADO {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+        }
+        .badge-req-status.ATENDIDO {
+            background: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
+        }
+        .badge-req-status.RECHAZADO {
+            background: #FEE2E2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+        }
+        .priority-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .priority-tag.URGENTE {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+        }
+        .priority-tag.ALTA {
+            background: #FEF3C7;
+            color: #D97706;
+            border: 1px solid #FDE68A;
+        }
+        .priority-tag.NORMAL {
+            background: #F1F5F9;
+            color: #475569;
+            border: 1px solid #E2E8F0;
+        }
+        .btn-table-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+        .btn-table-approve {
+            background: #2563EB;
+            color: #FFFFFF;
+            border-color: #2563EB;
+        }
+        .btn-table-approve:hover {
+            background: #1D4ED8;
+            border-color: #1D4ED8;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        }
+        .btn-table-dispatch {
+            background: #0D9488;
+            color: #FFFFFF;
+            border-color: #0D9488;
+        }
+        .btn-table-dispatch:hover {
+            background: #0F766E;
+            border-color: #0F766E;
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+        }
+        .btn-table-view {
+            background: #FFFFFF;
+            color: #475569;
+            border-color: #CBD5E1;
+        }
+        .btn-table-view:hover {
+            background: #F8FAFC;
+            color: #0F172A;
+            border-color: #94A3B8;
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER IDENTICAL TO TARGET DESIGN -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Control Presupuestario &amp; Compras</div>
+                    <h1 class="inv-header-title">Aprobación Gerencial de Requerimientos</h1>
+                    <div class="inv-header-desc">Supervisión, visto bueno gerencial y autorización de requerimientos internos de abastecimiento.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="cargarAprobaciones()" title="Actualizar bandeja de pedidos">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="refresh-cw" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
+                        <span>Actualizar</span>
+                    </button>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="window.location.href='requerimientos.html'" title="Ir al generador de requerimientos">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-list" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>
+                        <span>Solicitudes</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS WITH SPARKLINES -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1: PENDIENTES DE FIRMA -->
+                <div class="inv-kpi-card" onclick="filtrarEstadoDirecto('PENDIENTE')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clock" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Pendientes de Firma</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiPendientes">0</div>
+                    <div class="inv-kpi-trend positive" id="kpiPendientesTrend">
+                        <span>Requieren Aprobación</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: PRESUPUESTO SOLICITADO -->
+                <div class="inv-kpi-card" onclick="filtrarEstadoDirecto('TODOS')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="coins" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Presupuesto en Espera</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiPresupuesto">S/ 0.00</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Valor acumulado estimado</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: AUTORIZADAS / POR DESPACHAR -->
+                <div class="inv-kpi-card" onclick="filtrarEstadoDirecto('APROBADO')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon purple">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="clipboard-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Autorizadas &middot; Por Enviar</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiAprobadas">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Listas para generar Guía</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: DESPACHADAS / ATENDIDAS -->
+                <div class="inv-kpi-card" onclick="filtrarEstadoDirecto('ATENDIDO')">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue" style="background:#ECFDF5; color:#059669;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Atendidas &middot; Despachadas</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiDespachadas">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Despachadas conforme</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEARCH & FILTER BAR -->
+            <div class="inv-filter-card">
+                <div class="inv-search-input-wrap" style="flex:1; max-width:380px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    <input type="text" id="busquedaReq" placeholder="Buscar por código REQ, solicitante o área..." oninput="filtrarTabla()">
+                </div>
+
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <select class="inv-select-modern" id="filtroSede" onchange="filtrarTabla()">
+                        <option value="">Todas las áreas</option>
+                        <option value="Almacén Central Mesa Redonda">Almacén Central Mesa Redonda</option>
+                        <option value="Tienda Mesa Redonda (Área Ventas)">Tienda Mesa Redonda (Área Ventas)</option>
+                    </select>
+
+                    <select class="inv-select-modern" id="filtroEstado" onchange="filtrarTabla()">
+                        <option value="">Todos los estados</option>
+                        <option value="PENDIENTE" selected>Pendientes de Aprobación</option>
+                        <option value="APROBADO">Aprobadas / Por Despachar</option>
+                        <option value="ATENDIDO">Despachadas / Atendidas</option>
+                        <option value="RECHAZADO">Rechazadas</option>
+                    </select>
+
+                    <span style="font-size:12px; font-weight:700; color:#64748B; font-family:var(--font-mono); padding:6px 12px; background:#F1F5F9; border-radius:8px;" id="contadorRegistros">
+                        0 requerimientos
+                    </span>
+                </div>
+            </div>
+
+            <!-- DATA TABLE CARD -->
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                    <div>
+                        <span style="font-weight:800; font-size:14px; color:#0F172A;">Bandeja de Requerimientos Internos</span>
+                        <span style="font-size:12px; color:#64748B; margin-left:8px;">Evaluación gerencial y visto bueno de compras</span>
+                    </div>
+                    <span style="font-size:11.5px; color:#64748B; font-weight:600;">Sede Jr. Cusco &middot; Mesa Redonda</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table" style="margin:0; width:100%;">
+                        <thead>
+                            <tr style="background:#F8FAFC;">
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">N° Requerimiento</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Área Solicitante</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Fecha</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Prioridad</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Ítems &amp; Presupuesto</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Estado</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos">
+                            <tr>
+                                <td colspan="7" style="text-align:center; padding:40px; color:#64748B;">
+                                    <div style="display:inline-block; border:3px solid #E2E8F0; border-top-color:#2563EB; border-radius:50%; width:24px; height:24px; animation:spin 1s linear infinite; margin-bottom:8px;"></div>
+                                    <div>Cargando requerimientos...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL VER DETALLE REQUERIMIENTO -->
+<div id="modalDetalleReq" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:99999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+    <div class="modal-box-modern" style="max-width:760px; width:100%; background:#FFFFFF; border-radius:16px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); border:1px solid #E2E8F0; overflow:hidden; display:flex; flex-direction:column; max-height:90vh;">
+        <div style="padding:18px 24px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#F8FAFC;">
+            <div>
+                <div style="font-size:16px; font-weight:800; color:#0F172A;" id="modalTituloReq">Requerimiento REQ-2026-0001</div>
+                <div style="font-size:12px; color:#64748B;" id="modalSubtituloReq">Filial Cusco &middot; Solicitado por Administrador</div>
+            </div>
+            <button type="button" onclick="cerrarModalDetalle()" style="background:transparent; border:none; color:#64748B; font-size:20px; cursor:pointer; width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center;">&times;</button>
+        </div>
+
+        <div style="padding:20px 24px; overflow-y:auto; flex:1;">
+            <!-- INFO SUMMARY PILLS -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:20px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px;">
+                <div>
+                    <span style="font-size:11px; color:#64748B; text-transform:uppercase; font-weight:700;">Fecha de Solicitud</span>
+                    <div style="font-size:13px; font-weight:700; color:#0F172A;" id="modalFechaReq">-</div>
+                </div>
+                <div>
+                    <span style="font-size:11px; color:#64748B; text-transform:uppercase; font-weight:700;">Prioridad</span>
+                    <div id="modalPrioridadReq">-</div>
+                </div>
+                <div>
+                    <span style="font-size:11px; color:#64748B; text-transform:uppercase; font-weight:700;">Total Presupuestado</span>
+                    <div style="font-size:14px; font-weight:800; color:#0F172A; font-family:var(--font-mono);" id="modalTotalReq">S/ 0.00</div>
+                </div>
+                <div>
+                    <span style="font-size:11px; color:#64748B; text-transform:uppercase; font-weight:700;">Estado Actual</span>
+                    <div id="modalEstadoReq">-</div>
+                </div>
+            </div>
+
+            <div style="font-size:13px; font-weight:800; color:#0F172A; margin-bottom:10px;">Artículos Solicitados &amp; Stock en Mesa Redonda</div>
+
+            <div style="border:1px solid #E2E8F0; border-radius:10px; overflow:hidden; margin-bottom:16px;">
+                <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+                    <thead>
+                        <tr style="background:#F1F5F9; text-align:left; color:#475569; font-size:11px; text-transform:uppercase;">
+                            <th style="padding:8px 12px;">Código</th>
+                            <th style="padding:8px 12px;">Producto / Descripción</th>
+                            <th style="padding:8px 12px; text-align:center;">Stock Central</th>
+                            <th style="padding:8px 12px; text-align:center;">Cant. Pedida</th>
+                            <th style="padding:8px 12px; text-align:right;">Costo Est.</th>
+                            <th style="padding:8px 12px; text-align:right;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalTbodyItems">
+                        <tr><td colspan="6" style="text-align:center; padding:20px; color:#64748B;">Cargando lista de artículos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="modalObservacionesBox" style="font-size:12px; color:#475569; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; padding:10px 14px; margin-bottom:12px; display:none;">
+                <strong style="color:#B45309;">Motivo / Justificación:</strong> <span id="modalObservacionesTexto"></span>
+            </div>
+        </div>
+
+        <div style="padding:14px 24px; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#F8FAFC;" id="modalFooterActions">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalDetalle()">Cerrar</button>
+            <div id="modalDynamicButtons" style="display:flex; gap:8px;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let todosRequerimientos = [];
+
+function filtrarEstadoDirecto(estado) {
+    const select = document.getElementById('filtroEstado');
+    if (estado === 'TODOS') {
+        select.value = '';
+    } else {
+        select.value = estado;
+    }
+    filtrarTabla();
+}
+
+async function cargarAprobaciones() {
+    const tbody = document.getElementById('tablaDatos');
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="7" style="text-align:center; padding:40px; color:#64748B;">
+                <div style="display:inline-block; border:3px solid #E2E8F0; border-top-color:#2563EB; border-radius:50%; width:24px; height:24px; animation:spin 1s linear infinite; margin-bottom:8px;"></div>
+                <div>Cargando requerimientos...</div>
+            </td>
+        </tr>
+    `;
+
+    try {
+        const res = await fetch('/api/requerimientos');
+        const data = await res.json();
+        todosRequerimientos = data || [];
+
+        // Update KPI summary cards
+        const pendientes = todosRequerimientos.filter(r => r.estado === 'PENDIENTE');
+        const aprobados = todosRequerimientos.filter(r => r.estado === 'APROBADO');
+        const despachados = todosRequerimientos.filter(r => r.estado === 'ATENDIDO');
+        const totalPresupuesto = pendientes.reduce((acc, r) => acc + Number(r.total_estimado || 0), 0);
+
+        document.getElementById('kpiPendientes').textContent = pendientes.length;
+        document.getElementById('kpiPresupuesto').textContent = money(totalPresupuesto);
+        document.getElementById('kpiAprobadas').textContent = aprobados.length;
+        document.getElementById('kpiDespachadas').textContent = despachados.length;
+
+        filtrarTabla();
+    } catch (err) {
+        console.error('Error cargando requerimientos:', err);
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:#DC2626;">Error al cargar requerimientos. Intente nuevamente.</td></tr>`;
+    }
+}
+
+function filtrarTabla() {
+    const q = (document.getElementById('busquedaReq').value || '').toLowerCase().trim();
+    const sede = document.getElementById('filtroSede').value;
+    const estado = document.getElementById('filtroEstado').value;
+
+    const filtrados = todosRequerimientos.filter(r => {
+        const cod = (r.codigo || r.codigo_req || '').toLowerCase();
+        const sol = (r.solicitante || r.usuario_nombre || '').toLowerCase();
+        const filial = (r.filial_origen || r.sede || '').toLowerCase();
+
+        const matchQ = !q || cod.includes(q) || sol.includes(q) || filial.includes(q);
+        const matchSede = !sede || (r.filial_origen === sede || r.sede === sede);
+        const matchEstado = !estado || r.estado === estado;
+
+        return matchQ && matchSede && matchEstado;
+    });
+
+    document.getElementById('contadorRegistros').textContent = `${filtrados.length} ${filtrados.length === 1 ? 'requerimiento' : 'requerimientos'}`;
+    renderTabla(filtrados);
+}
+
+function renderTabla(lista) {
+    const tbody = document.getElementById('tablaDatos');
+    if (!lista || lista.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center; padding:48px 20px; color:#64748B;">
+                    <svg viewBox="0 0 24 24" style="margin-bottom:8px;" class="dt-icon" data-dt-icon="inbox" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg>
+                    <div style="font-weight:700; font-size:14px; color:#334155;">No se encontraron requerimientos</div>
+                    <div style="font-size:12px; color:#94A3B8; margin-top:2px;">Prueba ajustando los filtros de búsqueda o sede.</div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = lista.map(r => {
+        const estado = r.estado || 'PENDIENTE';
+        const codigo = r.codigo || r.codigo_req || `REQ-${r.id}`;
+        const sede = r.filial_origen || r.sede || 'Filial';
+        const solicitante = r.solicitante || r.usuario_nombre || 'Personal';
+        const fecha = r.creado_en ? new Date(r.creado_en).toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '-';
+        const prioridad = (r.prioridad || r.tipo_requerimiento || 'NORMAL').toUpperCase();
+        const total = money(r.total_estimado || 0);
+        const totalItems = r.total_items || (r.detalles ? r.detalles.length : 1);
+        const totalUnds = r.total_unidades || r.cantidad_total || '-';
+
+        let estadoBadge = `<span class="badge-req-status PENDIENTE"><span style="width:6px; height:6px; border-radius:50%; background:#D97706;"></span> PENDIENTE</span>`;
+        let botonesAccion = `
+            <div style="display:flex; gap:6px; justify-content:flex-end;">
+                <button type="button" class="btn-table-action btn-table-view" onclick="verDetalleReq(${r.id})">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="eye" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                    Detalle
+                </button>
+                <button type="button" class="btn-table-action btn-table-approve" onclick="aprobarReq(${r.id}, '${codigo}')">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>
+                    Aprobar
+                </button>
+            </div>
+        `;
+
+        if (estado === 'APROBADO') {
+            estadoBadge = `<span class="badge-req-status APROBADO"><span style="width:6px; height:6px; border-radius:50%; background:#2563EB;"></span> AUTORIZADO</span>`;
+            botonesAccion = `
+                <div style="display:flex; gap:6px; justify-content:flex-end;">
+                    <button type="button" class="btn-table-action btn-table-view" onclick="verDetalleReq(${r.id})">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="eye" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                        Detalle
+                    </button>
+                    <button type="button" class="btn-table-action btn-table-dispatch" onclick="despacharReqDirecto(${r.id}, '${codigo}', '${sede}')">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                        Despachar
+                    </button>
+                </div>
+            `;
+        } else if (estado === 'ATENDIDO') {
+            estadoBadge = `<span class="badge-req-status ATENDIDO"><span style="width:6px; height:6px; border-radius:50%; background:#059669;"></span> DESPACHADO</span>`;
+            botonesAccion = `
+                <div style="display:flex; gap:6px; justify-content:flex-end;">
+                    <button type="button" class="btn-table-action btn-table-view" onclick="verDetalleReq(${r.id})">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="eye" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                        Detalle
+                    </button>
+                    <button type="button" class="btn-table-action btn-table-view" onclick="verDetalleReq(${r.id})">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check-circle" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Atendido
+                    </button>
+                </div>
+            `;
+        } else if (estado === 'RECHAZADO') {
+            estadoBadge = `<span class="badge-req-status RECHAZADO"><span style="width:6px; height:6px; border-radius:50%; background:#DC2626;"></span> RECHAZADO</span>`;
+            botonesAccion = `
+                <div style="display:flex; gap:6px; justify-content:flex-end;">
+                    <button type="button" class="btn-table-action btn-table-view" onclick="verDetalleReq(${r.id})">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="eye" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+                        Detalle
+                    </button>
+                </div>
+            `;
+        }
+
+        return `
+            <tr style="border-bottom:1px solid #F1F5F9;">
+                <td style="padding:14px 18px;">
+                    <div style="font-weight:800; font-family:var(--font-mono); color:#1E293B; font-size:13px;">${codigo}</div>
+                    <span class="priority-tag ${prioridad === 'URGENTE' ? 'URGENTE' : (prioridad === 'ALTA' ? 'ALTA' : 'NORMAL')}">${prioridad}</span>
+                </td>
+                <td style="padding:14px 18px;">
+                    <div style="font-weight:700; color:#0F172A; font-size:13px;">${sede}</div>
+                    <div style="font-size:11.5px; color:#64748B;">Solicita: ${solicitante}</div>
+                </td>
+                <td style="padding:14px 18px;">
+                    <div style="font-family:var(--font-mono); font-size:12.5px; color:#334155; font-weight:600;">${fecha}</div>
+                </td>
+                <td style="padding:14px 18px;">
+                    <span class="priority-tag ${prioridad === 'URGENTE' ? 'URGENTE' : 'NORMAL'}">${prioridad}</span>
+                </td>
+                <td style="padding:14px 18px;">
+                    <div style="font-weight:800; font-family:var(--font-mono); color:#0F172A; font-size:13.5px;">${total}</div>
+                    <div style="font-size:11.5px; color:#64748B;">${totalItems} ítems &middot; ${totalUnds} und.</div>
+                </td>
+                <td style="padding:14px 18px;">
+                    ${estadoBadge}
+                </td>
+                <td style="padding:14px 18px; text-align:right;">
+                    ${botonesAccion}
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+async function verDetalleReq(id) {
+    try {
+        const res = await fetch(`/api/requerimientos/${id}`);
+        if (!res.ok) throw new Error('No se pudo obtener el detalle del requerimiento.');
+        const reqData = await res.json();
+
+        const codigo = reqData.codigo || reqData.codigo_req || `REQ-${reqData.id}`;
+        const sede = reqData.filial_origen || reqData.sede || 'Filial';
+        const solicitante = reqData.solicitante || reqData.usuario_nombre || 'Usuario';
+        const fecha = reqData.creado_en ? new Date(reqData.creado_en).toLocaleString('es-PE') : '-';
+        const estado = reqData.estado || 'PENDIENTE';
+
+        document.getElementById('modalTituloReq').textContent = `Requerimiento ${codigo}`;
+        document.getElementById('modalSubtituloReq').textContent = `${sede} &middot; Solicitado por ${solicitante}`;
+        document.getElementById('modalFechaReq').textContent = fecha;
+        document.getElementById('modalTotalReq').textContent = money(reqData.total_estimado || 0);
+
+        const prioridad = (reqData.prioridad || reqData.tipo_requerimiento || 'NORMAL').toUpperCase();
+        document.getElementById('modalPrioridadReq').innerHTML = `<span class="priority-tag ${prioridad === 'URGENTE' ? 'URGENTE' : 'NORMAL'}">${prioridad}</span>`;
+
+        let estadoBadgeHtml = `<span class="badge-req-status ${estado}">${estado}</span>`;
+        document.getElementById('modalEstadoReq').innerHTML = estadoBadgeHtml;
+
+        if (reqData.observaciones || reqData.motivo) {
+            document.getElementById('modalObservacionesTexto').textContent = reqData.observaciones || reqData.motivo;
+            document.getElementById('modalObservacionesBox').style.display = 'block';
+        } else {
+            document.getElementById('modalObservacionesBox').style.display = 'none';
+        }
+
+        const items = reqData.items || reqData.detalles || [];
+        const tbodyItems = document.getElementById('modalTbodyItems');
+        if (items.length === 0) {
+            tbodyItems.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:16px; color:#64748B;">No se encontraron líneas de artículos.</td></tr>`;
+        } else {
+            tbodyItems.innerHTML = items.map(it => {
+                const stockCentral = Number(it.stock_central ?? it.stock ?? it.stock_actual_sistema ?? 0);
+                const cant = Number(it.cantidad || it.cantidad_requerida || 0);
+                const stockAlcanza = stockCentral >= cant;
+                const stockPill = stockAlcanza 
+                    ? `<span style="color:#059669; font-weight:700; font-family:var(--font-mono);">${stockCentral}</span>`
+                    : `<span style="color:#DC2626; font-weight:700; font-family:var(--font-mono);" title="Stock insuficiente en Breña">${stockCentral} (Alerta)</span>`;
+
+                return `
+                    <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:8px 12px; font-family:var(--font-mono); font-weight:700; color:#475569;">${it.codigo || it.producto_codigo || '-'}</td>
+                        <td style="padding:8px 12px;">
+                            <div style="font-weight:600; color:#0F172A;">${it.nombre || it.producto_nombre || 'Artículo'}</div>
+                            ${it.categoria_nombre ? `<div style="font-size:11px; color:#64748B;">${it.categoria_nombre}</div>` : ''}
+                        </td>
+                        <td style="padding:8px 12px; text-align:center;">${stockPill}</td>
+                        <td style="padding:8px 12px; text-align:center; font-weight:800; font-family:var(--font-mono); color:#0F172A;">${cant}</td>
+                        <td style="padding:8px 12px; text-align:right; font-family:var(--font-mono); color:#475569;">${money(it.costo_estimado || it.costo_unitario || 0)}</td>
+                        <td style="padding:8px 12px; text-align:right; font-family:var(--font-mono); font-weight:700; color:#0F172A;">${money(it.subtotal || it.subtotal_estimado || (cant * (it.costo_estimado || it.costo_unitario || 0)))}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Configure footer buttons according to status
+        const dynBtns = document.getElementById('modalDynamicButtons');
+        dynBtns.innerHTML = '';
+        if (estado === 'PENDIENTE') {
+            dynBtns.innerHTML = `
+                <button type="button" class="btn btn-primary" style="background:#2563EB; border-color:#2563EB;" onclick="cerrarModalDetalle(); aprobarReq(${reqData.id}, '${codigo}')">
+                    <svg class="dt-icon" data-dt-icon="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg> Aprobar Requerimiento
+                </button>
+            `;
+        } else if (estado === 'APROBADO') {
+            dynBtns.innerHTML = `
+                <button type="button" class="btn btn-primary" style="background:#0D9488; border-color:#0D9488;" onclick="cerrarModalDetalle(); despacharReqDirecto(${reqData.id}, '${codigo}', '${sede}')">
+                    Despachar / Atender Requerimiento
+                </button>
+            `;
+        }
+
+        const modal = document.getElementById('modalDetalleReq');
+        modal.style.display = 'flex';
+    } catch (err) {
+        mostrarToast(err.message, 'error');
+    }
+}
+
+function cerrarModalDetalle() {
+    document.getElementById('modalDetalleReq').style.display = 'none';
+}
+
+async function aprobarReq(id, codigo) {
+    mostrarConfirmacion({
+        titulo: 'Autorizar Requerimiento',
+        mensaje: `¿Deseas dar el visto bueno al requerimiento ${codigo}? Almacén Central Mesa Redonda procederá con la entrega interna.`,
+        textoConfirmar: 'Sí, Aprobar',
+        tipo: 'primary',
+        onConfirm: async () => {
+            try {
+                const res = await fetch(`/api/requerimientos/${id}/estado`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estado: 'APROBADO' })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Error al aprobar requerimiento.');
+                mostrarToast(`Requerimiento ${codigo} aprobado exitosamente.`, 'success');
+                await cargarAprobaciones();
+            } catch (e) {
+                mostrarToast(e.message, 'error');
+            }
+        }
+    });
+}
+
+async function despacharReqDirecto(id, codigo, sede) {
+    mostrarConfirmacion({
+        titulo: 'Atención & Entrega de Requerimiento',
+        mensaje: `¿Deseas registrar la salida física y entrega interna para ${codigo} solicitada por "${sede}"?`,
+        textoConfirmar: 'Confirmar Entrega',
+        tipo: 'primary',
+        onConfirm: async () => {
+            try {
+                const res = await fetch(`/api/requerimientos/${id}/atender-transferencia`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chofer_transporte: 'Entrega Interna en Tienda' })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Error al despachar transferencia.');
+                mostrarToast(`Requerimiento ${codigo} despachado. Guía ${data.codigo_transferencia} emitida.`, 'success');
+                await cargarAprobaciones();
+            } catch (e) {
+                mostrarToast(e.message, 'error');
+            }
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarAprobaciones();
+});
+</script>
+</body>
+</html>
+

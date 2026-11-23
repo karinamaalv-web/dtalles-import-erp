@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alertas de stock · D'Talles Import S.A.C.</title>
+<link rel="stylesheet" href="css/style.css?v=2026.11.08">
+<link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/alerts-stock.css?v=2026.10.03.3">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body class="alerts-page">
+<div class="app-container">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="main-wrapper">
+<header class="topbar" id="topbar"></header>
+<main class="content-area">
+<header class="alerts-heading">
+<div><h1 class="alerts-title">Alertas de existencias</h1><p>Revisa los productos que necesitan reposición.</p></div>
+<div class="alerts-heading-actions">
+<button type="button" class="btn btn-outline" id="btnActualizarAlertas" onclick="cargarAlertas()"><svg class="dt-icon" data-dt-icon="refresh-cw" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"></svg> Actualizar</button>
+<a class="btn btn-primary" href="requerimientos.html"><svg class="dt-icon" data-dt-icon="file-text" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"></svg> Generar pedido</a>
+</div>
+</header>
+<section class="alerts-summary" aria-label="Resumen de existencias" aria-live="polite">
+<div class="alerts-metric"><span class="alerts-metric-label">Stock bajo</span><strong class="alerts-metric-value is-warning" id="kpiCriticos">—</strong><span class="alerts-metric-note" id="notaStockBajo">Consultando productos</span></div>
+<div class="alerts-metric"><span class="alerts-metric-label">Agotados</span><strong class="alerts-metric-value" id="kpiAgotados">—</strong><span class="alerts-metric-note" id="notaAgotados">Consultando existencias</span></div>
+<div class="alerts-metric"><span class="alerts-metric-label">Reposición estimada</span><strong class="alerts-metric-value" id="kpiInversionRepo">—</strong><span class="alerts-metric-note">Referencia: 24 und. por producto</span></div>
+<div class="alerts-metric alerts-metric-status"><span class="alerts-metric-label">Estado del inventario</span><strong class="alerts-inventory-state" id="kpiEstadoRepo" data-state="loading">Consultando</strong><span class="alerts-metric-note" id="notaEstadoRepo">Actualizando información</span></div>
+</section>
+<section class="alerts-panel" aria-labelledby="tituloReposicion">
+<div class="alerts-toolbar">
+<div class="alerts-tabs" role="group" aria-label="Nivel de existencias">
+<button type="button" class="alerts-tab is-active" id="tabTodasAlertas" aria-pressed="true" onclick="cambiarTabAlertas('todos')">Todos <span id="countTodasAlertas">(—)</span></button>
+<button type="button" class="alerts-tab" id="tabBajasAlertas" aria-pressed="false" onclick="cambiarTabAlertas('bajo')">Stock bajo <span id="countBajasAlertas">(—)</span></button>
+</div>
+<div class="alerts-search-tools">
+<label class="alerts-search" for="busquedaAlertas"><svg class="dt-icon" data-dt-icon="search" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="ui-sr-only">Buscar por producto, SKU o categoría</span><input type="search" id="busquedaAlertas" placeholder="Buscar por producto o SKU" oninput="filtrarAlertas()"></label>
+<button type="button" class="btn btn-outline" id="btnFiltrosAlertas" aria-controls="panelFiltrosAlertas" aria-expanded="false" onclick="alternarFiltrosAlertas()"><svg class="dt-icon" data-dt-icon="list-filter" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"></svg> Filtrar</button>
+</div>
+</div>
+<div class="alerts-filters" id="panelFiltrosAlertas" hidden>
+<div class="filter-field"><label for="filtroEstadoAlertas">Estado</label><select id="filtroEstadoAlertas" onchange="filtrarAlertas()"><option value="todos">Todos los estados</option><option value="bajo">Stock bajo</option><option value="agotado">Agotados</option></select></div>
+<div class="filter-field"><label for="filtroCategoriaAlertas">Categoría</label><select id="filtroCategoriaAlertas" onchange="filtrarAlertas()"><option value="">Todas las categorías</option></select></div>
+<button type="button" class="alerts-clear" onclick="limpiarFiltrosAlertas()">Limpiar filtros</button>
+</div>
+<div class="alerts-panel-heading"><h2 id="tituloReposicion">Productos por reponer</h2><span>Breña · Almacén central</span></div>
+<div class="alerts-table-wrap">
+<table class="alerts-products-table"><thead><tr><th>Producto</th><th>SKU</th><th>Stock actual</th><th>Mínimo</th><th>Sugerido</th><th>Acción</th></tr></thead>
+<tbody id="tablaDatos"><tr><td colspan="6" class="table-state" role="status">Consultando existencias…</td></tr></tbody></table>
+</div>
+<footer class="alerts-table-footer"><span id="contadorRegistros" aria-live="polite">Consultando productos…</span><span class="alerts-rule-note">Cantidad sugerida según el mínimo configurado, desde 24 und.</span><span id="rangoAlertas">—</span></footer>
+</section>
+<div id="modalNotificarEmail" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:1000; align-items:center; justify-content:center; padding:16px;">
+                <div style="background:#FFFFFF; width:100%; max-width:560px; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column; max-height:90vh;">
+                    <div style="background:#0F172A; color:#FFFFFF; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span style="background:#F59E0B; color:#0F172A; font-size:11px; font-weight:800; padding:2px 8px; border-radius:4px;">ALERTA INTERNA</span>
+                            <h3 style="margin:0; font-size:16px; font-weight:700;">Enviar Alerta de Stock por Correo</h3>
+                        </div>
+                        <button type="button" onclick="cerrarModalNotificarEmail()" style="background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:20px;">&times;</button>
+                    </div>
+
+                    <div style="padding:20px; overflow-y:auto; flex:1;">
+                        <div style="background:#FEF2F2; border-left:4px solid #DC2626; border-radius:6px; padding:12px 14px; margin-bottom:16px;">
+                            <strong style="color:#991B1B; font-size:13px; display:block;"><svg class="dt-icon" data-dt-icon="triangle-alert" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg> Resumen del reporte a emitir:</strong>
+                            <p style="font-size:12.5px; color:#7F1D1D; margin:4px 0 0 0;" id="resumenModalTexto">
+                                Se enviará el reporte detallado con los artículos críticos detectados a los colaboradores seleccionados.
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom:16px;">
+                            <label style="display:block; font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:8px;">Colaboradores y Áreas a Notificar:</label>
+                            
+                            <label style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; cursor:pointer;">
+                                <input type="checkbox" id="chkCompras" checked style="accent-color:#F59E0B; width:16px; height:16px;">
+                                <span><strong>Jefatura de Compras:</strong> compras@dtallesimport.com.pe</span>
+                            </label>
+
+                            <label style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; cursor:pointer;">
+                                <input type="checkbox" id="chkAlmacen" checked style="accent-color:#F59E0B; width:16px; height:16px;">
+                                <span><strong>Almacén Central Breña:</strong> almacen.central@dtallesimport.com.pe</span>
+                            </label>
+
+                            <label style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; cursor:pointer;">
+                                <input type="checkbox" id="chkGerencia" checked style="accent-color:#F59E0B; width:16px; height:16px;">
+                                <span><strong>Supervisión Gerencial:</strong> gerencia@dtallesimport.com.pe</span>
+                            </label>
+                        </div>
+
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Agregar otro correo adicional (Opcional):</label>
+                            <input type="email" id="emailAdicional" placeholder="ejemplo.supervisor@gmail.com" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; outline:none;">
+                        </div>
+                    </div>
+
+                    <div style="padding:14px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:flex-end; gap:10px;">
+                        <button type="button" class="btn btn-outline" onclick="cerrarModalNotificarEmail()">Cancelar</button>
+                        <button type="button" class="btn-yellow-hero" id="btnEnviarCorreoAlerta" onclick="ejecutarEnvioAlertaStockEmail()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="mail" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                            <span>Enviar Alerta por Correo Ahora</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        
+</main></div></div>
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script src="js/alerts-stock.js?v=2026.10.03.3"></script>
+<script>
+function abrirModalNotificarEmail() {
+    const total = _productosAlertas.length || listaCriticosCache.length;
+    const resText = document.getElementById('resumenModalTexto');
+    if (resText) resText.textContent = `Se enviará el reporte con ${total} artículo(s) por debajo del stock mínimo para coordinar la reposición inmediata.`;
+    const modal = document.getElementById('modalNotificarEmail');
+    if (modal) modal.style.display = 'flex';
+}
+
+function cerrarModalNotificarEmail() {
+    const modal = document.getElementById('modalNotificarEmail');
+    if (modal) modal.style.display = 'none';
+}
+
+async function ejecutarEnvioAlertaStockEmail() {
+    const btn = document.getElementById('btnEnviarCorreoAlerta');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Enviando notificación...</span>';
+    }
+
+    const destinatarios = [];
+    if (document.getElementById('chkCompras')?.checked) destinatarios.push('compras@dtallesimport.com.pe');
+    if (document.getElementById('chkAlmacen')?.checked) destinatarios.push('almacen.central@dtallesimport.com.pe');
+    if (document.getElementById('chkGerencia')?.checked) destinatarios.push('gerencia@dtallesimport.com.pe');
+    
+    const extra = (document.getElementById('emailAdicional')?.value || '').trim();
+    if (extra && extra.includes('@')) destinatarios.push(extra);
+
+    try {
+        const res = await fetch('/api/notificaciones/enviar-alerta-stock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                productos: _productosAlertas,
+                destinatarios
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al enviar');
+
+        cerrarModalNotificarEmail();
+        alert(mensajeResultadoNotificacionAlerta(data));
+        await cargarHistorialEmails();
+    } catch (err) {
+        mostrarToast(err.message || 'No se pudo enviar la alerta. Revisa la conexión y vuelve a intentar.', 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="mail" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span>Enviar Alerta por Correo Ahora</span>';
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const usuario = await protegerPagina();
+        if (!usuario) return;
+        renderLayout(usuario);
+    } catch (e) {
+        console.warn('Sesión offline/local:', e);
+    }
+    
+    await cargarAlertas();
+    await cargarHistorialEmails();
+});
+
+</script>
+</body>
+</html>

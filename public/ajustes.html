@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toma de Inventario &amp; Conteo Físico &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <style>
+        .input-conteo {
+            width: 80px;
+            padding: 6px 8px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 13.5px;
+            border: 1.5px solid var(--border-card);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: var(--transition);
+            background: #FFFFFF;
+        }
+        .input-conteo:focus {
+            border-color: var(--brand-gold);
+            box-shadow: 0 0 0 2px var(--brand-gold-subtle);
+        }
+        .diff-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 11.5px;
+        }
+        .diff-zero {
+            background: var(--status-ok-bg);
+            color: var(--status-ok);
+            border: 1px solid rgba(46, 125, 50, 0.2);
+        }
+        .diff-neg {
+            background: var(--status-alert-bg);
+            color: var(--status-alert);
+            border: 1px solid rgba(198, 40, 40, 0.2);
+        }
+        .diff-pos {
+            background: var(--brand-gold-light);
+            color: var(--brand-gold-dark);
+            border: 1px solid rgba(212, 165, 30, 0.3);
+        }
+        .table-prod-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            border: 1px solid var(--border-card);
+            background: #FAFAFA;
+            flex-shrink: 0;
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- CABECERA OPERATIVA -->
+            <div class="panel-card" style="margin-bottom:20px; padding:20px 24px;">
+                <div class="panel-card-header" style="margin-bottom:0; flex-wrap:wrap; gap:16px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Auditoría Física &middot; Almacén Central WMS</div>
+                        <h1 style="font-family:var(--font-serif); font-size:24px; font-weight:700; color:var(--text-heading); margin:0;">Toma de Inventario &amp; Conteo Físico</h1>
+                        <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">D'Talles Import S.A.C. &middot; RUC 20602278043 &middot; Conciliación de existencias en estante vs. sistema y regularización de mermas</p>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn btn-outline" onclick="exportarActaCSV()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                            <span>Descargar Excel</span>
+                        </button>
+                        <button type="button" class="btn btn-gold" onclick="imprimirActaOficialPDF()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                            <span>Imprimir Acta Oficial (PDF)</span>
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="cargarInventarioConteo()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="refresh-cw" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
+                            <span>Refrescar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FICHA TÉCNICA KPI STRIP (5 MÉTRICAS DE AUDITORÍA) -->
+            <div class="kpi-editorial-strip" style="grid-template-columns: repeat(5, 1fr); margin-bottom:20px;">
+                <div class="kpi-spec-item">
+                    <div class="kpi-spec-label">Total SKUs Auditados</div>
+                    <div class="kpi-spec-value" id="kpiTotalSkus">0</div>
+                    <div class="kpi-spec-sub">Catálogo de existencias</div>
+                </div>
+
+                <div class="kpi-spec-item">
+                    <div class="kpi-spec-label">Conteo Cuadrado (100%)</div>
+                    <div class="kpi-spec-value" id="kpiCuadrados" style="color:var(--status-success-text);">0</div>
+                    <div class="kpi-spec-sub">Sin variación física</div>
+                </div>
+
+                <div class="kpi-spec-item">
+                    <div class="kpi-spec-label">Mermas / Faltantes</div>
+                    <div class="kpi-spec-value" id="kpiFaltantes" style="color:var(--status-danger);">0 und.</div>
+                    <div class="kpi-spec-sub">Roturas o diferencias</div>
+                </div>
+
+                <div class="kpi-spec-item">
+                    <div class="kpi-spec-label">Sobrantes Físicos</div>
+                    <div class="kpi-spec-value" id="kpiSobrantes">0 und.</div>
+                    <div class="kpi-spec-sub">Excedente en estantes</div>
+                </div>
+
+                <div class="kpi-spec-item">
+                    <div class="kpi-spec-label">Impacto Valorizado</div>
+                    <div class="kpi-spec-value" id="kpiImpactoValorizado">S/ 0.00</div>
+                    <div class="kpi-spec-sub">Variación económica neta</div>
+                </div>
+            </div>
+
+            <!-- TABLA PRINCIPAL DE CONTEO Y AJUSTE -->
+            <div class="table-panel">
+                <div class="table-panel-header" style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span style="font-family:var(--font-serif); font-weight:700; font-size:15px; color:var(--text-heading);">Planilla de Conteo Físico por Estantería</span>
+                        <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Ingresa la cantidad física contada para conciliar el stock</span>
+                    </div>
+
+                    <!-- FILTROS EN LÍNEA -->
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                        <div style="position:relative;">
+                            <input type="text" id="filtroSearch" placeholder="Buscar por SKU, nombre..." style="padding:8px 12px 8px 34px; font-size:13px; border:1px solid var(--border-card); border-radius:var(--radius-md); min-width:240px; outline:none; font-family:var(--font-main);" oninput="filtrarConteoTabla()">
+                            <svg viewBox="0 0 24 24" style="position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--text-subtle);" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                        </div>
+
+                        <select id="filtroCategoria" style="padding:8px 12px; font-size:13px; border:1px solid var(--border-card); border-radius:var(--radius-md); outline:none; font-family:var(--font-main); background:#fff;" onchange="filtrarConteoTabla()">
+                            <option value="TODAS">Todas las Categorías</option>
+                        </select>
+
+                        <select id="filtroEstadoCuadre" style="padding:8px 12px; font-size:13px; border:1px solid var(--border-card); border-radius:var(--radius-md); outline:none; font-family:var(--font-main); background:#fff;" onchange="filtrarConteoTabla()">
+                            <option value="TODOS">Todos los Estados</option>
+                            <option value="DESCUADRADOS">Solo Descuadrados (Faltantes/Sobrantes)</option>
+                            <option value="CUADRADOS">Solo Cuadrados</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Artículo / SKU</th>
+                                <th>Línea / Familia</th>
+                                <th style="text-align:center;">Stock Sistema</th>
+                                <th style="text-align:center; width:120px;">Conteo Físico</th>
+                                <th style="text-align:center;">Variación / Diferencia</th>
+                                <th>Motivo de Regularización</th>
+                                <th style="text-align:right;">Acción de Ajuste</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaConteoTbody">
+                            <tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted);">Cargando catálogo para conteo físico...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let productosData = [];
+let conteoFisicoMap = {};
+let motivoMap = {};
+
+async function cargarInventarioConteo() {
+    try {
+        const [resProds, resCats] = await Promise.all([
+            fetch('/api/productos'),
+            fetch('/api/productos/categorias')
+        ]);
+
+        productosData = await resProds.json();
+        const cats = await resCats.json();
+
+        const selectCat = document.getElementById('filtroCategoria');
+        selectCat.innerHTML = '<option value="TODAS">Todas las Categorías</option>' + 
+            cats.map(c => '<option value="' + c.id + '">' + c.nombre + '</option>').join('');
+
+        productosData.forEach(p => {
+            if (conteoFisicoMap[p.id] === undefined) {
+                conteoFisicoMap[p.id] = Number(p.stock);
+            }
+            if (motivoMap[p.id] === undefined) {
+                motivoMap[p.id] = 'Conteo Físico Periódico';
+            }
+        });
+
+        actualizarMetricasConteo();
+        filtrarConteoTabla();
+
+    } catch (err) {
+        console.error(err);
+        mostrarToast('Error al cargar inventario para conteo físico.', 'error');
+    }
+}
+
+function actualizarMetricasConteo() {
+    let cuadrados = 0;
+    let faltantesUnd = 0;
+    let sobrantesUnd = 0;
+    let impactoMonetario = 0;
+
+    productosData.forEach(p => {
+        const sistema = Number(p.stock);
+        const fisico = Number(conteoFisicoMap[p.id] ?? sistema);
+        const diff = fisico - sistema;
+        const costo = Number(p.costo) || 0;
+
+        if (diff === 0) {
+            cuadrados++;
+        } else if (diff < 0) {
+            faltantesUnd += Math.abs(diff);
+            impactoMonetario -= Math.abs(diff) * costo;
+        } else {
+            sobrantesUnd += diff;
+            impactoMonetario += diff * costo;
+        }
+    });
+
+    document.getElementById('kpiTotalSkus').textContent = productosData.length;
+    document.getElementById('kpiCuadrados').textContent = cuadrados + ' SKUs';
+    document.getElementById('kpiFaltantes').textContent = faltantesUnd + ' und.';
+    document.getElementById('kpiSobrantes').textContent = sobrantesUnd + ' und.';
+    document.getElementById('kpiImpactoValorizado').textContent = money(impactoMonetario);
+}
+
+function filtrarConteoTabla() {
+    const q = (document.getElementById('filtroSearch').value || '').toLowerCase();
+    const catFiltro = document.getElementById('filtroCategoria').value;
+    const estadoCuadre = document.getElementById('filtroEstadoCuadre').value;
+
+    let lista = productosData;
+
+    if (catFiltro !== 'TODAS') {
+        lista = lista.filter(p => String(p.categoria_id) === String(catFiltro));
+    }
+
+    if (q) {
+        lista = lista.filter(p => 
+            (p.nombre || '').toLowerCase().includes(q) ||
+            (p.codigo || '').toLowerCase().includes(q)
+        );
+    }
+
+    if (estadoCuadre === 'DESCUADRADOS') {
+        lista = lista.filter(p => {
+            const sistema = Number(p.stock);
+            const fisico = Number(conteoFisicoMap[p.id] ?? sistema);
+            return fisico !== sistema;
+        });
+    } else if (estadoCuadre === 'CUADRADOS') {
+        lista = lista.filter(p => {
+            const sistema = Number(p.stock);
+            const fisico = Number(conteoFisicoMap[p.id] ?? sistema);
+            return fisico === sistema;
+        });
+    }
+
+    const tbody = document.getElementById('tablaConteoTbody');
+    if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted);">No se encontraron artículos con esos filtros.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = lista.map(p => {
+        const sistema = Number(p.stock);
+        const fisico = Number(conteoFisicoMap[p.id] ?? sistema);
+        const diff = fisico - sistema;
+        const fotoUrl = obtenerFotoProducto(p.codigo, p.categoria_nombre, p.nombre);
+
+        let diffBadge = '<span class="diff-badge diff-zero">Cuadrado (0)</span>';
+        if (diff < 0) {
+            diffBadge = '<span class="diff-badge diff-neg">Merma (' + diff + ' und)</span>';
+        } else if (diff > 0) {
+            diffBadge = '<span class="diff-badge diff-pos">Sobrante (+' + diff + ' und)</span>';
+        }
+
+        const esModificado = diff !== 0;
+
+        return '<tr id="row-prod-' + p.id + '">' +
+            '<td>' +
+                '<div style="display:flex; align-items:center; gap:12px;">' +
+                    '<img src="' + fotoUrl + '" alt="' + p.nombre + '" class="table-prod-thumb" onerror="this.src=\'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=150&q=80\'">' +
+                    '<div>' +
+                        '<div style="font-weight:700; color:var(--text-heading); font-size:13.5px;">' + p.nombre + '</div>' +
+                        '<span class="sku-tag" style="font-size:11px;">' + p.codigo + '</span>' +
+                    '</div>' +
+                '</div>' +
+            '</td>' +
+            '<td>' +
+                '<span style="font-size:12.5px; font-weight:600; color:var(--text-muted);">' + (p.categoria_nombre || 'General') + '</span>' +
+            '</td>' +
+            '<td style="text-align:center;">' +
+                '<strong style="font-family:var(--font-mono); font-size:14px; color:var(--text-heading);">' + sistema + '</strong> <span style="font-size:11px; color:var(--text-muted);">und.</span>' +
+            '</td>' +
+            '<td style="text-align:center;">' +
+                '<input type="number" min="0" class="input-conteo" id="input-conteo-' + p.id + '" value="' + fisico + '" oninput="cambiarConteo(' + p.id + ', this.value)" onfocus="this.select()">' +
+            '</td>' +
+            '<td style="text-align:center;" id="cell-diff-' + p.id + '">' +
+                diffBadge +
+            '</td>' +
+            '<td>' +
+                '<select id="select-motivo-' + p.id + '" style="width:100%; padding:6px 10px; font-size:12px; border:1px solid var(--border-card); border-radius:var(--radius-sm); outline:none; background:#fff;" onchange="cambiarMotivo(' + p.id + ', this.value)">' +
+                    '<option value="Conteo Físico Periódico" ' + (motivoMap[p.id] === 'Conteo Físico Periódico' ? 'selected' : '') + '>Conteo Físico Periódico</option>' +
+                    '<option value="Merma por Rotura de Mercadería" ' + (motivoMap[p.id] === 'Merma por Rotura de Mercadería' ? 'selected' : '') + '>Merma por Rotura (Vajilla/Termos)</option>' +
+                    '<option value="Diferencia en Despacho Anterior" ' + (motivoMap[p.id] === 'Diferencia en Despacho Anterior' ? 'selected' : '') + '>Diferencia en Despacho Anterior</option>' +
+                    '<option value="Sobrante de Lote de Importación" ' + (motivoMap[p.id] === 'Sobrante de Lote de Importación' ? 'selected' : '') + '>Sobrante de Lote Importado</option>' +
+                '</select>' +
+            '</td>' +
+            '<td style="text-align:right;">' +
+                '<button type="button" id="btn-ajuste-' + p.id + '" class="btn ' + (esModificado ? 'btn-gold' : 'btn-outline') + '" style="padding:6px 12px; font-size:12px;" onclick="guardarAjusteIndividual(' + p.id + ')" ' + (!esModificado ? 'title="Stock ya coincide"' : '') + '>' +
+                    '<svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>' +
+                    '<span style="margin-left:4px;">Aplicar Ajuste</span>' +
+                '</button>' +
+            '</td>' +
+        '</tr>';
+    }).join('');
+}
+
+function cambiarConteo(id, val) {
+    const num = Math.max(0, parseInt(val) || 0);
+    conteoFisicoMap[id] = num;
+    actualizarMetricasConteo();
+    
+    const p = productosData.find(it => it.id === id);
+    if (!p) return;
+    
+    const sistema = Number(p.stock);
+    const diff = num - sistema;
+
+    // Actualizar badge visual en la fila sin re-renderizar la tabla para no perder foco
+    const cellDiff = document.getElementById('cell-diff-' + id);
+    const btnAjuste = document.getElementById('btn-ajuste-' + id);
+    const selectMotivo = document.getElementById('select-motivo-' + id);
+
+    if (cellDiff) {
+        if (diff === 0) {
+            cellDiff.innerHTML = '<span class="diff-badge diff-zero">Cuadrado (0)</span>';
+        } else if (diff < 0) {
+            cellDiff.innerHTML = '<span class="diff-badge diff-neg">Merma (' + diff + ' und)</span>';
+        } else {
+            cellDiff.innerHTML = '<span class="diff-badge diff-pos">Sobrante (+' + diff + ' und)</span>';
+        }
+    }
+
+    if (btnAjuste) {
+        if (diff !== 0) {
+            btnAjuste.className = 'btn btn-gold';
+            btnAjuste.removeAttribute('title');
+        } else {
+            btnAjuste.className = 'btn btn-outline';
+            btnAjuste.setAttribute('title', 'Stock ya coincide');
+        }
+    }
+
+    if (selectMotivo) {
+        if (diff < 0 && motivoMap[id] === 'Conteo Físico Periódico') {
+            motivoMap[id] = 'Merma por Rotura de Mercadería';
+            selectMotivo.value = 'Merma por Rotura de Mercadería';
+        } else if (diff > 0 && motivoMap[id] === 'Conteo Físico Periódico') {
+            motivoMap[id] = 'Sobrante de Lote de Importación';
+            selectMotivo.value = 'Sobrante de Lote de Importación';
+        } else if (diff === 0) {
+            motivoMap[id] = 'Conteo Físico Periódico';
+            selectMotivo.value = 'Conteo Físico Periódico';
+        }
+    }
+}
+
+function cambiarMotivo(id, val) {
+    motivoMap[id] = val;
+}
+
+async function guardarAjusteIndividual(id) {
+    const p = productosData.find(it => it.id === id);
+    if (!p) return;
+
+    const sistema = Number(p.stock);
+    const fisico = Number(conteoFisicoMap[id] ?? sistema);
+    const motivo = motivoMap[id] || 'Conteo Físico Periódico';
+    const diff = fisico - sistema;
+
+    if (diff === 0) {
+        mostrarToast('El stock físico es igual al del sistema (' + sistema + ' und.). Modifica el número en la casilla "Conteo Físico" para registrar un faltante o sobrante.', 'info');
+        const inputEl = document.getElementById('input-conteo-' + id);
+        if (inputEl) {
+            inputEl.focus();
+            inputEl.select();
+        }
+        return;
+    }
+
+    mostrarConfirmacion({
+        titulo: 'Confirmar Ajuste de Inventario',
+        mensaje: '¿Deseas regularizar el stock de <strong>' + p.nombre + '</strong> de <strong>' + sistema + ' und.</strong> a <strong>' + fisico + ' und.</strong> (' + (diff >= 0 ? '+' : '') + diff + ' und.)?<br><br><strong>Motivo:</strong> ' + motivo,
+        textoConfirmar: 'Sí, Regularizar Stock',
+        tipo: diff < 0 ? 'danger' : 'success',
+        onConfirm: async () => {
+            try {
+                const res = await fetch('/api/inventario/ajuste', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        producto_id: id,
+                        nuevo_stock: fisico,
+                        motivo_ajuste: motivo
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Error al aplicar ajuste.');
+
+                mostrarToast('Stock de ' + p.nombre + ' ajustado a ' + fisico + ' und.');
+                await cargarInventarioConteo();
+
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+    });
+}
+
+function imprimirActaOficialPDF() {
+    if (productosData.length === 0) {
+        mostrarToast('No hay datos para generar el acta.', 'error');
+        return;
+    }
+
+    const usuarioNombre = document.querySelector('.user-header-name')?.textContent || 'Administrador General';
+
+    let cuadrados = 0;
+    let faltantes = 0;
+    let sobrantes = 0;
+    let impactoNeto = 0;
+
+    const filas = productosData.map(p => {
+        const sistema = Number(p.stock);
+        const fisico = Number(conteoFisicoMap[p.id] ?? sistema);
+        const diff = fisico - sistema;
+        const costo = Number(p.costo) || 0;
+        const impacto = diff * costo;
+
+        let diffBadge = '';
+        if (diff === 0) {
+            cuadrados++;
+            diffBadge = '<span style="color:#059669; font-weight:700;">Cuadrado (0)</span>';
+        } else if (diff < 0) {
+            faltantes += Math.abs(diff);
+            impactoNeto += impacto;
+            diffBadge = `<strong style="color:#DC2626;">${diff} und. (Faltante)</strong>`;
+        } else {
+            sobrantes += diff;
+            impactoNeto += impacto;
+            diffBadge = `<strong style="color:#D97706;">+${diff} und. (Sobrante)</strong>`;
+        }
+
+        return [
+            `<span class="sku-pill">${p.codigo}</span>`,
+            `<strong>${p.nombre}</strong>`,
+            p.categoria_nombre || 'General',
+            `<strong>${sistema} und.</strong>`,
+            `<div style="text-align:center; font-family:'JetBrains Mono',monospace; font-weight:800; border:1px solid #D1D5DB; padding:2px 6px; border-radius:3px; background:#fff;">${fisico}</div>`,
+            diffBadge,
+            motivoMap[p.id] || 'Conteo Periódico',
+            money(costo),
+            `<strong style="color:${impacto < 0 ? '#DC2626' : (impacto > 0 ? '#059669' : '#111827')};">${money(impacto)}</strong>`
+        ];
+    });
+
+    imprimirDocumentoCorporativo({
+        titulo: 'ACTA OFICIAL DE TOMA DE INVENTARIO Y CONTEO FÍSICO',
+        subtitulo: 'D\'Talles Import S.A.C. · Almacén Central · Conciliación de existencias en estantes vs. Sistema WMS',
+        tipoDocumento: 'ACTA DE AUDITORÍA FÍSICA',
+        codigoDoc: 'ACTA-INV-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)),
+        usuarioEmisor: usuarioNombre,
+        kpis: [
+            { label: 'SKUs Auditados', val: `${productosData.length} ítems`, sub: 'Catálogo verificado' },
+            { label: 'Conteo Cuadrado', val: `${cuadrados} SKUs`, sub: '100% conciliados' },
+            { label: 'Faltantes / Mermas', val: `${faltantes} und.`, sub: 'Diferencia en estantes' },
+            { label: 'Sobrantes Físicos', val: `${sobrantes} und.`, sub: 'Excedente físico' },
+            { label: 'Impacto Valorizado', val: money(impactoNeto), sub: 'Variación económica neta' }
+        ],
+        columnas: ['SKU', 'ARTÍCULO / PRODUCTO', 'CATEGORÍA', 'STOCK SISTEMA', 'CONTEO FÍSICO', 'VARIACIÓN', 'MOTIVO REGULARIZACIÓN', 'COSTO UNIT.', 'IMPACTO (S/)'],
+        filas: filas,
+        firmas: [
+            { cargo: 'Auditor Responsable del Conteo', nombre: 'Auditor de Inventarios' },
+            { cargo: 'Jefe de Almacén Central', nombre: 'Encargado de Custodia' },
+            { cargo: 'Gerencia de Finanzas / Auditoría', nombre: 'V°B° Aprobación' }
+        ]
+    });
+}
+
+function exportarActaCSV() {
+    if (productosData.length === 0) {
+        mostrarToast('No hay datos para exportar.', 'error');
+        return;
+    }
+
+    const headers = [
+        'CÓDIGO SKU',
+        'ARTÍCULO / PRODUCTO',
+        'CATEGORÍA',
+        'STOCK SISTEMA',
+        'CONTEO FÍSICO',
+        'DIFERENCIA (UND.)',
+        'ESTADO DE CONCILIACIÓN',
+        'MOTIVO DE REGULARIZACIÓN',
+        'COSTO UNITARIO (S/)',
+        'IMPACTO VALORIZADO (S/)'
+    ];
+
+    let totalSistema = 0;
+    let totalFisico = 0;
+    let totalImpacto = 0;
+
+    const filas = productosData.map(p => {
+        const sistema = Number(p.stock);
+        const fisico = Number(conteoFisicoMap[p.id] ?? sistema);
+        const diff = fisico - sistema;
+        const costo = Number(p.costo) || 0;
+        const impacto = diff * costo;
+        const estado = diff === 0 ? 'CUADRADO' : (diff < 0 ? 'FALTANTE / MERMA' : 'SOBRANTE FÍSICO');
+
+        totalSistema += sistema;
+        totalFisico += fisico;
+        totalImpacto += impacto;
+
+        return [
+            p.codigo,
+            p.nombre,
+            p.categoria_nombre || 'General',
+            `${sistema} und.`,
+            `${fisico} und.`,
+            diff === 0 ? '0' : (diff > 0 ? `+${diff}` : `${diff}`),
+            estado,
+            motivoMap[p.id] || 'Conteo Físico Periódico',
+            `S/ ${costo.toFixed(2)}`,
+            `S/ ${impacto.toFixed(2)}`
+        ];
+    });
+
+    const totales = [
+        'TOTAL AUDITORÍA',
+        `${productosData.length} artículos`,
+        '-',
+        `${totalSistema.toLocaleString()} und.`,
+        `${totalFisico.toLocaleString()} und.`,
+        `${totalFisico - totalSistema} und.`,
+        '-',
+        '-',
+        '-',
+        `S/ ${totalImpacto.toFixed(2)}`
+    ];
+
+    exportarTablaExcel({
+        nombreArchivo: 'Acta_Toma_Inventario_Fisico_Dtalles_Import',
+        titulo: 'ACTA OFICIAL DE AUDITORÍA FÍSICA & TOMA DE INVENTARIO',
+        encabezados: headers,
+        filas: filas,
+        totales: totales
+    });
+
+    mostrarToast('Acta de toma de inventario físico exportada a Excel.');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarInventarioConteo();
+});
+</script>
+</body>
+</html>
+

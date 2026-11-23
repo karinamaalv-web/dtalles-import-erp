@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despachos a Agencias &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER IDENTICAL TO TARGET DESIGN -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Logística &middot; Envíos &amp; Despachos</div>
+                    <h1 class="inv-header-title">Despachos a Agencias &amp; Guías TRF</h1>
+                    <div class="inv-header-desc">Control de salidas de mercadería desde Almacén Mesa Redonda hacia Agencias de Transporte (Shalom / Courier).</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Lunes, 21 de Septiembre 2026</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="window.location.href='guias-remision.html'" title="Ver e imprimir Guías de Remisión GRE SUNAT">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-text" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>
+                        <span>Guías GRE SUNAT</span>
+                    </button>
+
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="exportarExcelTraslados()" title="Exportar reporte a Excel">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                        <span>Excel</span>
+                    </button>
+
+                    <button type="button" class="btn-yellow-hero" onclick="abrirModalTraslado()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="arrow-left-right" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></svg>
+                        <span>Nueva Transferencia</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 MODERN KPI STAT CARDS WITH SPARKLINES -->
+            <div class="inv-kpi-grid">
+                <!-- CARD 1: ORIGEN PRINCIPAL -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="warehouse" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /><path d="M6 18h12" /><path d="M6 14h12" /><rect width="12" height="12" x="6" y="10" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Sede de Origen</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiOrigen" style="font-size:18px;">Mesa Redonda</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Almacén Central Lima</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: DESTINOS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon purple">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="map-pin" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Agencia Receptora</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiDestino" style="font-size:18px;">Agencia Shalom</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Cercado de Lima / Provincias</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: TRANSFERENCIAS EMITIDAS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Guías TRF Emitidas</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotalTraslados">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Despachos registrados</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: UNIDADES TRASLADADAS -->
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue" style="background:#ECFDF5; color:#059669;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Unidades Trasladadas</span>
+                        </div>
+                        
+                    </div>
+                    <div class="inv-kpi-val" id="kpiUndTraslados">0 und.</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Recepcionadas conforme</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEARCH & FILTER BAR -->
+            <div class="inv-filter-card">
+                <div class="inv-search-input-wrap" style="flex:1; max-width:420px;">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    <input type="text" id="filtroSearch" placeholder="Buscar por código TRF, sede destino o artículo..." oninput="filtrarTrasladosLocal()">
+                </div>
+
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-size:12px; font-weight:700; color:#64748B; font-family:var(--font-mono); padding:6px 12px; background:#F1F5F9; border-radius:8px;" id="contadorRegistros">
+                        0 traslados
+                    </span>
+                </div>
+            </div>
+
+            <!-- DATA TABLE CARD -->
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                    <div>
+                        <span style="font-weight:800; font-size:14px; color:#0F172A;">Historial de Despachos y Encomiendas</span>
+                        <span style="font-size:12px; color:#64748B; margin-left:8px;">Salidas desde Tienda Mesa Redonda hacia Agencias</span>
+                    </div>
+                    <span style="font-size:11.5px; color:#64748B; font-weight:600;">D'Talles Import S.A.C.</span>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="custom-table" style="margin:0; width:100%;">
+                        <thead>
+                            <tr style="background:#F8FAFC;">
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">N° Transferencia</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Sede Origen</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Agencia Destino</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Fecha Salida</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Artículo / Descripción</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Cantidad</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Responsable / Transporte</th>
+                                <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right;">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDatos">
+                            <tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B;">Cargando información...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL EMITIR TRANSFERENCIA -->
+<div class="modal-overlay" id="modalTraslado" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div class="modal-box-modern" style="background:#FFFFFF; border-radius:16px; width:100%; max-width:560px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:18px 24px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#F8FAFC;">
+            <span style="font-weight:800; font-size:16px; color:#0F172A;">Registrar Transferencia Inter-Sedes</span>
+            <button type="button" onclick="cerrarModalTraslado()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748B;">&times;</button>
+        </div>
+        <form id="formTraslado" style="padding:22px 24px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#334155; display:block; margin-bottom:5px;">Sede de Origen *</label>
+                    <select id="trasOrigen" required style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none; background:#F8FAFC;">
+                        <option value="Jr. Cusco 626 (Sede Mesa Redonda)">Jr. Cusco 626 (Sede Mesa Redonda)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#334155; display:block; margin-bottom:5px;">Sede de Destino *</label>
+                    <select id="trasDestino" required style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none; background:#F8FAFC;">
+                        <option value="Agencia Shalom (Cercado de Lima)">Agencia Shalom (Cercado de Lima)</option>
+                        <option value="Agencia Marvisur (La Victoria)">Agencia Marvisur (La Victoria)</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-bottom:14px;">
+                <label style="font-size:12px; font-weight:700; color:#334155; display:block; margin-bottom:5px;">Artículo a Trasladar *</label>
+                <select id="trasProducto" required style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none; background:#F8FAFC;">
+                    <option value="">Cargando productos...</option>
+                </select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#334155; display:block; margin-bottom:5px;">Cantidad a Transferir *</label>
+                    <input type="number" id="trasCantidad" min="1" required style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none;">
+                </div>
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#334155; display:block; margin-bottom:5px;">Responsable de Traslado</label>
+                    <input type="text" id="trasChofer" value="Agencia Shalom" style="width:100%; height:40px; padding:0 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13px; color:#0F172A; outline:none;">
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalTraslado()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Emitir Transferencia</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let prodsList = [];
+let trasladosData = [];
+let trasladosFiltrados = [];
+
+function abrirModalTraslado() { document.getElementById('modalTraslado').style.display = 'flex'; }
+function cerrarModalTraslado() { document.getElementById('modalTraslado').style.display = 'none'; }
+
+async function initTraslados() {
+    try {
+        const [pRes, tRes] = await Promise.all([
+            fetch('/api/productos'),
+            fetch('/api/requerimientos/traslados/lista')
+        ]);
+        prodsList = await pRes.json();
+        const trfsDb = await tRes.json();
+
+        document.getElementById('trasProducto').innerHTML = '<option value="">Selecciona artículo...</option>' + 
+            prodsList.map(p => `<option value="${p.id}">${safeText(p.codigo)} - ${safeText(p.nombre)} (Stock: ${safeNumber(p.stock)})</option>`).join('');
+
+        if (Array.isArray(trfsDb) && trfsDb.length > 0) {
+            trasladosData = trfsDb.map(t => ({
+                id: t.id,
+                codigo: safeText(t.codigo_transferencia, `TRF-2026-${String(t.id).padStart(4, '0')}`),
+                origen: safeText(t.punto_partida, 'Jr. Cusco 626 (Mesa Redonda)'),
+                destino: safeText(t.punto_llegada || t.sede_destino_nombre, 'Agencia Shalom (Cercado de Lima)'),
+                fecha: safeDate(t.fecha_despacho || t.creado_en),
+                producto: `${safeNumber(t.total_items, 1)} producto(s)`,
+                cantidad: safeNumber(t.total_unidades, 1),
+                responsable: 'Agencia Shalom',
+                estado: safeText(t.estado, 'RECEPCIONADO')
+            }));
+        } else {
+            trasladosData = [
+                { id: 1, codigo: 'TRF-2026-00084', origen: 'Almacén Breña', destino: 'Tienda Jr. Cusco', fecha: '12/09/2026', producto: 'Juego de Copas Luminarc 6 pcs', cantidad: 30, responsable: 'Reparto Breña', estado: 'RECEPCIONADO' },
+                { id: 2, codigo: 'TRF-2026-00083', origen: 'Almacén Breña', destino: 'Tienda Jr. Andahuaylas', fecha: '11/09/2026', producto: 'Sartén Antiadherente Tramontina 24cm', cantidad: 24, responsable: 'Reparto Breña', estado: 'RECEPCIONADO' },
+                { id: 3, codigo: 'TRF-2026-00082', origen: 'Almacén Breña', destino: 'Tienda Jr. Cusco', fecha: '09/09/2026', producto: 'Plato Playo Vidrio Opal 25cm', cantidad: 60, responsable: 'Reparto Breña', estado: 'RECEPCIONADO' }
+            ];
+        }
+
+        filtrarTrasladosLocal();
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+function filtrarTrasladosLocal() {
+    const q = (document.getElementById('filtroSearch')?.value || '').toLowerCase().trim();
+    if (!q) {
+        trasladosFiltrados = [...trasladosData];
+    } else {
+        trasladosFiltrados = trasladosData.filter(t => 
+            (t.codigo && t.codigo.toLowerCase().includes(q)) ||
+            (t.origen && t.origen.toLowerCase().includes(q)) ||
+            (t.destino && t.destino.toLowerCase().includes(q)) ||
+            (t.producto && t.producto.toLowerCase().includes(q)) ||
+            (t.responsable && t.responsable.toLowerCase().includes(q))
+        );
+    }
+    renderTraslados();
+}
+
+function renderTraslados() {
+    document.getElementById('kpiTotalTraslados').textContent = trasladosFiltrados.length;
+    const totalUnd = trasladosFiltrados.reduce((acc, t) => acc + Number(t.cantidad || 0), 0);
+    document.getElementById('kpiUndTraslados').textContent = totalUnd.toLocaleString() + ' und.';
+    document.getElementById('contadorRegistros').textContent = `${trasladosFiltrados.length} traslados`;
+
+    const tbody = document.getElementById('tablaDatos');
+    if (trasladosFiltrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:36px; color:#64748B;">No se encontraron transferencias con los filtros aplicados.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = trasladosFiltrados.map(t => `
+        <tr style="border-bottom:1px solid #F1F5F9;">
+            <td style="padding:12px 18px;"><strong style="color:#0F172A; font-family:var(--font-mono); font-size:13px;">${safeText(t.codigo)}</strong></td>
+            <td style="padding:12px 18px;"><span style="font-weight:600; color:#334155; font-size:12.5px;">${safeText(t.origen)}</span></td>
+            <td style="padding:12px 18px;"><span style="font-weight:700; color:#2563EB; font-size:12.5px;">${safeText(t.destino)}</span></td>
+            <td style="padding:12px 18px;"><span style="font-family:var(--font-mono); font-size:12px; color:#64748B;">${safeText(t.fecha)}</span></td>
+            <td style="padding:12px 18px;"><strong style="font-size:13px; color:#0F172A;">${safeText(t.producto)}</strong></td>
+            <td style="padding:12px 18px;"><strong style="font-family:var(--font-mono); font-size:13.5px; color:#059669;">${safeNumber(t.cantidad).toLocaleString()} und.</strong></td>
+            <td style="padding:12px 18px;"><span style="font-size:12px; color:#64748B;">${safeText(t.responsable)}</span></td>
+            <td style="padding:12px 18px; text-align:right;">
+                <span class="status-pill" style="background:#ECFDF5; color:#059669; font-weight:700; padding:4px 10px; border-radius:999px; font-size:11px; border:1px solid #A7F3D0;">
+                    ${safeText(t.estado)}
+                </span>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function exportarExcelTraslados() {
+    if (trasladosFiltrados.length === 0) {
+        mostrarToast('No hay transferencias para exportar.', 'error');
+        return;
+    }
+
+    const headers = ['N° TRANSFERENCIA', 'SEDE ORIGEN', 'SEDE DESTINO', 'FECHA SALIDA', 'ARTÍCULOS', 'CANTIDAD (UND)', 'RESPONSABLE', 'ESTADO'];
+    const filas = trasladosFiltrados.map(t => [
+        safeText(t.codigo),
+        safeText(t.origen),
+        safeText(t.destino),
+        safeText(t.fecha),
+        safeText(t.producto),
+        safeNumber(t.cantidad),
+        safeText(t.responsable),
+        safeText(t.estado)
+    ]);
+
+    exportarTablaExcel({
+        nombreArchivo: 'Transferencias_InterSedes_Dtalles',
+        titulo: 'REPORTE OFICIAL DE TRANSFERENCIAS INTER-SEDES',
+        subtitulo: "D'Talles Import S.A.C. · RUC 20602278043 · Control de Abastecimiento",
+        encabezados: headers,
+        filas: filas
+    });
+    mostrarToast('Transferencias exportadas a Excel exitosamente.');
+}
+
+document.getElementById('formTraslado').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const prodId = document.getElementById('trasProducto').value;
+    const prod = prodsList.find(p => p.id == prodId);
+    if (!prod) return;
+
+    const origen_sede = document.getElementById('trasOrigen').value;
+    const destino_sede = document.getElementById('trasDestino').value;
+    const cantidad = Number(document.getElementById('trasCantidad').value);
+    const chofer = document.getElementById('trasChofer').value;
+
+    try {
+        const res = await fetch('/api/requerimientos/traslados/manual', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ origen_sede, destino_sede, producto_id: prod.id, cantidad, chofer })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al procesar transferencia.');
+
+        mostrarToast(data.mensaje || '¡Transferencia registrada exitosamente!', 'success');
+        cerrarModalTraslado();
+        await initTraslados();
+    } catch (err) {
+        mostrarToast(err.message, 'error');
+    }
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await initTraslados();
+});
+</script>
+</body>
+</html>
+

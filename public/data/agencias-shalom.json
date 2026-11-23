@@ -1,0 +1,2142 @@
+[
+  {
+    "region": "AMAZONAS",
+    "direccion": "Av. Chachapoyas 1094, Sector Gonchillo, Bagua Grande"
+  },
+  {
+    "region": "AMAZONAS",
+    "direccion": "Av. Sacsahuamán 513, Pedro Ruiz"
+  },
+  {
+    "region": "AMAZONAS",
+    "direccion": "Jr. Grau 270, Chachapoyas"
+  },
+  {
+    "region": "AMAZONAS",
+    "direccion": "Jr. Ramón Castilla S/N, Luya"
+  },
+  {
+    "region": "AMAZONAS",
+    "direccion": "Jr. Amazonas C-9 Mz. 126 Lt. 25, Bagua"
+  },
+  {
+    "region": "AMAZONAS",
+    "direccion": "Jr. Dos de Mayo cdra. 15 S/N, Chachapoyas"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Av. Enrique Meiggs 2457"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Av. 27 de Noviembre cdra. 20 S/N, Villón Bajo, Huaraz"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Urb. José Carlos Mariátegui (ex Unicreto) Mz. R3 Lt. 3, a 1 cuadra del Óvalo La Familia"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Av. Miguel Grau Mz. D4 Lt. 1, Casma"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Carretera Central S/N, Carhuaz"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Jr. Industrial Lt. 14, Yungay"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Parcela 16757-E, Sector La Perla, Tres Cabezas"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Jr. Candelaria Villar 631 (por definir)"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Av. 9 de Octubre 259, Caraz"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Av. José Gálvez 791, Chimbote"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "A.H. Belén Mz. O Lt. 28, Nuevo Chimbote (Av. Pacífico)"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Urb. Nicolás Garatea Mz. 100 Lt. 24, Nuevo Chimbote"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Carretera Panamericana Norte Km 293, Huarmey"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Panamericana Norte Km 442-B, Santa"
+  },
+  {
+    "region": "ÁNCASH",
+    "direccion": "Av. José Pardo Mz. K Lt. 17, Tres de Octubre"
+  },
+  {
+    "region": "APURÍMAC",
+    "direccion": "Av. Panamericana S/N, Abancay"
+  },
+  {
+    "region": "APURÍMAC",
+    "direccion": "Av. Malinas 1355, Pochccota, Andahuaylas"
+  },
+  {
+    "region": "APURÍMAC",
+    "direccion": "Barrio Wichaypampa Lt. 13-15-16, Challhuahuacho"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Parra 379"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Mz. A Sublote 2A, Asoc. Centro Industrial Las Canteras, Cerro Colorado"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Urb. San Felipe, Av. Pumacahua Lt. 14, Cerro Colorado"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Mariscal Castilla 472-A, Mollendo"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Agustín Gamarra 451, Camaná"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Yarabamba Mz. Y Lt. 7, Villa El Pedregal, Majes"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Urb. El Carmen Mz. E Lt. 1, Congata, Uchumayo"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Lateral 12-C Lt. 32, El Cruce, La Joya"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Yavarí 507-B, Zamacola, Cerro Colorado"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Charcani 401, Asoc. José Olaya"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Los Incas 604, Semirural Pachacútec, Cerro Colorado"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Asoc. Peruarbo, Sector Perú Zona I Mz. B4 Lt. 4, Autopista La Joya"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Mz. O Lt. 4 Zona 2, Ciudad de Dios, Yura"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Nuevo Horizonte Mz. H Lote 12, Cerro Colorado"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Emancipación S/N Mz. 78 Lt. 10, Chala"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "A.H. Puerto Nuevo Mz. I Lt. 18, Matarani, Islay"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "C.P. Cocachacra Mz. N5 Sublote 5B, Calle Dean Valdivia, Cocachacra"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Lambramani 325"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Asoc. Aldo Moro Mz. C Lt. 21, Cerro Colorado"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Ramón Castilla 1000-B, La Tomilla, Cayma"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Áncash 202, Mariano Melgar"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Socabaya 301, Urb. San Martín de Socabaya"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Teniente Rodríguez Mz. H Lt. 11, Miraflores"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Belén 100-A, Urb. Manuel Prado, Paucarpata"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Dean Valdivia 388, Mollendo"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Lima 406, Alto Selva Alegre"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Augusto Salazar Bondy Mz. J Lt. 4, Alto Selva Alegre"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle Argentina 405-A, Jacobo Hunter"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Av. Jesús 1100, Paucarpata"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Asent. Horacio Zeballos Gámez Sector E Mz. 1 Lt. 18, Socabaya"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Calle 8 de Setiembre Mz. X1 Lote 07, Aplao"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Lote Colonizadores 4 Parcela 180, Majes"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Aeropuerto Internacional Alfredo Rodríguez"
+  },
+  {
+    "region": "AREQUIPA",
+    "direccion": "Variante de Uchumayo Km 4.5, Valle Chili, Parcela 662, Sachaca"
+  },
+  {
+    "region": "AYACUCHO",
+    "direccion": "A.H. Complejo Artesanal T1 Lt. 1 (a 1 cuadra de la puerta 2 del Terminal Libertadores de América)"
+  },
+  {
+    "region": "AYACUCHO",
+    "direccion": "Jr. José María Eguren 451, Jesús Nazareno"
+  },
+  {
+    "region": "AYACUCHO",
+    "direccion": "Jr. Gervasio Santillana 976, Huanta"
+  },
+  {
+    "region": "AYACUCHO",
+    "direccion": "A.H. Carmen Alto Mz. B1 Lote 9, Zona II, Acuchimay"
+  },
+  {
+    "region": "AYACUCHO",
+    "direccion": "Av. Venezuela 431, Urb. Aprovisa, San Juan Bautista"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Av. Túpac Amaru 1105, Bambamarca"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Av. Independencia 787, Barrio Santa Elena"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Av. Fray José Arana 805, Chota (frente al terminal Ángel Divino)"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Av. Salomón Vílchez Murga cdra. 9, Cutervo (frente a la Clínica Cutervo)"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Pedro Ortiz Montoya 148, Celendín"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Adolfo Amorín Bueno 140, San Marcos"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Bolognesi 717, San Miguel"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Tnte. Lorenzo Iglesia 910, San Pablo"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Lara 100, Cajabamba"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Aeropuerto Mayor General FAP Armando Revoredo Iglesias"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Cahuide 242, Baños del Inca"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Chanchamayo 1162, Barrio San José"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Los Gladiolos 336, Barrio San Martín"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Santa Rosa 121, Chilete"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Emilio Barrantes Mz. X Lote 3, Urb. Horacio Zevallos"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Mz. A Lote S/N, Barrio Huambocancha Baja"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Mz. A Lote S/N, C.P. Huaraclla"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Av. Pakamuros cdra. 6 S/N, Jaén"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Pasaje Tres 113, Urb. Santa Rosa, San Ignacio"
+  },
+  {
+    "region": "CAJAMARCA",
+    "direccion": "Jr. Bolognesi S/N, Tembladera, Yonán"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. Elmer Faucett 492"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Calle 19 Mz. J Lt. 26, Urb. Coop. de la Marina (Los Licenciados)"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. Elmer Faucett 1641, Urb. Jardines Virú Mz. B Lt. 46, Bellavista"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. Quilca Mz. G Sublote 11C, Urb. Aeropuerto, 2do sector"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. La Marina 530, La Perla"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. Alejandro Bertello Bollati Mz. B Lt. 20 y 21, Bahía Blanca"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. Sáenz Peña 414-416"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. Víctor Raúl Haya de la Torre Mz. A Lt. 02, A.H. Confraternidad, Mi Perú"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. 225 Mz. H Sublote T-11, Ciudad Pachacútec"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Aeropuerto Internacional Jorge Chávez"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. 225 Mz. F Lote 2, Sector A, Nuevo Pachacútec, Ventanilla"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. Elmer Faucett 3443 (Outlet Arauco)"
+  },
+  {
+    "region": "CALLAO",
+    "direccion": "Av. 150 Izquierda Mz. W2 Lt. 01, Nuevo Pachacútec, Ventanilla"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Las Américas Mz. E Lt. 20, 2da etapa, Urb. Parque Industrial, Wanchaq"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Prolong. Av. Arequipa 1010 S/N (óvalo San Andrés), Sicuani"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Calle Ciro Alegría 224-226, San Jerónimo"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Prolong. Av. Antonio Lorena 140, Santiago"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Parque del Carmen Lt. 1 Mz. B-2, Anta"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Mateo Pumacahua S/N, Chinchero"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Jr. Puno Lt. 10 y 11 Mz. G, Urb. Santa Ana, Quillabamba"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Pachacútec 429, Wanchaq"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Vilcanota Mz. A Lt. 4, Calca"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Señor de Huanca S/N, Combapata"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Urb. Túpac Amaru B-1-2, San Sebastián (Vía Expresa Sur)"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Mayupata S/N, Paucarbamba, Urcos"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Vilcanota S/N, Pisac"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Arco Ticatica Pustipata Lt. A-11-2, Tica Tica"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Jr. Inambari 208, Sicuani"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Urb. Villa Unión F-1-B, Huancaro, Santiago"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Sect. Mayo Ucjo S/N, Ocongate"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Asoc. Gral. Juan Velasco A. Mz. B Lt. 2, Pichari"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Calle San José 703, Barrio Progreso, Yauri (Espinar)"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Velasco Astete D3, Wanchaq"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Urb. Cachimayo A-37, Av. La Cultura, San Sebastián"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Industrial J-20, Urb. Bancopata, Santiago"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Av. Evitamiento S/N, UPS Chacahuayco, San Sebastián"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Aeropuerto Internacional Alejandro Velasco Astete"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Lt. E-3 Fracción 1, Sector Patahuasi, Urubamba"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Mz. C Lt. 3, Fracción B, Oropesa (Quispicanchi)"
+  },
+  {
+    "region": "CUSCO",
+    "direccion": "Calle Bolognesi Mz. 02 Lt. 25, Santo Tomás"
+  },
+  {
+    "region": "HUÁNUCO",
+    "direccion": "Jr. Mayro 344"
+  },
+  {
+    "region": "HUÁNUCO",
+    "direccion": "Calle Rosario Central, Tingo María (Buenos Aires)"
+  },
+  {
+    "region": "HUÁNUCO",
+    "direccion": "Av. Las Américas 501, Ambo"
+  },
+  {
+    "region": "HUÁNUCO",
+    "direccion": "Av. Tito Jaime 914, Rupa Rupa, Tingo María"
+  },
+  {
+    "region": "HUÁNUCO",
+    "direccion": "Jr. Chiclayo 247, Aucayacu"
+  },
+  {
+    "region": "HUÁNUCO",
+    "direccion": "Jr. Los Pinos Lote 3-D2, Urb. Los Pinos, Amarilis"
+  },
+  {
+    "region": "Ica",
+    "direccion": "Pasaje Grau N° 101, San Joaquín (a 1 cdra de Petro Perú)"
+  },
+  {
+    "region": "Ica",
+    "direccion": "Centro Poblado Santiago Mz. E Lt. 01, Sector II, Santiago"
+  },
+  {
+    "region": "Ica",
+    "direccion": "Av. JJ Elías, Mz. B Sublote 02, Fundo La Palma"
+  },
+  {
+    "region": "Ica",
+    "direccion": "Av. Manuel Santana Chiri N° 359 A1 (Urb. Manzanilla)"
+  },
+  {
+    "region": "Ica",
+    "direccion": "Calle Francisco Sales Sotelo N° 298, La Tinguiña"
+  },
+  {
+    "region": "Ica",
+    "direccion": "C.P. Parcona-Cercado (1ra etapa) Mz. B Lt. 16, Parcona"
+  },
+  {
+    "region": "Ica",
+    "direccion": "Sector Macacona, Parcela 214 Lote 2, Subtanjalla"
+  },
+  {
+    "region": "Ica",
+    "direccion": "Panamericana Sur Km 293.350, Sublote 01, Salas Guadalupe"
+  },
+  {
+    "region": "Chincha",
+    "direccion": "Prolongación Luis Massaro N° 247, Chincha Alta"
+  },
+  {
+    "region": "Chincha",
+    "direccion": "Calle Los Ángeles N° 217, Chincha Alta"
+  },
+  {
+    "region": "Chincha",
+    "direccion": "AA.HH. Los Álamos, Calle Los Laureles Mz. 17 Lt. 11-A, Pueblo Nuevo"
+  },
+  {
+    "region": "Chincha",
+    "direccion": "Carretera Panamericana Sur N° 198-B, Sunampe"
+  },
+  {
+    "region": "Pisco",
+    "direccion": "Av. Abraham Valdelomar, Puerta 965"
+  },
+  {
+    "region": "Pisco",
+    "direccion": "C.P. Villa Los Ángeles Mz. A Lt. 13-B (La Villa, cruce Pisco)"
+  },
+  {
+    "region": "Pisco",
+    "direccion": "Av. Los Libertadores, Grupo 1 Mz. 91 Lote 7A, San Clemente"
+  },
+  {
+    "region": "Nazca",
+    "direccion": "Esquina Av. Circunvalación con calle Las Mercedes S/N (al lado de IEP Jean Piaget)"
+  },
+  {
+    "region": "Nazca",
+    "direccion": "A.H. San Martín de Porres E-28, San Juan de Marcona"
+  },
+  {
+    "region": "Nazca",
+    "direccion": "Av. Principal Tulín 204, El Ingenio"
+  },
+  {
+    "region": "Nazca",
+    "direccion": "Carretera Panamericana Sur N° 906, Vista Alegre"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Mariscal Castilla 2769 (frente al Colegio Andrés Bello)"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Francisco Irazola 1077, Satipo"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Ucayali 102, San Ramón"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Venus Lt. 20, Ciudad Satélite, Pichanaki"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Amazonas 1164, Tarma"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. 28 de Julio 935, Chilca"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Arévalo S/N (carretera Central), Anexo El Tambo, La Oroya"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Carretera Central Km 7.5 S/N, San Agustín de Cajas"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Ferrocarril S/N, Terminal Los Andes, counter 14, Huancayo"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Jorge Chávez 144 Lt. 8A, Mazamari"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Marginal S/N, Villa Chavini, Pangoa"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Tarma 37-24, El Tambo (Ciudad Universitaria)"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Carretera Central Lt. 7 Mz. E5, Concepción"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Marginal S/N, AA.VV. San Jacinto, Perené"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Circunvalación 480 T-1, El Tambo"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Leoncio Prado 656, Chilca"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Ramón Castilla 201, Chupaca"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Huancavelica 1201, El Tambo (Pío Pata)"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Ica 1143, Huancayo"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Estanislao Márquez 286, Yauyos, Jauja"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Perú 931, Pampa del Carmen, La Merced"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Plaza Independencia 131, Pilcomayo"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Pasaje San Fernando 209, Huancayo"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Av. Evitamiento S/N, Terminal de Bus, counter 13"
+  },
+  {
+    "region": "JUNÍN",
+    "direccion": "Jr. Luis Bardales S/N, Terminal Jauja"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Calle Liverpool 329, Urb. Santa Isabel, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Jr. Simón Bolívar 763, Huamachuco"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Hermanos Angulo 628, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Prolongación 12 de Noviembre Mz. Q Lt. 25 (Alto Trujillo)"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Larco 865, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Calle Atahualpa 481, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Mz. A Lt. 01, C.P.M. Ciudad de Dios, Guadalupe"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Aeropuerto Internacional Capitán FAP Carlos Martínez de Pinillos"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Calle Puno 125 Mz. 32 Lt. 7A, Virú"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Calle Santa Cruz 389, Chicago, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Gonzalo Ugaz Salcedo S/N, Pacasmayo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Vía de Evitamiento 407, San Pedro de Lloc"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Las Magnolias Mz. 25 Lt. 2A, Nuevo Porvenir, El Porvenir"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Carretera Vía de Evitamiento 576.2, Huanchaquito Alto, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Jr. Cahuide 342, A.H. La Merced, El Porvenir"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Calle Luis Sánchez 152, Casa Grande"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Urb. Vista Hermosa Mz. F Lt. 11, Trujillo (Óvalo Papal)"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. 12 de Noviembre Mz. W Lote 19, El Porvenir"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Mz. B21 Lt. 05, Urb. Manuel Arévalo III etapa B (por definir)"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Hermanos Uceda Meza 269, Urb. Miraflores II, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Tahuantinsuyo 739, La Esperanza"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Víctor Raúl Haya de la Torre 575, Chao"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Prolong. Ezequiel González Cáceda 193, Chepén"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Industrial Mz. 23 Lt. 13, Sector II, El Milagro, Huanchaco"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Nilla Cerruty 299, Guadalupe"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. La Perla Mz. E Lote 05, Urb. Ingeniería, Trujillo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. La Marina Lote 25-B, Moche"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Alfredo Gutiérrez 120, Otuzco"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Carretera Panamericana 835, Urb. Pacanguilla, Pacanga"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Ctra. Panamericana Norte Mz. P Lt. 4A, A.H. Las Palmeras, Pacasmayo"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Av. Panamericana 2321, Paiján"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Panamericana Norte 933, Puente Virú"
+  },
+  {
+    "region": "LA LIBERTAD",
+    "direccion": "Mz. 1 Lt. 23, A.H. Wichanzao, La Esperanza"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Víctor Raúl Haya de la Torre 2470, La Victoria, Chiclayo"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Andrés A. Cáceres 550-A, Ferreñafe"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Panamericana 975, PP.JJ. Luis Alberto Sánchez, Chiclayo"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. El Maestro 447, Motupe"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle Tacna 1095, Chiclayo"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle Tahuantinsuyo 995, Urb. San Lorenzo, José Leonardo Ortiz"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Chota 288, Sector Acapulco, Túman"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle Federico Villarreal 1157, Túcume"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle Miguel Grau Mz. B Lote 3, Pimentel"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle Tahuantinsuyo 821, Mórrope"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle Diego Ferré 1321, Jayanca"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Las Américas Lt. 42 Mz. D, Urb. Monterrico I etapa, Chiclayo"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Federico Villarreal 491, Lambayeque"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Atahualpa 1200, Chongoyape"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle 25 Mz. I Lt. 6, Sector 6 San Juan, Pomalca"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Aeropuerto Internacional Capitán FAP José Abelardo Quiñones González"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. José Balta 3653, C.P.M. Primero de Mayo, José Leonardo Ortiz"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Calle Paraguay Mz. D Lt. 2A, U.V. Indoamérica, Lambayeque"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Venezuela 221, Monsefú"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Augusto B. Leguía Mz. 87 Lt. 32, Olmos"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Chongoyape S/N, Sector Cerro Mirador, Patapo"
+  },
+  {
+    "region": "LAMBAYEQUE",
+    "direccion": "Av. Mariscal Ramón Castilla Mz. 4 Lote 14, Reque"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Antonio Raymondi 113"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Pachacútec 6779 Mz. N Lt. 20, VMT"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Andrés A. Cáceres Mz. G Lt. 14, Huaycán entrada, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Prolongación La Molina Mz. E Lt. 21, Manchay, Pachacámac"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. La Fontana 440, CC La Rotonda II, La Molina"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. César Vallejo Mz. F Lt. 1, Sect. 2"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. República de Panamá 5115"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Venezuela 1670, Breña"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Fernando Wiesse Mz. Q Lt. 1, Cruz de Motupe"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle Barlovento 134, Higuereta, Surco"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Canto Grande 2570, Urb. Ganímedes, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "El Sol 124, Chosica"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Faisanes 420, Chorrillos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Próceres Mz. PP2 Lt. 21, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Amancaes 644, Rímac"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Javier Prado Este 1810"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. San Felipe 1195, Jesús María"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Pachacútec 3548"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Ayacucho 756, Magdalena del Mar"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. José Pardo 533"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Primavera 120 Tda. A-21, Monterrico"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Próceres 588, Urb. Covicem, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Ancón 678, Zapallal"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Nicolás Ayllón 3080, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Lima 2208, José Gálvez, VMT"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Santa Rosa 773, Urb. Los Sauces, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Ricardo Treneman 920"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle Berlín 219, Miraflores"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Canadá 1603"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Aviación 2819, San Borja Sur"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Gerardo Unger 6917 Int. LB 19, Plaza Norte"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Héroes 1140, SJM"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Próceres Mz. 3 Lt. 23, Laura Caller, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Primavera 1314, CC Monterrico, Surco"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Aviación 2999"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Rivera Navarrete 465"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle 21 N° 785, Corpac"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Arenales 391"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Aramburú 808"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle Las Begonias 774, San Isidro"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Los Sauces Mz. E Lt. 9, Villa Manuel Escorza (Túpac Amaru km 19)"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Carlos Izaguirre Sublote 8 Mz. C"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. 12 de Octubre Mz. A-03 Lt. 02, Las Delicias de Villa"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Huachipa Este Mz. A18 Lotes 1, 2, 3"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Mz. L-23 Urb. Coovitiomar, Santa Rosa"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Mariscal Luzuriaga 584-586, Jesús María"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Pedro Ruiz Gallo Mz. H Lt. 3, Santa Clara, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Pastor Sevilla Sect. 6 Gp. 7 Mz. A Lt. 05, VES"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. 1 de Mayo Sect. 1 Gp. 23-A Mz. N Lt. 13, VES"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Canevaro 336-A"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Villa María Mz. G12 Lt. 9-B, VMT"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Miguel Grau Mz. Y3 Lt. 29, Pamplona Alta, SJM"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. San Juan Mz. A Lt. 01, Mateo Pumacahua, Surco"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Túpac Amaru Km 23.5, Carabayllo"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Germán Aguirre Ugarte 649, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle San Martín con Av. Comercial Norte 189, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Fresnos 1305 Tda. 2, La Molina"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Principal 995, Urb. Los Sauces 2da etapa, Surquillo"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Alfredo Benavides 1851, Miraflores"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Comandante Espinar 330, Miraflores"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle Miguel Dasso 126, San Isidro"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Tomás Marsano 3767, Surco"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Tingo María 1252-A, Cercado"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Alameda Sur 5, Megaplaza Chorrillos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Urb. Villacampa Mz. 2 Lt. 11, Rímac (Guardia Republicana cdra 9)"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Malecón Checa Mz. B Lt. 7, Urb. Campoy, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Huarochirí Mz. E1 Lt. 03, Santa Anita"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Dominicos 1460, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Panamericana Sur Km 38 N° 2001 Int. H02A, Punta Hermosa"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Angamos Este 2521, San Borja"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Circunvalación Mz. A Lt. 1, Santa María de Huachipa"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. El Sol Mz. S Lt. 2, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Real Plaza Salaverry, Av. Salaverry 2370, Jesús María"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. La Molina 3551 Tda. 7"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Túpac Amaru 3493, El Progreso Km 22, Carabayllo"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Flora Tristán 885, La Molina"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Huarochirí Mz. D8 Lt. 13, Santa Anita"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Central Mz. R9 Lt. 3, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Miguel Grau Mz. A Lt. 07-08, Puente Piedra"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Huandoy Mz. 72 Lt. 54, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Santiago de Surco 4348, La Virreyna"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Domingo Casanova 318, Lince"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. San Juan Mz. 24 Lt. 1, Pamplona Alta, SJM"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. 26 de Noviembre 1728B, VMT"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Túpac Amaru 5725-5727, Comas"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Buenos Aires Mz. D Sublote 188E1, Puente Piedra"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. César Vallejo 302, Urb. Universal, Santa Anita"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Larcomar, Malecón de la Reserva 610, Miraflores"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Alfredo Mendiola 8161, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Universitaria Mz. D Lt. 01, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Pacasmayo Mz. A Lt. 03, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Víctor Malásquez Mz. B Lt. 16, Quebrada de Manchay"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Pachacútec 4465, VMT"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Las Torres Lt. 18A-1D, Huachipa, Lurigancho"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Revolución Mz. J Lt. 19, VES"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Virreyes Mz. A Lt. 21, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. El Ferrocarril 530 Mz. F1 Lt. 06, Santa Anita"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. México 1125, La Victoria"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Alejandro Bertello Mz. H Lt. 2-A, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Esperanza Mz. K Lt. 06, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Carretera Serpentín de Pasamayo Mz. G Lt. 3, Ancón"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Túpac Amaru 7837-7839, Comas"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Horacio Zeballos Mz. V Lt. 12, Huaycán, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Alameda del Corregidor Mz. U Lt. 19, La Molina"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Ángelica Gamarra 621, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Bolívar 1097, Pueblo Libre"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Canta Callao Mz. A Lt. 3 (con Izaguirre)"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Canta Callao Mz. A Lt. 3 (con Los Alisos)"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle David Alva Mz. H Lt. 4, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Central Mz. A Lt. 07, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Circunvalación Mz. B-5 Lt. 20, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Prog. Ciudad Mariscal Cáceres Sect. III Mz. Q8 Lt. 11, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. 2 de Octubre Mz. H Lt. 2, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Gerardo Unger 6475, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. José Granda 3826, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. José Granda 2546, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Coronel José Leal 648, Lince"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. José Saco Rojas Mz. A Lt. 15, Carabayllo"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Las Palmeras 5236, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Lima 3899, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Platinos 259, Los Olivos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Los Precursores Mz. B Lt. 17, SJM"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Malecón Checa 167-169, Zárate, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Manuel Valle, Valle Lurín, Pachacámac"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Marco Puente Llanos 309 Mz. A Lt. 03"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Nicolás Dueñas 584, Cercado"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Pastor Sevilla Mz. B Lt. 3, VES"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Perú 1589, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Primavera 264 Tda. 187, CC Chacarilla, Surco"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Roosevelt 6297, Miraflores"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. San Lorenzo Mz. C Lt. 20, Puente Piedra"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Santa Rosa 147, Santa Anita"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Santa Rosa de Lima Mz. D Lt. 4, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Túpac Amaru 3184, Comas"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Universitaria Norte Mz. Q1 Lt. 030, Comas"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Universitaria 1619, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Fernando Wiesse Mz. E8 Lt. 38B, Bayóvar, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Calle A Mz. D Lt. 26, Urb. Panamericana, Independencia"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Túpac Amaru 441-443, Carabayllo"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Santa Anita 580, Chorrillos"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Arterial Huarochirí D Mz. B Lt. 19, Cieneguilla"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Universitaria 7241"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. 1° de Mayo 3071, Urb. Huancayo"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Miguel Ángel 235, Urb. Fiori, SMP"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. J.C. Mariátegui Mz. B Lt. 06, Huaycán El Descanso, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. J.C. Mariátegui Z-E Lt. 23, Huaycán, Ate"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Áncash Mz. B Lt. 11, El Agustino"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Huaraz 1633, Breña"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Luna Pizarro 701, La Victoria"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Túpac Amaru 4708-4710"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Mz. B1 Lt. 25, Urb. Los Pinos, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Antigua Panamericana Sur Km 37 Mz. C Lt. 17, Nuevo Lurín"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. García Villón 560, Cercado"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Víctor Malásquez Mz. B11 Sublote 06-A, Manchay"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Megaplaza, Av. Alfredo Mendiola 3698, Independencia"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. La Molina 2448"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Próceres de la Independencia 1295-1299, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. La Marina 1640"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Panamericana Norte Km 32.5 (Puente Arica)"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Antigua Panamericana Sur Lote 2 Mz. B, Lurín"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. García Rada Mz. B Lt. 04, Punta Hermosa"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. 13 de Enero 2057, Urb. San Hilarión"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Santa Rosa Mz. D1 Lote 1, Urb. Los Álamos, SJL"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. A Mz. L2 Lt. 20, Santo Domingo, Carabayllo"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. De los Héroes 228, Atocongo, SJM"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Trapiche 886"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Ferrocarril Mz. C Lt. 19, Urb. Santa Elvira"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Av. Trapiche Mz. P Lt. 48, Urb. Tungasuca"
+  },
+  {
+    "region": "Lima - Lima",
+    "direccion": "Jr. Chinchaysuyo 468, Zárate, SJL"
+  },
+  {
+    "region": "Lima - Cañete",
+    "direccion": "Aa.hh. Víctor Andrés Belaunde Mz. B Lt. 12, San Vicente"
+  },
+  {
+    "region": "Lima - Cañete",
+    "direccion": "Av. Marchand 250, Mala"
+  },
+  {
+    "region": "Lima - Cañete",
+    "direccion": "Fundo Santa Adela Mz. A Lotes 8 y 9, Nuevo Imperial"
+  },
+  {
+    "region": "Lima - Cañete",
+    "direccion": "Jr. Augusto B. Leguía 457, Imperial"
+  },
+  {
+    "region": "Lima - Cañete",
+    "direccion": "Antigua Panamericana Sur Cdra. 11 Mz. 46 Lt. 08, Chilca"
+  },
+  {
+    "region": "Lima - Cañete",
+    "direccion": "Jr. Santa Rita 399"
+  },
+  {
+    "region": "Lima - Huaura",
+    "direccion": "Prolongación Salaverry 764, Huacho"
+  },
+  {
+    "region": "Lima - Huaura",
+    "direccion": "Av. Mercedes Indacochea 1276, Huacho"
+  },
+  {
+    "region": "Lima - Huaura",
+    "direccion": "Av. Las Malvinas Mz. C Lote 16, Huaura"
+  },
+  {
+    "region": "Lima - Huaura",
+    "direccion": "Calle Naranjo 211, Sayán"
+  },
+  {
+    "region": "Lima - Barranca",
+    "direccion": "Jr. Andrés Reyes Buitrón 416, Barranca"
+  },
+  {
+    "region": "Lima - Barranca",
+    "direccion": "Av. Central 305 Mz. N1 Lt. 17, Paramonga"
+  },
+  {
+    "region": "Lima - Barranca",
+    "direccion": "Av. Francisco Vidal 1120, Supe"
+  },
+  {
+    "region": "Lima - Huaral",
+    "direccion": "Fundo Esquivel P-21, Urb. El Olivar, Huaral"
+  },
+  {
+    "region": "Lima - Huaral",
+    "direccion": "Prolongación San Martín 403, Chancay"
+  },
+  {
+    "region": "Lima - Oyón",
+    "direccion": "Av. Vía de Evitamiento, Churín"
+  },
+  {
+    "region": "Lima - Huarochirí",
+    "direccion": "Av. Sinchi Roca Mz. P Lt. 16A, Jicamarca"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Jr. Pablo Rossel 590 con Nanay, Iquitos"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Calle Jorge Chávez 300, Yurimaguas"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Jr. Francisco Bolognesi 941 con Jr. Bermúdez, Iquitos"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Av. Participación Parcela 9-A, San Juan Bautista"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Aeropuerto Coronel Francisco Secada Vignetta"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Av. José Abelardo Quiñones 2475, San Juan Bautista"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Carretera Iquitos-Nauta S/N Mz. K Lt. 20, San Juan Bautista"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Av. Túpac Amaru con calle Lourdes de León 479, Iquitos"
+  },
+  {
+    "region": "LORETO",
+    "direccion": "Calle Borja 648, Punchana"
+  },
+  {
+    "region": "MOQUEGUA",
+    "direccion": "Urb. Ciudad del Pescador Mz. J Lt. 18-19, Ilo (Pampa Inalámbrica)"
+  },
+  {
+    "region": "MOQUEGUA",
+    "direccion": "Av. Santa Fortunata Mz. N5 Lt. 10, Asoc. Villa Moquegua, San Antonio"
+  },
+  {
+    "region": "MOQUEGUA",
+    "direccion": "Jr. Callao Prolongación Mz. N Lt. 19-A, Ilo (Puerto)"
+  },
+  {
+    "region": "MOQUEGUA",
+    "direccion": "Agrupación de Familias Pueblo Nuevo Mz. E2, Sector II, Pacocha (Ilo)"
+  },
+  {
+    "region": "MOQUEGUA",
+    "direccion": "Sector Quebrada Las Lechuzas, Calle 1 Mz. H Lt. 04, Moquegua"
+  },
+  {
+    "region": "MOQUEGUA",
+    "direccion": "Asoc. César Vizcarra Mz. C Lt. 24, C.P. Chen Chen, Moquegua"
+  },
+  {
+    "region": "MOQUEGUA",
+    "direccion": "Calle Lima 190, Moquegua"
+  },
+  {
+    "region": "PASCO",
+    "direccion": "Jr. Huaricapcha S/N, A.H. Túpac Amaru, Chaupimarca (Cerro de Pasco)"
+  },
+  {
+    "region": "PASCO",
+    "direccion": "Calle Lima S/N, Barrio Arenales, Huayllay"
+  },
+  {
+    "region": "PASCO",
+    "direccion": "Av. Leopoldo Krausse 442, Villa Rica"
+  },
+  {
+    "region": "PASCO",
+    "direccion": "Mz. 239 Sublote H-1, Oxapampa"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Asoc. California C-03, frente a carretera Negritos, Talara"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Mz. B Lt. 23, A.H. Los Jardines Sur Este, Sechura"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Lima 590, La Unión (frente a Tiendas Chancafe)"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Bolognesi O-37, Centro El Alto"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Panamericana Norte P-29, Los Órganos"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Grau 432, Máncora"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Málaga Mz. A Lt. 20 Int. 105, Piura"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Tacna 503, Castilla"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Urb. Parque Industrial Piura Futura Mz. G Lt. 1A, 26 de Octubre"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Carretera Panamericana A-2, A.H. Almirante Miguel Grau I etapa, Tacalá, Castilla"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Carretera a Sullana S/N Mz. K Lt. 06, Zona Industrial Municipal"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "A.A.H.H. Consuelo de Velasco 1ra etapa, Sector B Lt. 18, 26 de Octubre (Av. Gullman)"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Urb. Santa Rosa Mz. D Lt. 7, Sector 7, 26 de Octubre"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Mz. N-10, A.A.H.H. 9 de Octubre, Talara Alta"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Parque 22-03 lateral, Talara Baja (frente a Minsa)"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Raúl Mata La Cruz Lt. 11 Mz. C, Urb. Los Jardines, Corpiura"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Ramón Castilla 0351, Huancabamba"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Aeropuerto Internacional Guillermo Concha Ibérico"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Grau Mz. N Lote 33, Urb. La Alborada"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Calle Bolognesi 136, Ayabaca"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Calle Moquegua 381, Bellavista, Sullana"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Calle Tres 102 Sublote 1D Mz. Y, Zona Industrial II, 26 de Octubre (Calle Emaús)"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Francisco Bolognesi Mz. 60 Lt. 37, Catacaos"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Jr. Huancavelica 548, Chulucanas (al lado del terminal de Ronco)"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Panamericana Calle 26 Lote 3, Ignacio Escudero, Sullana"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Jr. Miguel Grau Mz. H Lt. 7, Las Lomas"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Jr. Adrianzén 099, Morropón"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Av. Sullana S/N, Paimas"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Mz. H Lt. 14, Urb. Sol y Mar, Paita"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "Carretera Panamericana Norte 790, Sullana (Santa Rosa)"
+  },
+  {
+    "region": "PIURA",
+    "direccion": "A.A.H.H. El Huerto Mz. E Lt. 08, Tambo Grande"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Jr. Mama Ocllo 915-B (cruce con Jr. Azángaro)"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. Costanera 211 con Jr. Los Incas, Puno"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Jr. Bolognesi 866, Barrio Cruzani, Ilave"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Jr. Porvenir 228, Urb. Las Mercedes, Juliaca"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Jr. Santa Rosa prolongación S/N, Magisterial, Ayaviri"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. Próceres S/N, Azángaro"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. Lampa Mz. B2 Lt. 3, Urb. Santa Adriana, Juliaca"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. Modesto Borda Mz. A Lt. 04, Urb. Arrabal Don Julio, Juliaca"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Urb. Aziruni Tepro I etapa Mz. 18 Lt. 52, Jr. Los Rosales, Salcedo"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Urb. San Pedro, Av. La Cultura 160, Alto Puno"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. Independencia 1538 Mz. A1 Lt. 04, Urb. Horacio Zeballos Gámez, Juliaca"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Jr. Agustín Gamarra Mz. R1 Lt. 09, Urb. Huancané, Juliaca"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. Héroes de la Guerra del Pacífico Km 3.5, Juliaca"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. 4 de Noviembre 474-B y 486-B, Barrio Santa Rosa, Puno"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Av. Panamericana 1158-1160, Desaguadero"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Jr. Sillustani 202, Juliaca"
+  },
+  {
+    "region": "PUNO",
+    "direccion": "Aeropuerto Internacional Inca Manco Cápac, Juliaca"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. 20 de Abril 2138 (altura de la Pampa del Hambre), Moyobamba"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Carretera Fernando Belaunde Terry Km 1 S/N, Juanjuí"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Perú 186, La Banda de Shilcayo, Tarapoto"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Sargento Lores 264, Morales, Tarapoto"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Leoncio Prado 1175"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Av. Fernando Belaunde Terry Lote 2B, Picota"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Av. Fernando Belaúnde C-09 Mz. H6 Lt. 04, Tocache"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Tahuantinsuyo 158, Tarapoto"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Ramón Castilla 1362, Tarapoto"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Fredy Aliaga 3046, Tocache"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Av. Leoncio Prado 524, Uchiza"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Miguel Grau cdra. 7 N° 741 Mz. 05 Lt. 16B, Soritor"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Sargento Lores 568, Juanjuí"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Miguel Grau 101 Mz. 34 Lt. 6, Pardo Miguel Naranjos"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Aeropuerto Guillermo del Castillo Paredes, Tarapoto"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. 16 de Octubre 1137, Lamas"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Serafín Filomeno 279, Moyobamba"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Av. Cajamarca Norte Mz. 51 Lt. 15, Nueva Cajamarca"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Ctra. Fernando Belaúnde Terry 415, Rioja"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Bolognesi cdra. 6, San José de Sisa"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Av. Lima S/N C-4 Mz. 71 Lote A, 3er piso, Bellavista"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Av. Loreto S/N, Saposoa"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Lima Mz. 43 Lt. 08, Elías Soplín Vargas (Segunda Jerusalén), Rioja"
+  },
+  {
+    "region": "SAN MARTÍN",
+    "direccion": "Jr. Alfonso Ugarte 2283, Tarapoto"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Av. Jorge Basadre Grohmann Oeste 366"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Asoc. Villa San Francisco Mz. 94 Lt. 22"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Av. Vigil 1636"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Calle Arias Aráguez 836"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Asoc. Las Vilcas Mz. E Lt. 16, Gregorio Albarracín (frente al mercado Héroes del Cenepa)"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Av. Litoral 306, Para Chico"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Pueblo Tradicional Pocollay Mz. T Lote 01"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Promuvi Viñani, Amp. I etapa, Mz. 574 Lt. 09, Gregorio Albarracín"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Ciudad Nueva Mz. 46 Lt. 12, Comité 10"
+  },
+  {
+    "region": "TACNA",
+    "direccion": "Aeropuerto Internacional Coronel Carlos Ciriani Santa Rosa"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Av. Arica 227"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Av. Tumbes S/N Mz. 17 Lote 09, A.H. Tomás Arizola Olaya, Sector II, Aguas Verdes"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Av. 28 de Julio 205 Mz. 14 Lt. 04, Los Pinos, Zorritos"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Urb. Andrés Araujo Morán Mz. 28-A Lote 03, calle Jacinto Seminario"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Av. Panamericana Norte S/N, Villa Primavera (km 2360)"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Jr. Piura 105, Caleta La Cruz"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Aeropuerto Internacional Pedro Canga Rodríguez"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Av. Huáscar 311 Int. 01, Corrales"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Mz. 0U Lt. 00A, A.H. Pampa Grande"
+  },
+  {
+    "region": "TUMBES",
+    "direccion": "Jr. Independencia 309, Zarumilla"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Jr. José Gálvez 147, Callería (Pucallpa)"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Carretera Federico Basadre Km 6.800, Yarinacocha"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Jr. Túpac Amaru Mz. 50 Lt. 07, Yarinacocha"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "U. Vecinal Barrio Unido Mz. 1 Lt. 2, Aguaytía"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Av. Sáenz Peña 229, Callería"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Aeropuerto David Abensur Rengifo"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Av. Aguaytía Mz. 26 Lt. 20, Manantay"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Av. Túpac Amaru 2315, Manantay"
+  },
+  {
+    "region": "UCAYALI",
+    "direccion": "Av. Universitaria Mz. A Lote 6, Yarinacocha"
+  }
+]

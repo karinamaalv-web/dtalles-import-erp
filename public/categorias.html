@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías de Producto &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- CABECERA PRINCIPAL -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Catálogo &middot; Clasificación de Inventario</div>
+                    <h1 class="inv-header-title" id="tituloPrincipalPage">Categorías de Producto</h1>
+                    <div class="inv-header-desc" id="subtituloPrincipalPage">Clasificación de líneas de menaje, bazar y catálogo oficial de unidades SUNAT.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <!-- ACCIONES VISTA CATEGORÍAS -->
+                    <div id="accionesCategorias" style="display:flex; align-items:center; gap:10px;">
+                        <button type="button" class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; height:38px; padding:0 16px; display:inline-flex; align-items:center; gap:8px; cursor:pointer;" onclick="abrirModalCategoria()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                            <span>Nueva Categoría</span>
+                        </button>
+                    </div>
+
+                    <!-- ACCIONES VISTA UNIDADES -->
+                    <div id="accionesUnidades" style="display:none; align-items:center; gap:10px;">
+                        <button type="button" class="btn btn-outline" onclick="mostrarModalNormativa()" style="height:38px; border-radius:10px; font-weight:700; font-size:12.5px; border:1px solid #CBD5E1; color:#334155; padding:0 14px; background:#fff; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="ruler" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></svg>
+                            <span>Normativa SUNAT (03)</span>
+                        </button>
+                        <button type="button" class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; height:38px; padding:0 16px; display:inline-flex; align-items:center; gap:8px; cursor:pointer;" onclick="abrirModalUnidad()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                            <span>Nueva Unidad</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAVEGACIÓN POR PESTAÑAS (TABS) -->
+            <div style="display:flex; gap:10px; margin-bottom:22px; border-bottom:1px solid #E2E8F0; padding-bottom:12px;">
+                <button type="button" id="tabBtnCategorias" onclick="cambiarTab('categorias')" style="height:38px; padding:0 18px; border-radius:8px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:8px; border:none; cursor:pointer; background:#2563EB; color:#FFFFFF; transition:all 0.2s;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></svg>
+                    Familias &amp; Categorías
+                </button>
+                <button type="button" id="tabBtnUnidades" onclick="cambiarTab('unidades')" style="height:38px; padding:0 18px; border-radius:8px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:8px; border:1px solid #CBD5E1; cursor:pointer; background:#FFFFFF; color:#475569; transition:all 0.2s;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                    Unidades de Medida SUNAT (Catálogo 03)
+                </button>
+            </div>
+
+            <!-- VISTA 1: FAMILIAS Y CATEGORÍAS -->
+            <div id="vistaCategorias">
+                <!-- 4 KPI CARDS -->
+                <div class="inv-kpi-grid">
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#EFF6FF; color:#2563EB;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="folder-tree" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></svg>
+                                </div>
+                                <span class="inv-kpi-title">Líneas Comerciales</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#EFF6FF; color:#1E40AF; padding:3px 8px; border-radius:6px;">Familias</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalCats">0</div>
+                        <div class="inv-kpi-trend positive"><span>Familias de producto activas</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#ECFDF5; color:#059669;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Modelos Clasificados</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#DCFCE7; color:#15803D; padding:3px 8px; border-radius:6px;">Catálogo</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalSkusClasificados">0</div>
+                        <div class="inv-kpi-trend positive"><span>SKUs vinculados a familias</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#FFFBEB; color:#D97706;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="warehouse" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12" /><path d="M6 14h12" /><rect width="12" height="12" x="6" y="10" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Stock en Custodia</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#FEF3C7; color:#B45309; padding:3px 8px; border-radius:6px;">Físico</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalStockCats">0 und.</div>
+                        <div class="inv-kpi-trend positive"><span>Unidades físicas clasificadas</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#F3E8FF; color:#7E22CE;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="coins" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
+                                </div>
+                                <span class="inv-kpi-title">Capital por Familias</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#F3E8FF; color:#6B21A8; padding:3px 8px; border-radius:6px;">Valorizado</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalValorCats">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive"><span>Inversión contable en inventario</span></div>
+                    </div>
+                </div>
+
+                <!-- FILTRO CATEGORÍAS -->
+                <div class="inv-filter-card">
+                    <div class="inv-search-input-wrap" style="flex:1; max-width:340px;">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                        <input type="text" id="filtroCategoriaInput" placeholder="Buscar categoría o descripción..." oninput="filtrarCategorias()">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span class="sku-tag" id="totalCatsBadge" style="font-size:12px; font-weight:700; padding:6px 12px;">0 categorías</span>
+                    </div>
+                </div>
+
+                <!-- TABLA CATEGORÍAS -->
+                <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                    <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                        <div>
+                            <span style="font-weight:800; font-size:14px; color:#0F172A;">Directorio de Familias y Líneas de Producto</span>
+                            <span style="font-size:12px; color:#64748B; margin-left:8px;">Balance de existencias y desglose de catálogo</span>
+                        </div>
+                        <span style="font-size:11.5px; color:#64748B; font-weight:600;">Catálogo D'Talles</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="custom-table" style="margin:0; width:100%;">
+                            <thead>
+                                <tr style="background:#F8FAFC;">
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Nombre de la Categoría</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Descripción / Alcance</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:center; width:130px;">Modelos / SKUs</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:center; width:130px;">Stock Total</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right; width:140px;">Inversión Valorizada</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right; width:110px;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaCategorias">
+                                <tr><td colspan="6" style="text-align:center; padding:36px; color:#64748B;">Cargando categorías...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 2: UNIDADES DE MEDIDA SUNAT -->
+            <div id="vistaUnidades" style="display:none;">
+                <!-- 4 KPI CARDS SUNAT -->
+                <div class="inv-kpi-grid">
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#EFF6FF; color:#2563EB;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="scale" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                                </div>
+                                <span class="inv-kpi-title">Catálogo SUNAT</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#EFF6FF; color:#1E40AF; padding:3px 8px; border-radius:6px;">Oficial</span>
+                        </div>
+                        <div class="inv-kpi-val">Tabla 03</div>
+                        <div class="inv-kpi-trend positive"><span>Normativa para facturación</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#ECFDF5; color:#059669;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="tag" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+                                </div>
+                                <span class="inv-kpi-title">Unidad Base</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#DCFCE7; color:#15803D; padding:3px 8px; border-radius:6px;">Base</span>
+                        </div>
+                        <div class="inv-kpi-val">NIU (Unidad)</div>
+                        <div class="inv-kpi-trend positive"><span>Venta unitaria menaje y bazar</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#FFFBEB; color:#D97706;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="box" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                                </div>
+                                <span class="inv-kpi-title">Empaques Master</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#FEF3C7; color:#B45309; padding:3px 8px; border-radius:6px;">Mayorista</span>
+                        </div>
+                        <div class="inv-kpi-val">BX / DZN / SET</div>
+                        <div class="inv-kpi-trend positive"><span>Cajas y docenas importadas</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#F3E8FF; color:#7E22CE;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check-circle-2" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                </div>
+                                <span class="inv-kpi-title">Unidades Activas</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#F3E8FF; color:#6B21A8; padding:3px 8px; border-radius:6px;">Habilitadas</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalUnidades">6 unidades</div>
+                        <div class="inv-kpi-trend positive"><span>Activas en facturación</span></div>
+                    </div>
+                </div>
+
+                <!-- FILTRO UNIDADES -->
+                <div class="inv-filter-card">
+                    <div class="inv-search-input-wrap" style="flex:1; max-width:340px;">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                        <input type="text" id="filtroUnidades" placeholder="Buscar por código, nombre..." oninput="filtrarUnidades()">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span class="sku-tag" id="contadorUnidadesBadge" style="font-size:12px; font-weight:700; padding:6px 12px;">6 unidades</span>
+                    </div>
+                </div>
+
+                <!-- TABLA UNIDADES -->
+                <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 4px 14px rgba(15,23,42,0.02); overflow:hidden;">
+                    <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+                        <div>
+                            <span style="font-weight:800; font-size:14px; color:#0F172A;">Catálogo Oficial de Unidades de Medida SUNAT</span>
+                            <span style="font-size:12px; color:#64748B; margin-left:8px;">Equivalencias, abreviaturas y factores de conversión</span>
+                        </div>
+                        <span style="font-size:11.5px; color:#64748B; font-weight:600;">SUNAT Tabla 03</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="custom-table" style="margin:0; width:100%;">
+                            <thead>
+                                <tr style="background:#F8FAFC;">
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Código SUNAT</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Nombre de la Unidad</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Símbolo / Abreviatura</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Factor Conversión</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Uso en D'Talles Import</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">Estado SUNAT</th>
+                                    <th style="padding:12px 18px; font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; text-align:right;">Operaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaUnidades">
+                                <tr><td colspan="7" style="text-align:center; padding:36px; color:#64748B;">Cargando catálogo oficial...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL REGISTRAR / EDITAR CATEGORÍA -->
+<div id="modalCategoria" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div class="modal-box-modern" style="background:#FFFFFF; border-radius:14px; width:100%; max-width:480px; box-shadow:0 20px 40px rgba(15,23,42,0.18); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+            <div>
+                <h3 style="font-size:15px; font-weight:800; color:#0F172A; margin:0;" id="modalTituloCat">Nueva Categoría de Productos</h3>
+                <div style="font-size:12px; color:#64748B; margin-top:2px;">Clasificación de artículos y familias de inventario</div>
+            </div>
+            <button type="button" onclick="cerrarModalCategoria()" style="background:none; border:none; font-size:22px; cursor:pointer; color:#94A3B8; line-height:1;" title="Cerrar">&times;</button>
+        </div>
+
+        <form id="formCategoria" onsubmit="guardarCategoria(event)" style="padding:20px;">
+            <input type="hidden" id="categoriaEditId">
+
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:6px;">Nombre de la Categoría *</label>
+                <input type="text" id="catNombre" required placeholder="Ej: Cristalería y Copas, Loza Opal, etc." style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; font-family:var(--font-main); outline:none; transition:border-color 0.2s;">
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:6px;">Descripción / Alcance</label>
+                <textarea id="catDescripcion" rows="3" placeholder="Línea de artículos de importación..." style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; font-family:var(--font-main); outline:none; resize:none;"></textarea>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalCategoria()" style="padding:0 16px; height:38px; border-radius:8px; font-weight:600;">Cancelar</button>
+                <button type="submit" class="btn btn-primary" style="background:#D97706; color:#FFFFFF; border:none; padding:0 20px; height:38px; border-radius:8px; font-weight:700;">Guardar Categoría</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL NORMATIVA SUNAT -->
+<div id="modalNormativa" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#FFFFFF; border-radius:14px; width:100%; max-width:550px; box-shadow:0 20px 40px rgba(15,23,42,0.18); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+            <div>
+                <h3 style="font-size:15px; font-weight:800; color:#0F172A; margin:0;">Normativa SUNAT &middot; Catálogo N° 03</h3>
+                <div style="font-size:12px; color:#64748B; margin-top:2px;">Código de Tipo de Unidad de Medida Comercial</div>
+            </div>
+            <button type="button" onclick="cerrarModalNormativa()" style="background:none; border:none; font-size:22px; color:#94A3B8; cursor:pointer;">&times;</button>
+        </div>
+        <div style="padding:20px; font-size:13.5px; line-height:1.6; color:#334155;">
+            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:14px; margin-bottom:14px; color:#1E40AF;">
+                <strong>¿Por qué es obligatorio este catálogo?</strong><br>
+                SUNAT exige que todo comprobante electrónico (Boleta, Factura, Guía de Remisión) y el Kardex Valorizado lleven el código oficial de unidad de medida.
+            </div>
+            <ul style="margin:0 0 0 20px; padding:0; display:flex; flex-direction:column; gap:6px;">
+                <li><strong>NIU (Unidad):</strong> Bienes de bazar, carteras, mochilas, copas sueltas.</li>
+                <li><strong>BX (Caja Master):</strong> Cajas de importación con embalaje máster desde China.</li>
+                <li><strong>DZN (Docena):</strong> Paquetes de 12 unidades para venta mayorista en Mesa Redonda.</li>
+                <li><strong>SET (Juego):</strong> Juegos de vajillas completas de 24 piezas y sets de barware.</li>
+            </ul>
+        </div>
+        <div style="padding:14px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" style="background:#2563EB; color:#fff; border:none; padding:0 20px; height:36px; border-radius:8px; font-weight:700; cursor:pointer;" onclick="cerrarModalNormativa()">Entendido</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL REGISTRAR / EDITAR UNIDAD -->
+<div id="modalUnidad" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#FFFFFF; border-radius:14px; width:100%; max-width:480px; box-shadow:0 20px 40px rgba(15,23,42,0.18); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; background:#FAFAFA;">
+            <div>
+                <h3 style="font-size:15px; font-weight:800; color:#0F172A; margin:0;" id="modalUnidadTitulo">Nueva Unidad de Medida</h3>
+                <div style="font-size:12px; color:#64748B; margin-top:2px;">Catálogo oficial de despacho y facturación SUNAT</div>
+            </div>
+            <button type="button" onclick="cerrarModalUnidad()" style="background:none; border:none; font-size:22px; color:#94A3B8; cursor:pointer;">&times;</button>
+        </div>
+        <form id="formUnidad" onsubmit="guardarUnidad(event)" style="padding:20px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:4px;">Código SUNAT (3 letras) *</label>
+                    <input type="text" id="unitCodigo" required maxlength="5" placeholder="Ej: MIL, PAR" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-family:var(--font-mono); text-transform:uppercase; font-size:13px; font-weight:700;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:4px;">Abreviatura / Símbolo *</label>
+                    <input type="text" id="unitSimbolo" required placeholder="Ej: MIL, PAR" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-family:var(--font-mono); font-size:13px; font-weight:700;">
+                </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:4px;">Nombre Comercial *</label>
+                <input type="text" id="unitNombre" required placeholder="Ej: Millar, Par de Calzado" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:13px;">
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:4px;">Factor de Conversión Base</label>
+                <input type="text" id="unitFactor" value="1.00" placeholder="Ej: 1.00 o 12.00 o 100.00" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-family:var(--font-mono); font-size:13px;">
+            </div>
+
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#0F172A; margin-bottom:4px;">Uso en D'Talles Import</label>
+                <input type="text" id="unitDescripcion" placeholder="Ej: Venta mayorista por millar o empaques especiales" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:13px;">
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalUnidad()" style="padding:0 16px; height:38px; border-radius:8px; font-weight:600;">Cancelar</button>
+                <button type="submit" class="btn btn-primary" style="background:#2563EB; color:#fff; border:none; padding:0 20px; height:38px; border-radius:8px; font-weight:700;">Guardar Unidad</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let categoriasData = [];
+let listaUnidades = [
+    { codigo_sunat: 'NIU', nombre: 'Unidad (Bienes)', abreviatura: 'UND', factor: '1.00', uso: 'Venta unitaria al por menor, copas sueltas, carteras y menaje' },
+    { codigo_sunat: 'BX', nombre: 'Caja Master (FCL)', abreviatura: 'CJA', factor: '24/48 und', uso: 'Importaciones directas desde China y despachos a tiendas' },
+    { codigo_sunat: 'DZN', nombre: 'Docena', abreviatura: 'DOC', factor: '12.00', uso: 'Venta mayorista en Mesa Redonda y Jr. Cusco' },
+    { codigo_sunat: 'SET', nombre: 'Juego / Set Completo', abreviatura: 'SET', factor: '1.00', uso: 'Juegos de vajilla 24 pzas, sets de cubiertos y accesorios' },
+    { codigo_sunat: 'PK', nombre: 'Paquete / Pack Comercial', abreviatura: 'PAQ', factor: '6/12 und', uso: 'Packs promocionales y embalajes organizadores' },
+    { codigo_sunat: 'MTR', nombre: 'Metro Lineal', abreviatura: 'M', factor: '1.00', uso: 'Cintas decorativas, rollos de empaque y telas' }
+];
+
+function cambiarTab(tab) {
+    const btnCat = document.getElementById('tabBtnCategorias');
+    const btnUni = document.getElementById('tabBtnUnidades');
+    const vistaCat = document.getElementById('vistaCategorias');
+    const vistaUni = document.getElementById('vistaUnidades');
+    const actCat = document.getElementById('accionesCategorias');
+    const actUni = document.getElementById('accionesUnidades');
+    const descTxt = document.getElementById('subtituloPrincipalPage');
+
+    if (tab === 'unidades') {
+        btnCat.style.background = '#FFFFFF';
+        btnCat.style.color = '#475569';
+        btnCat.style.border = '1px solid #CBD5E1';
+
+        btnUni.style.background = '#2563EB';
+        btnUni.style.color = '#FFFFFF';
+        btnUni.style.border = 'none';
+
+        vistaCat.style.display = 'none';
+        vistaUni.style.display = 'block';
+
+        actCat.style.display = 'none';
+        actUni.style.display = 'flex';
+
+        if (descTxt) descTxt.textContent = 'Catálogo oficial de unidades de empaque, despacho y facturación electrónica SUNAT.';
+    } else {
+        btnUni.style.background = '#FFFFFF';
+        btnUni.style.color = '#475569';
+        btnUni.style.border = '1px solid #CBD5E1';
+
+        btnCat.style.background = '#2563EB';
+        btnCat.style.color = '#FFFFFF';
+        btnCat.style.border = 'none';
+
+        vistaUni.style.display = 'none';
+        vistaCat.style.display = 'block';
+
+        actUni.style.display = 'none';
+        actCat.style.display = 'flex';
+
+        if (descTxt) descTxt.textContent = 'Clasificación de líneas de menaje, loza, cristalería y accesorios de importación.';
+    }
+}
+
+// === LÓGICA DE CATEGORÍAS ===
+async function cargarCategoriasListado() {
+    try {
+        const res = await fetch('/api/productos/categorias');
+        if (!res.ok) throw new Error('Error al cargar categorías.');
+        categoriasData = await res.json();
+        actualizarKpisCategorias(categoriasData);
+        renderTablaCategorias(categoriasData);
+    } catch (err) {
+        console.error(err);
+        document.getElementById('tablaCategorias').innerHTML = '<tr><td colspan="6" style="text-align:center; padding:36px; color:#DC2626;">No se pudieron cargar las categorías.</td></tr>';
+    }
+}
+
+function actualizarKpisCategorias(cats) {
+    const totalCats = cats.length;
+    const totalSkus = cats.reduce((acc, c) => acc + Number(c.total_productos || 0), 0);
+    const totalStock = cats.reduce((acc, c) => acc + Number(c.stock_total || 0), 0);
+    const totalValor = cats.reduce((acc, c) => acc + Number(c.valor_total || 0), 0);
+
+    document.getElementById('kpiTotalCats').textContent = totalCats;
+    document.getElementById('kpiTotalSkusClasificados').textContent = totalSkus;
+    document.getElementById('kpiTotalStockCats').textContent = `${totalStock.toLocaleString()} und.`;
+    document.getElementById('kpiTotalValorCats').textContent = money(totalValor);
+    document.getElementById('totalCatsBadge').textContent = `${totalCats} categorías`;
+}
+
+function renderTablaCategorias(cats) {
+    const tbody = document.getElementById('tablaCategorias');
+    if (!tbody) return;
+
+    if (cats.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:36px; color:#64748B;">No se encontraron categorías.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = cats.map(c => `
+        <tr>
+            <td style="padding:12px 18px;">
+                <strong style="color:#0F172A; font-size:13.5px;">${c.nombre}</strong>
+            </td>
+            <td style="padding:12px 18px; color:#64748B; font-size:12.5px;">
+                ${c.descripcion || '<span style="color:#94A3B8; font-style:italic;">Línea de artículos de bazar y menaje</span>'}
+            </td>
+            <td style="padding:12px 18px; text-align:center;">
+                <span class="sku-tag" style="font-size:11.5px;">${c.total_productos || 0} modelos</span>
+            </td>
+            <td style="padding:12px 18px; text-align:center;">
+                <strong style="font-family:var(--font-mono); font-size:13px; color:#0F172A;">${Number(c.stock_total || 0).toLocaleString()} <span style="font-size:10.5px; font-weight:500; color:#64748B;">und.</span></strong>
+            </td>
+            <td style="padding:12px 18px; text-align:right;">
+                <strong style="font-family:var(--font-mono); font-size:13px; color:#0F172A; font-weight:800;">${money(c.valor_total || 0)}</strong>
+            </td>
+            <td style="padding:12px 18px; text-align:right;">
+                <div style="display:inline-flex; gap:6px; justify-content:flex-end;">
+                    <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11.5px; height:28px;" onclick="abrirModalEditarCat(${c.id})" title="Editar Categoría">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="pencil" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                        <span>Editar</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11.5px; height:28px; color:#DC2626;" onclick="eliminarCat(${c.id})" title="Eliminar">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="trash-2" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /></svg>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function filtrarCategorias() {
+    const q = (document.getElementById('filtroCategoriaInput')?.value || '').toLowerCase();
+    const filtrados = categoriasData.filter(c => 
+        c.nombre.toLowerCase().includes(q) || (c.descripcion && c.descripcion.toLowerCase().includes(q))
+    );
+    renderTablaCategorias(filtrados);
+}
+
+function abrirModalCategoria() {
+    document.getElementById('formCategoria').reset();
+    document.getElementById('categoriaEditId').value = '';
+    document.getElementById('modalTituloCat').textContent = 'Nueva Categoría de Productos';
+    document.getElementById('modalCategoria').style.display = 'flex';
+}
+
+function abrirModalEditarCat(id) {
+    const c = categoriasData.find(it => it.id === id);
+    if (!c) return;
+    document.getElementById('categoriaEditId').value = c.id;
+    document.getElementById('catNombre').value = c.nombre;
+    document.getElementById('catDescripcion').value = c.descripcion || '';
+    document.getElementById('modalTituloCat').textContent = `Modificar Categoría: ${c.nombre}`;
+    document.getElementById('modalCategoria').style.display = 'flex';
+}
+
+function cerrarModalCategoria() {
+    document.getElementById('modalCategoria').style.display = 'none';
+}
+
+async function guardarCategoria(e) {
+    e.preventDefault();
+    const id = document.getElementById('categoriaEditId').value;
+    const nombre = document.getElementById('catNombre').value.trim();
+    const descripcion = document.getElementById('catDescripcion').value.trim();
+
+    const url = id ? `/api/productos/categorias/${id}` : '/api/productos/categorias';
+    const method = id ? 'PUT' : 'POST';
+
+    try {
+        const res = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre, descripcion })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al procesar categoría.');
+
+        cerrarModalCategoria();
+        mostrarToast(id ? 'Categoría actualizada exitosamente.' : 'Nueva categoría creada exitosamente.');
+        await cargarCategoriasListado();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function eliminarCat(id) {
+    mostrarConfirmacion({
+        titulo: 'Eliminar Categoría',
+        mensaje: '¿Estás seguro de eliminar esta categoría de productos?',
+        textoConfirmar: 'Sí, Eliminar',
+        tipo: 'danger',
+        onConfirm: async () => {
+            try {
+                const res = await fetch(`/api/productos/categorias/${id}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'No se puede eliminar.');
+                mostrarToast('Categoría eliminada con éxito.');
+                await cargarCategoriasListado();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+    });
+}
+
+// === LÓGICA DE UNIDADES SUNAT ===
+async function cargarUnidades() {
+    try {
+        const res = await fetch('/api/tablas/unidades_medida');
+        if (res.ok) {
+            const data = await res.json();
+            if (data && data.datos && data.datos.length > 0) {
+                const usoMap = {
+                    'NIU': 'Venta unitaria al por menor, copas sueltas, carteras y menaje',
+                    'BX': 'Importaciones directas desde China y despachos a tiendas',
+                    'DZN': 'Venta mayorista en Mesa Redonda y Jr. Cusco',
+                    'SET': 'Juegos de vajilla 24 pzas, sets de cubiertos y accesorios',
+                    'PK': 'Packs promocionales y embalajes organizadores',
+                    'MTR': 'Cintas decorativas, rollos de empaque y telas'
+                };
+                const factorMap = {
+                    'NIU': '1.00',
+                    'BX': '24/48 und',
+                    'DZN': '12.00',
+                    'SET': '1.00',
+                    'PK': '6/12 und',
+                    'MTR': '1.00'
+                };
+                listaUnidades = data.datos.map(d => ({
+                    codigo_sunat: d.codigo_sunat || 'NIU',
+                    nombre: d.nombre_unidad || d.nombre || 'Unidad',
+                    abreviatura: d.abreviatura || 'UND',
+                    factor: factorMap[d.codigo_sunat] || '1.00',
+                    uso: usoMap[d.codigo_sunat] || 'Artículos de bazar, loza y cristalería'
+                }));
+            }
+        }
+    } catch (err) {
+        console.error('Error cargando unidades:', err);
+    }
+    renderTablaUnidades(listaUnidades);
+}
+
+function renderTablaUnidades(items) {
+    const tbody = document.getElementById('tablaUnidades');
+    const badge = document.getElementById('contadorUnidadesBadge');
+    const kpiTotal = document.getElementById('kpiTotalUnidades');
+    
+    if (badge) badge.textContent = `${items.length} unidades`;
+    if (kpiTotal) kpiTotal.textContent = `${items.length} unidades`;
+    if (!tbody) return;
+
+    if (items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:36px; color:#64748B;">No se encontraron unidades con ese filtro.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = items.map(u => `
+        <tr>
+            <td style="padding:12px 18px;">
+                <span class="sku-tag" style="font-weight:700; background:#EFF6FF; color:#1D4ED8; border-color:#BFDBFE; font-size:12px;">
+                    ${u.codigo_sunat}
+                </span>
+            </td>
+            <td style="padding:12px 18px;">
+                <strong style="color:#0F172A; font-size:13.5px;">${u.nombre}</strong>
+            </td>
+            <td style="padding:12px 18px;">
+                <span style="font-family:var(--font-mono); font-weight:700; color:#334155; font-size:12.5px;">${u.abreviatura}</span>
+            </td>
+            <td style="padding:12px 18px;">
+                <span style="font-family:var(--font-mono); font-size:12px; color:#64748B; font-weight:600;">${u.factor}</span>
+            </td>
+            <td style="padding:12px 18px;">
+                <span style="font-size:12.5px; color:#334155;">${u.uso}</span>
+            </td>
+            <td style="padding:12px 18px;">
+                <span class="status-pill" style="background:#ECFDF5; color:#059669; font-weight:700; padding:3px 8px; border-radius:999px; font-size:11px;">OFICIAL SUNAT</span>
+            </td>
+            <td style="padding:12px 18px; text-align:right;">
+                <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11.5px; height:28px;" onclick="editarUnidad('${u.codigo_sunat}')" title="Editar Unidad">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="pencil" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                    <span>Editar</span>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function filtrarUnidades() {
+    const q = (document.getElementById('filtroUnidades')?.value || '').toLowerCase();
+    const filtrados = listaUnidades.filter(u => 
+        u.codigo_sunat.toLowerCase().includes(q) ||
+        u.nombre.toLowerCase().includes(q) ||
+        u.abreviatura.toLowerCase().includes(q) ||
+        u.uso.toLowerCase().includes(q)
+    );
+    renderTablaUnidades(filtrados);
+}
+
+function mostrarModalNormativa() {
+    document.getElementById('modalNormativa').style.display = 'flex';
+}
+function cerrarModalNormativa() {
+    document.getElementById('modalNormativa').style.display = 'none';
+}
+
+function abrirModalUnidad() {
+    document.getElementById('formUnidad').reset();
+    document.getElementById('modalUnidadTitulo').textContent = 'Nueva Unidad de Medida';
+    document.getElementById('modalUnidad').style.display = 'flex';
+}
+function cerrarModalUnidad() {
+    document.getElementById('modalUnidad').style.display = 'none';
+}
+
+function editarUnidad(codigo) {
+    const u = listaUnidades.find(it => it.codigo_sunat === codigo);
+    if (!u) return;
+    document.getElementById('modalUnidadTitulo').textContent = `Editar Unidad: ${u.codigo_sunat}`;
+    document.getElementById('unitCodigo').value = u.codigo_sunat;
+    document.getElementById('unitSimbolo').value = u.abreviatura;
+    document.getElementById('unitNombre').value = u.nombre;
+    document.getElementById('unitFactor').value = u.factor;
+    document.getElementById('unitDescripcion').value = u.uso;
+    document.getElementById('modalUnidad').style.display = 'flex';
+}
+
+function guardarUnidad(e) {
+    e.preventDefault();
+    const cod = document.getElementById('unitCodigo').value.trim().toUpperCase();
+    const nom = document.getElementById('unitNombre').value.trim();
+    const sim = document.getElementById('unitSimbolo').value.trim().toUpperCase();
+    const fac = document.getElementById('unitFactor').value.trim() || '1.00';
+    const uso = document.getElementById('unitDescripcion').value.trim() || 'Artículos de bazar y menaje';
+
+    const index = listaUnidades.findIndex(it => it.codigo_sunat === cod);
+    if (index >= 0) {
+        listaUnidades[index] = { codigo_sunat: cod, nombre: nom, abreviatura: sim, factor: fac, uso: uso };
+    } else {
+        listaUnidades.push({ codigo_sunat: cod, nombre: nom, abreviatura: sim, factor: fac, uso: uso });
+    }
+
+    renderTablaUnidades(listaUnidades);
+    cerrarModalUnidad();
+    mostrarToast(`Unidad ${cod} (${nom}) guardada correctamente.`, 'success');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarCategoriasListado();
+    await cargarUnidades();
+
+    // Comprobar si viene con parametro ?tab=unidades
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab') === 'unidades') {
+        cambiarTab('unidades');
+    }
+});
+</script>
+</body>
+</html>

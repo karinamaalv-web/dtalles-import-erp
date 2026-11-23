@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard ejecutivo · D'Talles Import S.A.C.</title>
+<link rel="stylesheet" href="css/style.css?v=2026.11.08">
+<link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/dashboard.css?v=2026.10.03.3">
+<link rel="preload" href="fonts/source-sans-3-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/icons.js?v=2026.10.03.3" defer></script>
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body class="dt-dashboard">
+<div class="app-container">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="main-wrapper">
+<header class="topbar" id="topbar"></header>
+<main class="content-area">
+<div class="dashboard-heading">
+<div><h1>Dashboard ejecutivo</h1><p class="dashboard-intro">Existencias, reposición y actividad de tu almacén.</p></div>
+<div class="dashboard-period">
+<div class="evohus-pill-toggle" role="group" aria-label="Periodo de ventas y movimientos">
+<button type="button" class="btn-filter-pill" data-period="hoy" aria-pressed="false" onclick="filtrarPeriodo('hoy', this)">Hoy</button>
+<button type="button" class="btn-filter-pill active" data-period="7d" aria-pressed="true" onclick="filtrarPeriodo('7d', this)">7 días</button>
+<button type="button" class="btn-filter-pill" data-period="30d" aria-pressed="false" onclick="filtrarPeriodo('30d', this)">30 días</button>
+<button type="button" class="btn-filter-pill" data-period="todo" aria-pressed="false" onclick="filtrarPeriodo('todo', this)">Disponible</button>
+</div><span id="labelPeriodoActual">Periodo: Últimos 7 días</span>
+<input type="date" id="filtroFechaDesde" hidden><input type="date" id="filtroFechaHasta" hidden>
+</div>
+</div>
+<div id="dashboardStatus" class="dashboard-status ui-data-notice" role="status" aria-live="polite">Cargando resumen del inventario…</div>
+<div class="dashboard-overview">
+<section class="evohus-welcome-card" aria-labelledby="saludoUsuario">
+<div class="evohus-welcome-content">
+<div class="welcome-label">Tu almacén, al día</div>
+<h2 class="evohus-welcome-title" id="saludoUsuario">¡Bienvenido, administrador D’Talles!</h2>
+<p class="evohus-welcome-sub">Tu inventario y tus operaciones, en un solo lugar.</p>
+<div class="welcome-catalog"><strong id="heroTotalSkus">—</strong><span>artículos en el catálogo</span></div>
+<a href="inventario.html" class="evohus-btn-action">Consultar inventario <svg class="dt-icon" data-dt-icon="arrow-right" viewBox="0 0 24 24" aria-hidden="true"></svg></a>
+</div>
+<div class="evohus-welcome-character"><img src="img/dashboard_character_upper.png" alt="Personaje de D’Talles con regalos y tableta" class="evohus-character-img" width="800" height="607"></div>
+</section>
+<section class="dashboard-ledger dt-panel" aria-labelledby="ledgerTitle">
+<h2 class="ledger-label" id="ledgerTitle">Importes del periodo</h2>
+<div class="ledger-item"><svg class="dt-icon" data-dt-icon="receipt" viewBox="0 0 24 24" aria-hidden="true"></svg><div><div class="evohus-mini-card-title">Ventas registradas</div><div class="evohus-mini-card-val" id="kpiTotalDespachos">—</div><div class="ledger-detail"><span class="evohus-growth-pill" id="kpiTotalDespachosBadge">—</span></div></div></div>
+<div class="ledger-item"><svg class="dt-icon" data-dt-icon="package-plus" viewBox="0 0 24 24" aria-hidden="true"></svg><div><div class="evohus-mini-card-title">Entradas registradas</div><div class="evohus-mini-card-val" id="kpiTotalCompras">—</div><div class="ledger-detail"><span class="evohus-growth-pill" id="kpiTotalComprasBadge">—</span></div></div></div>
+<p class="dashboard-data-note dt-data-note">Importes según los registros disponibles: hasta 200 movimientos y 250 ventas.</p>
+</section>
+</div>
+<section class="dashboard-stock-strip dt-summary-strip" aria-label="Estado actual del inventario">
+<div class="dashboard-stock-metric"><svg class="dt-icon" data-dt-icon="clipboard-list" viewBox="0 0 24 24" aria-hidden="true"></svg><div><span>Total de artículos</span><strong id="breakdownTotalSkus">—</strong></div></div>
+<div class="dashboard-stock-metric"><span class="dashboard-state-dot is-optimal" aria-hidden="true"></span><div><span>Stock óptimo</span><strong id="breakdownOptimo">—</strong></div></div>
+<div class="dashboard-stock-metric"><span class="dashboard-state-dot is-low" aria-hidden="true"></span><div><span>Stock bajo</span><strong id="breakdownBajo">—</strong></div></div>
+<div class="dashboard-stock-metric"><span class="dashboard-state-dot is-empty" aria-hidden="true"></span><div><span>Agotados</span><strong id="breakdownAgotado">—</strong></div></div>
+<div class="dashboard-stock-note"><span id="breakdownTextoResumen">Cargando estado del stock…</span><span class="dashboard-stock-progress" aria-hidden="true"><span id="breakdownProgressFill" style="width:0%"></span></span></div>
+</section>
+<section class="evohus-panel dt-panel dashboard-priority" aria-labelledby="priorityTitle">
+<div class="evohus-panel-header dt-panel-header"><div><h2 class="evohus-panel-title" id="priorityTitle">Productos que requieren atención</h2><p class="evohus-panel-sub" id="dashboardAlertSummary">Cargando alertas de stock…</p></div><a href="alertas-stock.html" class="dashboard-text-link">Ver todas las alertas <svg class="dt-icon" data-dt-icon="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"></svg></a></div>
+<div class="dashboard-table-scroll"><table class="custom-table dashboard-attention-table"><thead><tr><th>Producto</th><th>SKU</th><th class="numeric-cell">Stock actual</th><th class="numeric-cell">Mínimo</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tablaTopRotacion"><tr><td colspan="6" class="table-state">Cargando productos…</td></tr></tbody></table></div>
+</section>
+<nav class="dashboard-operations" aria-label="Accesos rápidos de inventario"><div class="dashboard-shortcuts">
+<a href="entradas.html" class="quick-op-link"><svg class="dt-icon" data-dt-icon="package-plus" viewBox="0 0 24 24" aria-hidden="true"></svg><span><strong>Registrar entrada</strong><small>Mercadería y facturas</small></span></a>
+<a href="salidas.html" class="quick-op-link"><svg class="dt-icon" data-dt-icon="shopping-cart" viewBox="0 0 24 24" aria-hidden="true"></svg><span><strong>Nueva venta POS</strong><small>Caja y comprobantes</small></span></a>
+<a href="requerimientos.html" class="quick-op-link"><svg class="dt-icon" data-dt-icon="clipboard-list" viewBox="0 0 24 24" aria-hidden="true"></svg><span><strong>Requerimientos</strong><small>Solicitudes y pedidos</small></span></a>
+<a href="kardex.html" class="quick-op-link"><svg class="dt-icon" data-dt-icon="notebook-tabs" viewBox="0 0 24 24" aria-hidden="true"></svg><span><strong>Consultar Kardex</strong><small>Movimientos y costos</small></span></a>
+</div></nav>
+<div class="dashboard-analysis">
+<section class="evohus-panel dt-panel" aria-labelledby="flowTitle"><div class="evohus-panel-header dt-panel-header"><div><h2 class="evohus-panel-title" id="flowTitle">Flujo del almacén</h2><div class="evohus-panel-sub" id="subtituloFlujo">Unidades ingresadas y despachadas</div></div><span id="badgeAuditFlujo">Periodo activo</span></div><div class="dashboard-chart"><canvas id="chartFlujoTemporal" role="img" aria-label="Unidades de entradas y salidas del periodo"></canvas></div></section>
+<section class="evohus-panel dt-panel" aria-labelledby="categoryTitle"><div class="evohus-panel-header dt-panel-header"><div><h2 class="evohus-panel-title" id="categoryTitle">Stock por categoría</h2><div class="evohus-panel-sub">Unidades actuales del catálogo</div></div></div><div class="dashboard-category-content"><div class="dashboard-chart dashboard-category-chart"><canvas id="chartDonutValor" role="img" aria-label="Distribución de unidades por categoría"></canvas></div><ul id="dashboardCategoryLegend" class="dashboard-category-legend" aria-label="Categorías y unidades en stock"></ul></div></section>
+</div>
+<section class="evohus-panel dt-panel dashboard-movements" aria-labelledby="movementsTitle"><div class="evohus-panel-header dt-panel-header"><div><h2 class="evohus-panel-title" id="movementsTitle">Movimientos recientes</h2><div class="evohus-panel-sub" id="subtituloTablaMovs">Registro de entradas y salidas del almacén</div></div><a href="kardex.html" class="dashboard-text-link">Ver Kardex <svg class="dt-icon" data-dt-icon="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"></svg></a></div>
+<div class="dashboard-table-scroll"><table class="custom-table dashboard-movements-table"><thead><tr><th>Producto</th><th>SKU</th><th>Movimiento</th><th>Motivo / Comprobante</th><th class="numeric-cell">Cantidad</th><th>Fecha y hora</th></tr></thead><tbody id="tablaMovimientosRecientes"><tr><td colspan="6" class="table-state">Cargando actividad reciente…</td></tr></tbody></table></div>
+</section>
+</main></div></div>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+let globalCategorias = [];
+let dashboardLoaded = false;
+let globalProductos = [];
+let globalMovimientos = [];
+let globalVentas = [];
+let chartFlujoInstancia = null;
+let chartDonutInstancia = null;
+
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+
+    if (usuario.nombre) {
+        const elSaludo = document.getElementById('saludoUsuario');
+        if (elSaludo) elSaludo.textContent = `¡Bienvenido, ${usuario.nombre}!`;
+    }
+
+    try {
+        const [resCats, resProds, resMovs, resVentas] = await Promise.all([
+            fetch('/api/productos/categorias'),
+            fetch('/api/productos'),
+            fetch('/api/inventario/movimientos'),
+            fetch('/api/ventas')
+        ]);
+
+        if (!resCats.ok || !resProds.ok || !resMovs.ok || !resVentas.ok) {
+            throw new Error('No se pudo obtener el resumen del inventario.');
+        }
+
+        globalCategorias = await resCats.json();
+        globalProductos = await resProds.json();
+        globalMovimientos = await resMovs.json();
+        globalVentas = await resVentas.json();
+
+        // Inicializar fechas por defecto (Últimos 7 días)
+        const hoy = new Date();
+        const hace7d = new Date();
+        hace7d.setDate(hoy.getDate() - 7);
+
+        const elHasta = document.getElementById('filtroFechaHasta');
+        const elDesde = document.getElementById('filtroFechaDesde');
+        if (elHasta) elHasta.value = hoy.toISOString().slice(0, 10);
+        if (elDesde) elDesde.value = hace7d.toISOString().slice(0, 10);
+
+        // 1. KPIs Globales de Catálogo
+        const totalSkus = globalProductos.length;
+        const totalUnidades = globalProductos.reduce((acc, p) => acc + Number(p.stock || 0), 0);
+        const valorTotalCosto = globalProductos.reduce((acc, p) => acc + (Number(p.costo || 0) * Number(p.stock || 0)), 0);
+
+        const elHeroSkus = document.getElementById('heroTotalSkus');
+        if (elHeroSkus) elHeroSkus.textContent = totalSkus.toLocaleString();
+
+        // 2. Breakdown de Stock (4-Grid)
+        const optimos = globalProductos.filter(p => Number(p.stock) > Number(p.stock_minimo) && Number(p.stock) > 0).length;
+        const bajos = globalProductos.filter(p => Number(p.stock) <= Number(p.stock_minimo) && Number(p.stock) > 0).length;
+        const agotados = globalProductos.filter(p => Number(p.stock) <= 0).length;
+
+        const elBTotal = document.getElementById('breakdownTotalSkus');
+        const elBOptimo = document.getElementById('breakdownOptimo');
+        const elBBajo = document.getElementById('breakdownBajo');
+        const elBAgotado = document.getElementById('breakdownAgotado');
+
+        if (elBTotal) elBTotal.textContent = totalSkus;
+        if (elBOptimo) elBOptimo.textContent = optimos;
+        if (elBBajo) elBBajo.textContent = bajos;
+        if (elBAgotado) elBAgotado.textContent = agotados;
+
+        const pctOptimo = totalSkus > 0 ? ((optimos / totalSkus) * 100).toFixed(1) : 0;
+        const elFill = document.getElementById('breakdownProgressFill');
+        if (elFill) elFill.style.width = `${pctOptimo}%`;
+
+        const elResumen = document.getElementById('breakdownTextoResumen');
+        if (elResumen) elResumen.textContent = `${pctOptimo}% de artículos con stock óptimo, ${bajos} en alerta de stock bajo y ${agotados} agotados.`;
+
+        // 3. Renderizar Gráfico Donut de Familias
+        try { renderGraficoDonutFamilias(globalCategorias, totalUnidades); } catch (chartError) { document.getElementById('chartDonutValor').parentElement.textContent = 'Gráfico no disponible. Consulta las existencias en las tablas.'; }
+
+        // 4. Renderizar Tabla de Artículos con Mayor Rotación
+        renderTablaTopRotacion(globalProductos);
+
+        // 6. Aplicar filtro inicial (7 días)
+        dashboardLoaded = true;
+        filtrarPeriodo('7d');
+        document.getElementById('dashboardAlertSummary').textContent = bajos + agotados > 0
+            ? `${bajos + agotados} ${bajos + agotados === 1 ? 'producto requiere' : 'productos requieren'} reposición.${bajos + agotados > 5 ? ' Mostrando los 5 con menor stock.' : ''}`
+            : 'No hay productos pendientes de reposición.';
+        document.getElementById('dashboardStatus').textContent = 'Resumen actualizado con el catálogo y los registros disponibles.';
+
+    } catch (err) {
+        console.error('Error al inicializar dashboard:', err);
+        const status = document.getElementById('dashboardStatus');
+        status.classList.add('is-error');
+        status.setAttribute('role','alert');
+        status.innerHTML = 'No se pudo cargar el resumen. <button type="button" class="btn btn-outline" onclick="location.reload()">Reintentar</button>';
+        document.getElementById('dashboardAlertSummary').textContent = 'Alertas no disponibles. Reintenta la consulta.';
+        document.getElementById('breakdownTextoResumen').textContent = 'Estado del stock no disponible.';
+        document.getElementById('tablaTopRotacion').innerHTML = '<tr><td colspan="6" class="table-state">No se pudieron cargar los productos.</td></tr>';
+        document.getElementById('tablaMovimientosRecientes').innerHTML = '<tr><td colspan="6" class="table-state">No se pudieron cargar los movimientos.</td></tr>';
+    }
+});
+
+function renderGraficoDonutFamilias(categorias, totalUnidades) {
+    const elCanvas = document.getElementById('chartDonutValor');
+    if (!elCanvas) return;
+    const catLabels = categorias.map(c => c.nombre);
+    const catStocks = categorias.map(c => Number(c.stock_total || 0));
+    const palette = ['#17283B', '#5E778D', '#367D9E', '#788697', '#6E6492', '#ABB6C1', '#274D68', '#929DB8', '#496680', '#7C8497'];
+    const legend = document.getElementById('dashboardCategoryLegend');
+    if (legend) legend.innerHTML = categorias.map((c, index) => `<li><span class="legend-swatch" style="background:${palette[index % palette.length]}" aria-hidden="true"></span><span>${dashboardEscape(c.nombre)}</span><strong aria-label="${catStocks[index].toLocaleString('es-PE')} unidades">${catStocks[index].toLocaleString('es-PE')}</strong></li>`).join('');
+    if (totalUnidades <= 0) { elCanvas.parentElement.textContent = 'No hay unidades en stock para representar.'; return; }
+    if (typeof Chart === 'undefined') { elCanvas.parentElement.textContent = 'Gráfico no disponible. Consulta las unidades en la leyenda.'; return; }
+    const ctxDonut = elCanvas.getContext('2d');
+
+    if (chartDonutInstancia) chartDonutInstancia.destroy();
+
+    chartDonutInstancia = new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+            labels: catLabels,
+            datasets: [{
+                data: catStocks,
+                backgroundColor: palette,
+                borderWidth: 2,
+                borderColor: '#FFFFFF',
+                hoverOffset: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    titleFont: { family: 'Source Sans 3', size: 14 },
+                    bodyFont: { family: 'Source Sans 3', size: 14 },
+                    callbacks: {
+                        label: function(ctx) {
+                            const val = ctx.parsed;
+                            const pct = totalUnidades > 0 ? ((val / totalUnidades) * 100).toFixed(1) : 0;
+                            return ` ${val.toLocaleString()} und. (${pct}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function dashboardEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function renderTablaTopRotacion(productos) {
+    const tbody=document.getElementById('tablaTopRotacion');
+    if(!tbody)return;
+    const pendientes=productos.filter(p => Number(p.stock)<=0 || Number(p.stock)<=Number(p.stock_minimo))
+        .sort((a,b)=>Number(a.stock)-Number(b.stock)).slice(0,5);
+    if(!pendientes.length) {
+        tbody.innerHTML='<tr><td colspan="6" class="table-state">No hay productos agotados ni con stock bajo.</td></tr>';
+        return;
+    }
+    tbody.innerHTML=pendientes.map(p=>{
+        const agotado=Number(p.stock)<=0;
+        return `<tr>
+            <td><a href="inventario.html" class="dashboard-product-link">${dashboardEscape(p.nombre)}</a></td>
+            <td><span class="sku-tag">${dashboardEscape(p.codigo)}</span></td>
+            <td class="numeric-cell">${Number(p.stock).toLocaleString('es-PE')} <span class="unit-label">und.</span></td>
+            <td class="numeric-cell">${Number(p.stock_minimo).toLocaleString('es-PE')} <span class="unit-label">und.</span></td>
+            <td><span class="stock-status ${agotado ? 'is-empty' : 'is-low'}">${agotado ? 'Agotado' : 'Stock bajo'}</span></td>
+            <td><a href="entradas.html?accion=nuevo&amp;prod=${encodeURIComponent(p.id)}" class="dashboard-row-action" aria-label="Registrar ingreso de ${dashboardEscape(p.nombre)}"><svg class="dt-icon" data-dt-icon="plus" viewBox="0 0 24 24" aria-hidden="true"></svg>Registrar ingreso</a></td>
+        </tr>`;
+    }).join('');
+}
+
+function filtrarPeriodo(periodo, btnElement = null) {
+    if (!dashboardLoaded) return;
+    document.querySelectorAll('.btn-filter-pill').forEach(b => b.classList.remove('active'));
+    if (btnElement) {
+        btnElement.classList.add('active');
+    } else {
+        const btn = document.querySelector(`.btn-filter-pill[data-period="${periodo}"]`);
+        if (btn) btn.classList.add('active');
+    }
+
+    document.querySelectorAll('.btn-filter-pill').forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
+    const ahora = new Date();
+    let fechaInicio = null;
+    let labelTexto = '';
+
+    if (periodo === 'hoy') {
+        fechaInicio = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 0, 0, 0);
+        labelTexto = `Periodo: Hoy (${ahora.toLocaleDateString('es-PE', { day: '2-digit', month: 'short' })})`;
+    } else if (periodo === '7d') {
+        fechaInicio = new Date();
+        fechaInicio.setDate(ahora.getDate() - 7);
+        labelTexto = 'Periodo: Últimos 7 días';
+    } else if (periodo === '30d') {
+        fechaInicio = new Date();
+        fechaInicio.setDate(ahora.getDate() - 30);
+        labelTexto = 'Periodo: Últimos 30 días';
+    } else if (periodo === 'todo') {
+        fechaInicio = new Date(2000, 0, 1);
+        labelTexto = 'Periodo: Registros disponibles';
+    }
+
+    const elLabel = document.getElementById('labelPeriodoActual');
+    if (elLabel) elLabel.textContent = labelTexto;
+
+    aplicarFiltrosYActualizar(fechaInicio, new Date());
+}
+
+function aplicarFiltrosYActualizar(fechaDesde, fechaHasta) {
+    const movsFiltrados = globalMovimientos.filter(m => {
+        const f = new Date(m.fecha);
+        return f >= fechaDesde && f <= fechaHasta;
+    });
+
+    const ventasFiltradas = globalVentas.filter(v => {
+        const f = new Date(v.fecha);
+        return f >= fechaDesde && f <= fechaHasta;
+    });
+
+    // 1. KPIs del Periodo
+    const entradasPeriodo = movsFiltrados.filter(m => m.tipo === 'Entrada');
+    const montoCompras = entradasPeriodo.reduce((acc, e) => acc + Number(e.monto || 0), 0);
+    const montoDespachos = ventasFiltradas.reduce((acc, v) => acc + Number(v.total || 0), 0);
+
+    const elKpiCompras = document.getElementById('kpiTotalCompras');
+    const elKpiComprasBadge = document.getElementById('kpiTotalComprasBadge');
+    const elKpiDespachos = document.getElementById('kpiTotalDespachos');
+    const elKpiDespachosBadge = document.getElementById('kpiTotalDespachosBadge');
+
+    if (elKpiCompras) elKpiCompras.textContent = money(montoCompras);
+    if (elKpiComprasBadge) elKpiComprasBadge.textContent = `${entradasPeriodo.length} ${entradasPeriodo.length === 1 ? 'entrada' : 'entradas'}`;
+    if (elKpiDespachos) elKpiDespachos.textContent = money(montoDespachos);
+    if (elKpiDespachosBadge) elKpiDespachosBadge.textContent = `${ventasFiltradas.length} ${ventasFiltradas.length === 1 ? 'nota' : 'notas'}`;
+
+    // 2. Gráfico Flujo Dinámico
+    renderGraficoFlujoDinamico(movsFiltrados);
+
+    // 3. Tabla de Movimientos
+    renderTablaMovimientosDinamica(movsFiltrados);
+}
+
+function renderGraficoFlujoDinamico(movimientos) {
+    const elCanvas = document.getElementById('chartFlujoTemporal');
+    if (!elCanvas) return;
+    if (typeof Chart === 'undefined') { elCanvas.parentElement.textContent = 'Gráfico no disponible. Consulta los datos en las tablas.'; return; }
+    const ctxFlujo = elCanvas.getContext('2d');
+    const ultimos12 = [...movimientos].slice(0, 12).reverse();
+    document.getElementById('subtituloFlujo').textContent = ultimos12.length
+        ? `Unidades de los últimos ${ultimos12.length} movimientos disponibles del periodo`
+        : 'No se registraron movimientos en el periodo seleccionado.';
+
+    const flujoLabels = ultimos12.length > 0
+        ? ultimos12.map(m => new Date(m.fecha).toLocaleDateString('es-PE', { day: '2-digit', month: 'short' }))
+        : [];
+
+    const datosEntradas = ultimos12.length > 0
+        ? ultimos12.map(m => m.tipo === 'Entrada' ? Number(m.cantidad) : 0)
+        : [];
+
+    const datosSalidas = ultimos12.length > 0
+        ? ultimos12.map(m => m.tipo === 'Salida' ? Number(m.cantidad) : 0)
+        : [];
+
+    if (chartFlujoInstancia) chartFlujoInstancia.destroy();
+
+    chartFlujoInstancia = new Chart(ctxFlujo, {
+        type: 'line',
+        data: {
+            labels: flujoLabels,
+            datasets: [
+                {
+                    label: 'Ingresos (+)',
+                    data: datosEntradas,
+                    borderColor: '#17283B',
+                    backgroundColor: '#17283B',
+                    fill: false,
+                    tension: 0.15,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#17283B',
+                    borderWidth: 2.2
+                },
+                {
+                    label: 'Despachos (-)',
+                    data: datosSalidas,
+                    borderColor: '#5E778D',
+                    backgroundColor: '#5E778D',
+                    fill: false,
+                    tension: 0.15,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#5E778D',
+                    borderWidth: 2.2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                        boxWidth: 12,
+                        boxHeight: 12,
+                        usePointStyle: true,
+                        padding: 16,
+                        font: { family: 'Source Sans 3', size: 14, weight: '600' },
+                        color: '#526174'
+                    }
+                },
+                tooltip: {
+                    titleFont: { family: 'Source Sans 3', size: 14 },
+                    bodyFont: { family: 'Source Sans 3', size: 14 }
+                }
+            },
+            scales: {
+                x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { family: 'Source Sans 3', size: 13 }, color: '#526174' } },
+                y: { beginAtZero: true, title: { display: true, text: 'Unidades', font: { family: 'Source Sans 3', size: 13 }, color: '#526174' }, grid: { color: '#E8EDF1' }, ticks: { font: { family: 'Source Sans 3', size: 13 }, color: '#526174' } }
+            }
+        }
+    });
+}
+
+function renderTablaMovimientosDinamica(movimientos) {
+    const tbody = document.getElementById('tablaMovimientosRecientes');
+    if (!tbody) return;
+    const ultimos10 = movimientos.slice(0, 10);
+
+    if (ultimos10.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="table-state">No se registraron movimientos en el periodo seleccionado.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = ultimos10.map(m => {
+        const esEntrada = m.tipo === 'Entrada';
+        const fecha = new Date(m.fecha).toLocaleString('es-PE', {
+            day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+        });
+        const fotoUrl = obtenerFotoProducto(m.producto_codigo, '', m.producto_nombre);
+
+        return `
+            <tr>
+                <td>
+                    <div class="dashboard-movement-product">
+                        <div class="product-thumb-table">
+                            <img src="${dashboardEscape(fotoUrl)}" alt="" onerror="this.onerror=null; this.src='img/Logo_detalles_import.png';">
+                        </div>
+                        <strong>${dashboardEscape(m.producto_nombre)}</strong>
+                    </div>
+                </td>
+                <td><span class="sku-tag">${dashboardEscape(m.producto_codigo)}</span></td>
+                <td><span class="dashboard-movement-kind"><svg class="dt-icon" data-dt-icon="${esEntrada ? 'package-plus' : 'arrow-up-right'}" viewBox="0 0 24 24" aria-hidden="true"></svg>${esEntrada ? 'Entrada' : 'Salida'}</span></td>
+                <td class="dashboard-movement-reason">${dashboardEscape(m.motivo || 'Operación de inventario')}</td>
+                <td class="numeric-cell"><strong>${esEntrada ? '+' : '-'}${Number(m.cantidad).toLocaleString('es-PE')} <span class="unit-label">und.</span></strong></td>
+                <td class="dashboard-movement-date">${fecha}</td>
+            </tr>
+        `;
+    }).join('');
+}
+</script>
+</body>
+</html>
+

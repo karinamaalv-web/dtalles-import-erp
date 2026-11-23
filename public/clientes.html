@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio de Clientes · D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+            <style>
+        .badge-tipo {
+            display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px;
+            border-radius: 9999px; font-size: 13px; font-weight: 700; text-transform: uppercase;
+        }
+        .badge-tipo.minorista { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+        .badge-tipo.mayorista { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+        .badge-tipo.corporativo { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+        
+        .status-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+        .status-dot.active { background: #10B981; box-shadow: 0 0 4px rgba(16,185,129,0.4); }
+        .status-dot.inactive { background: #EF4444; box-shadow: 0 0 4px rgba(239,68,68,0.4); }
+        
+        .btn-action-sm {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-action-sm:hover {
+            background: #F8FAFC;
+            color: #0F172A;
+            border-color: #94A3B8;
+        }
+        
+        @keyframes modalPopIn {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-pop {
+            animation: modalPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">CRM · Gestión de Cartera</div>
+                    <h1 class="inv-header-title">Directorio de Clientes</h1>
+                    <div class="inv-header-desc">Administra tus clientes, clasifícalos y revisa su historial de compras para fidelizarlos.</div>
+                </div>
+                <div class="inv-header-actions">
+                    <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12.5px; height:38px; padding:0 14px;" onclick="cargarClientes()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="refresh-cw" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
+                        <span>Actualizar</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" style="background:#2563EB; color:#FFFFFF; border:none; font-weight:700; border-radius:10px; height:38px; padding:0 16px; display:inline-flex; align-items:center; gap:8px;" onclick="abrirModalCliente()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                        <span>Nuevo Cliente</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI STAT CARDS -->
+            <div class="inv-kpi-grid">
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#F1F5F9; color:#475569;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="users-round" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 21a8 8 0 0 0-16 0" /><circle cx="10" cy="8" r="5" /><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Total Clientes</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#F8FAFC; color:#64748B; padding:3px 8px; border-radius:6px;">Registrados</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotal">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>En base de datos</span>
+                    </div>
+                </div>
+
+                <div class="inv-kpi-card" onclick="document.getElementById('selTipo').value='MAYORISTA';cargarClientes();" style="cursor:pointer;">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#EFF6FF; color:#2563EB;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Mayoristas</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#EFF6FF; color:#1D4ED8; padding:3px 8px; border-radius:6px;">Por volumen</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiMayoristas" style="color:#2563EB;">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Precios preferenciales</span>
+                    </div>
+                </div>
+
+                <div class="inv-kpi-card" onclick="document.getElementById('selTipo').value='CORPORATIVO';cargarClientes();" style="cursor:pointer;">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon" style="background:#FFFBEB; color:#D97706;">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="building-2" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Corporativos / VIP</span>
+                        </div>
+                        <span style="font-size:11px; font-weight:700; background:#FEF3C7; color:#B45309; padding:3px 8px; border-radius:6px;">Empresas</span>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiCorporativos" style="color:#D97706;">0</div>
+                    <div class="inv-kpi-trend positive">
+                        <span>Clientes B2B</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTER & SEARCH BAR -->
+            <div class="inv-filter-card">
+                <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                    <div class="inv-search-input-wrap">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                        <input type="text" id="txtBuscar" placeholder="Buscar por DNI, RUC, nombre o correo...">
+                    </div>
+
+                    <select id="selTipo" class="inv-select-modern">
+                        <option value="TODOS">Todos los tipos</option>
+                        <option value="MINORISTA">Minoristas</option>
+                        <option value="MAYORISTA">Mayoristas</option>
+                        <option value="CORPORATIVO">Corporativos</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- TABLE -->
+            <div class="ui-table-scroll" style="background:#FFFFFF; border-radius:12px; border:1px solid #E2E8F0; overflow:hidden;">
+                <table class="inv-custom-table" id="tablaClientes">
+                    <thead>
+                        <tr>
+                            <th>CLIENTE / RAZÓN SOCIAL</th>
+                            <th>DOCUMENTO</th>
+                            <th>CONTACTO</th>
+                            <th>TIPO</th>
+                            <th style="text-align:center;">ESTADO</th>
+                            <th style="text-align:center;">ACCIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="6" style="text-align:center; padding:40px; color:#64748B;">Cargando clientes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Modal Cliente -->
+<div class="modal-backdrop" id="modalCliente" style="display:none;">
+    <div class="modal-dialog" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Nuevo Cliente</h3>
+            <button type="button" class="modal-close-btn" onclick="cerrarModalCliente()">&times;</button>
+        </div>
+        <form id="formCliente" onsubmit="guardarCliente(event)">
+            <input type="hidden" id="cliId">
+            <div class="modal-body">
+                <div class="ui-field-grid" style="grid-template-columns: 1fr 2fr;">
+                    <div class="form-group">
+                        <label>Tipo Doc.</label>
+                        <select id="cliTipoDoc" class="form-control">
+                            <option value="DNI">DNI</option>
+                            <option value="RUC">RUC</option>
+                            <option value="CE">CE</option>
+                            <option value="PASAPORTE">PASAPORTE</option>
+                            <option value="SIN_DOC">Sin Doc</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>N° Documento</label>
+                        <input type="text" id="cliNumDoc" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nombres o Razón Social *</label>
+                    <input type="text" id="cliNombre" class="form-control" required>
+                </div>
+                <div class="ui-field-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="form-group">
+                        <label>Teléfono / Celular</label>
+                        <input type="text" id="cliTelefono" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="cliCorreo" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" id="cliDireccion" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Clasificación de Cliente</label>
+                    <select id="cliTipoCliente" class="form-control">
+                        <option value="MINORISTA">Minorista (Público General)</option>
+                        <option value="MAYORISTA">Mayorista (Precios Especiales)</option>
+                        <option value="CORPORATIVO">Corporativo / Institucional</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer" style="padding:16px 20px; border-top:1px solid #E2E8F0; background:#F8FAFC; display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalCliente()">Cancelar</button>
+                <button type="submit" class="btn btn-primary" style="background:#2563EB; color:white; border:none;">Guardar Cliente</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Historial -->
+<div class="modal-backdrop" id="modalHistorial" style="display:none;">
+    <div class="modal-dialog" style="max-width: 700px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Historial de Compras</h3>
+            <button type="button" class="modal-close-btn" onclick="cerrarModalHistorial()">&times;</button>
+        </div>
+        <div class="modal-body" style="background:#FAFAFA; padding:20px;">
+            <p id="histClienteNombre" style="font-weight:700; margin-bottom:12px; color:#0F172A; font-size:14px;"></p>
+            
+            <div class="ui-table-scroll" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px;">
+                <table class="table-compact" style="width:100%; border-collapse:collapse; text-align:left;">
+                    <thead>
+                        <tr style="background:#F1F5F9; border-bottom:1px solid #E2E8F0; font-size:12px;">
+                            <th style="padding:10px 12px; color:#475569;">FECHA</th>
+                            <th style="padding:10px 12px; color:#475569;">COMPROBANTE</th>
+                            <th style="padding:10px 12px; color:#475569; text-align:right;">TOTAL</th>
+                            <th style="padding:10px 12px; color:#475569; text-align:center;">ESTADO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaHistorial" style="font-size:13px;">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirmación Cambio de Estado -->
+<div id="modalConfirmarEstado" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div class="modal-pop" style="background:#FFFFFF; width:100%; max-width:440px; border-radius:18px; box-shadow:0 25px 50px -12px rgba(15,23,42,0.25); border:1px solid #E2E8F0; overflow:hidden;">
+        <div style="padding:28px 24px 20px 24px; text-align:center;">
+            <!-- Icono circular -->
+            <div id="confirmIconBox" style="width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto; transition:all 0.2s;">
+            </div>
+            
+            <h3 id="confirmTitulo" style="margin:0 0 8px 0; font-size:18px; font-weight:800; color:#0F172A;">¿Cambiar estado del cliente?</h3>
+            <p id="confirmMensaje" style="margin:0 0 16px 0; font-size:13.5px; color:#64748B; line-height:1.45;">¿Estás seguro de continuar con esta acción?</p>
+            
+            <!-- Resumen del cliente -->
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px 14px; text-align:left; margin-bottom:20px;">
+                <div style="font-size:11px; font-weight:700; color:#94A3B8; text-transform:uppercase; letter-spacing:0.5px;">Cliente seleccionado</div>
+                <div id="confirmClienteNombre" style="font-size:14.5px; font-weight:700; color:#0F172A; margin-top:2px;">-</div>
+                <div id="confirmClienteDoc" style="font-size:12.5px; color:#475569; font-family:var(--font-mono); margin-top:2px;">-</div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div style="display:flex; gap:12px; justify-content:center;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalConfirmarEstado()" style="flex:1; height:42px; border-radius:10px; font-weight:700; font-size:13.5px; justify-content:center;">
+                    Cancelar
+                </button>
+                <button type="button" id="btnConfirmarAccion" class="btn btn-primary" onclick="procesarCambioEstado()" style="flex:1; height:42px; border-radius:10px; font-weight:700; font-size:13.5px; justify-content:center; border:none; color:#FFFFFF; display:inline-flex; align-items:center; gap:6px;">
+                    <span>Confirmar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script>
+    let timerBusqueda = null;
+    let _clientesCache = [];
+    let clienteEstadoPendiente = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const user = await protegerPagina();
+        if (!user) return;
+        cargarClientes();
+
+        document.getElementById('txtBuscar').addEventListener('input', () => {
+            clearTimeout(timerBusqueda);
+            timerBusqueda = setTimeout(cargarClientes, 400);
+        });
+        document.getElementById('selTipo').addEventListener('change', cargarClientes);
+    });
+
+    async function cargarClientes() {
+        const q = document.getElementById('txtBuscar').value;
+        const tipo = document.getElementById('selTipo').value;
+        const tbody = document.querySelector('#tablaClientes tbody');
+        
+        try {
+            const res = await fetch(`/api/clientes?q=${encodeURIComponent(q)}&tipo=${tipo}`);
+            if (!res.ok) throw new Error('Error al cargar');
+            const data = await res.json();
+            _clientesCache = data;
+            
+            let html = '';
+            let mayoristas = 0, corporativos = 0;
+
+            if (data.length === 0) {
+                html = '<tr><td colspan="6" style="text-align:center; padding:40px; color:#64748B;">No se encontraron clientes.</td></tr>';
+            } else {
+                data.forEach(c => {
+                    if(c.tipo_cliente === 'MAYORISTA') mayoristas++;
+                    if(c.tipo_cliente === 'CORPORATIVO') corporativos++;
+
+                    const bClass = c.tipo_cliente.toLowerCase();
+                    const stateIcon = c.estado ? '<span class="status-dot active"></span> Activo' : '<span class="status-dot inactive"></span> Inactivo';
+
+                    html += `<tr>
+                        <td>
+                            <div style="font-weight:700; color:#0F172A; font-size:15px;">${c.nombres_razon_social}</div>
+                        </td>
+                        <td><span style="color:#64748B; font-size:13.5px;">${c.tipo_documento}:</span> <strong style="font-family:var(--font-mono); font-size:14px; color:#0F172A;">${c.numero_documento || '-'}</strong></td>
+                        <td>
+                            ${c.telefono ? `<div style="font-size:13.5px;"><span style="color:#94A3B8; font-weight:600;">Tel:</span> <strong style="color:#0F172A; font-family:var(--font-mono);">${c.telefono}</strong></div>` : ''}
+                            ${c.correo ? `<div style="font-size:13px; color:#475569;"><span style="color:#94A3B8; font-weight:600;">@:</span> ${c.correo}</div>` : ''}
+                            ${!c.telefono && !c.correo ? '<span style="color:#94A3B8; font-size:12.5px; font-style:italic;">Sin registrar</span>' : ''}
+                        </td>
+                        <td><span class="badge-tipo ${bClass}">${c.tipo_cliente}</span></td>
+                        <td style="text-align:center; font-size:14px; font-weight:600;">${stateIcon}</td>
+                        <td style="text-align:center;">
+                            <button class="btn-action-sm" onclick="verHistorial(${c.id}, '${c.nombres_razon_social.replace(/'/g,"\\'")}')" title="Ver Historial de Compras">🛒 Compras</button>
+                            <button class="btn-action-sm" onclick="editarCliente(${c.id})" title="Editar">✏️</button>
+                            <button class="btn-action-sm" style="color:${c.estado ? '#DC2626':'#059669'};" onclick="toggleEstado(${c.id})" title="${c.estado ? 'Desactivar' : 'Activar'}">${c.estado ? '🚫' : '✅'}</button>
+                        </td>
+                    </tr>`;
+                });
+            }
+            tbody.innerHTML = html;
+            
+            document.getElementById('kpiTotal').innerText = data.length;
+            document.getElementById('kpiMayoristas').innerText = mayoristas;
+            document.getElementById('kpiCorporativos').innerText = corporativos;
+            
+            if(window.DTIcons) window.DTIcons.refresh();
+        } catch (e) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:40px; color:#EF4444;">Error de conexión</td></tr>';
+            mostrarToast('Error al cargar directorio', 'error');
+        }
+    }
+
+    function abrirModalCliente() {
+        document.getElementById('formCliente').reset();
+        document.getElementById('cliId').value = '';
+        document.getElementById('modalTitle').innerText = 'Nuevo Cliente';
+        document.getElementById('modalCliente').style.display = 'flex';
+    }
+
+    function cerrarModalCliente() {
+        document.getElementById('modalCliente').style.display = 'none';
+    }
+
+    async function guardarCliente(e) {
+        e.preventDefault();
+        const id = document.getElementById('cliId').value;
+        const data = {
+            tipo_documento: document.getElementById('cliTipoDoc').value,
+            numero_documento: document.getElementById('cliNumDoc').value,
+            nombres_razon_social: document.getElementById('cliNombre').value,
+            telefono: document.getElementById('cliTelefono').value,
+            correo: document.getElementById('cliCorreo').value,
+            direccion: document.getElementById('cliDireccion').value,
+            tipo_cliente: document.getElementById('cliTipoCliente').value
+        };
+
+        try {
+            const url = id ? `/api/clientes/${id}` : '/api/clientes';
+            const method = id ? 'PUT' : 'POST';
+            const res = await fetch(url, {
+                method, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+            });
+            const json = await res.json();
+            if(!res.ok) throw new Error(json.error || 'Error al guardar');
+            
+            mostrarToast(json.mensaje, 'success');
+            cerrarModalCliente();
+            cargarClientes();
+        } catch(err) {
+            mostrarToast(err.message, 'error');
+        }
+    }
+
+    async function editarCliente(id) {
+        try {
+            const res = await fetch(`/api/clientes/${id}`);
+            if(!res.ok) throw new Error('No se pudo cargar el cliente');
+            const c = await res.json();
+            
+            document.getElementById('cliId').value = c.id;
+            document.getElementById('cliTipoDoc').value = c.tipo_documento || 'DNI';
+            document.getElementById('cliNumDoc').value = c.numero_documento || '';
+            document.getElementById('cliNombre').value = c.nombres_razon_social || '';
+            document.getElementById('cliTelefono').value = c.telefono || '';
+            document.getElementById('cliCorreo').value = c.correo || '';
+            document.getElementById('cliDireccion').value = c.direccion || '';
+            document.getElementById('cliTipoCliente').value = c.tipo_cliente || 'MINORISTA';
+            
+            document.getElementById('modalTitle').innerText = 'Editar Cliente';
+            document.getElementById('modalCliente').style.display = 'flex';
+        } catch(e) {
+            mostrarToast(e.message, 'error');
+        }
+    }
+
+    function toggleEstado(id) {
+        confirmarToggleEstado(id);
+    }
+
+    function confirmarToggleEstado(id) {
+        const c = _clientesCache.find(x => x.id === id);
+        if (!c) return;
+        clienteEstadoPendiente = c;
+
+        const modal = document.getElementById('modalConfirmarEstado');
+        const esActivo = c.estado === 1;
+        
+        document.getElementById('confirmClienteNombre').textContent = c.nombres_razon_social;
+        document.getElementById('confirmClienteDoc').textContent = `${c.tipo_documento}: ${c.numero_documento || '-'}`;
+        
+        const iconContainer = document.getElementById('confirmIconBox');
+        const titulo = document.getElementById('confirmTitulo');
+        const mensaje = document.getElementById('confirmMensaje');
+        const btnConfirm = document.getElementById('btnConfirmarAccion');
+
+        if (esActivo) {
+            // Va a desactivar
+            iconContainer.style.background = '#FEE2E2';
+            iconContainer.style.color = '#DC2626';
+            iconContainer.innerHTML = `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>`;
+            titulo.textContent = '¿Desactivar este cliente?';
+            mensaje.textContent = 'El cliente pasará a estar inactivo en la cartera y no se seleccionará para nuevas ventas activas.';
+            btnConfirm.style.background = '#DC2626';
+            btnConfirm.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg><span>Sí, Desactivar</span>`;
+        } else {
+            // Va a activar
+            iconContainer.style.background = '#DCFCE7';
+            iconContainer.style.color = '#15803D';
+            iconContainer.innerHTML = `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+            titulo.textContent = '¿Activar este cliente?';
+            mensaje.textContent = 'El cliente volverá a figurar activo y habilitado para compras en el catálogo de clientes.';
+            btnConfirm.style.background = '#15803D';
+            btnConfirm.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Sí, Activar</span>`;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function cerrarModalConfirmarEstado() {
+        clienteEstadoPendiente = null;
+        document.getElementById('modalConfirmarEstado').style.display = 'none';
+    }
+
+    async function procesarCambioEstado() {
+        if (!clienteEstadoPendiente) return;
+        const id = clienteEstadoPendiente.id;
+        const btn = document.getElementById('btnConfirmarAccion');
+        btn.disabled = true;
+        const textoOriginal = btn.innerHTML;
+        btn.innerHTML = '<span>Actualizando...</span>';
+
+        try {
+            const res = await fetch(`/api/clientes/${id}/estado`, { method: 'PATCH' });
+            if (!res.ok) throw new Error('Error al cambiar estado');
+            const json = await res.json();
+            mostrarToast(json.mensaje || 'Estado actualizado con éxito', 'success');
+            cerrarModalConfirmarEstado();
+            cargarClientes();
+        } catch (e) {
+            mostrarToast(e.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = textoOriginal;
+        }
+    }
+
+    async function verHistorial(id, nombre) {
+        document.getElementById('histClienteNombre').innerText = `Cliente: ${nombre}`;
+        const tbody = document.getElementById('tablaHistorial');
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Buscando compras...</td></tr>';
+        document.getElementById('modalHistorial').style.display = 'flex';
+
+        try {
+            const res = await fetch(`/api/clientes/${id}/compras`);
+            if(!res.ok) throw new Error();
+            const data = await res.json();
+            
+            if(data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#64748B;">No hay historial de compras para este cliente.</td></tr>';
+            } else {
+                tbody.innerHTML = data.map(v => `
+                    <tr style="border-bottom:1px solid #E2E8F0;">
+                        <td style="padding:10px 12px; color:#0F172A;">${new Date(v.fecha_salida).toLocaleDateString('es-PE')}</td>
+                        <td style="padding:10px 12px; color:#64748B; font-family:var(--font-mono);">${v.codigo_salida}</td>
+                        <td style="padding:10px 12px; text-align:right; font-weight:700; color:#0F172A;">S/ ${Number(v.total_neto).toFixed(2)}</td>
+                        <td style="padding:10px 12px; text-align:center;">
+                            <span style="font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; background:${v.estado==='COMPLETADO'?'#DCFCE7':'#F1F5F9'}; color:${v.estado==='COMPLETADO'?'#15803D':'#475569'};">${v.estado}</span>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        } catch(e) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#EF4444;">Error al cargar el historial.</td></tr>';
+        }
+    }
+
+    function cerrarModalHistorial() {
+        document.getElementById('modalHistorial').style.display = 'none';
+    }
+</script>
+</body>
+</html>

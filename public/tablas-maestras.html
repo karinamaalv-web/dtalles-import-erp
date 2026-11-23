@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diccionario de Datos & Tablas Maestras (28 Tablas) &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <style>
+        .tables-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .tables-layout { grid-template-columns: 1fr; }
+        }
+        .module-group-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+        .module-group-header {
+            padding: 10px 14px;
+            background: #F8FAFC;
+            border-bottom: 1px solid var(--border-card);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1E293B;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .table-item-btn {
+            width: 100%;
+            text-align: left;
+            padding: 8px 14px;
+            background: none;
+            border: none;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 12px;
+            font-family: var(--font-mono);
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .table-item-btn:hover {
+            background: #F8FAFC;
+            color: var(--brand-primary);
+        }
+        .table-item-btn.active {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+        .row-count-badge {
+            font-size: 10.5px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: #F1F5F9;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-weight: 600;
+        }
+        .table-item-btn.active .row-count-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+        }
+        .scord-box-header {
+            background: #1E293B;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- CABECERA PRINCIPAL -->
+            <div class="panel-card" style="margin-bottom:18px; padding:18px 24px;">
+                <div class="panel-card-header" style="margin-bottom:0; flex-wrap:wrap; gap:14px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">
+                            CONFIGURACIÓN SISTEMA &bull; BASE DE DATOS EMPRESARIAL
+                        </div>
+                        <h1 style="font-family:var(--font-serif); font-size:22px; font-weight:700; color:var(--text-heading); margin:0;">
+                            Diccionario de Datos &amp; Explorador de Tablas Maestras
+                        </h1>
+                        <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">
+                            D'Talles Import S.A.C. &bull; RUC 20602278043 &bull; Visualización y gestión en tiempo real de las <strong id="txtTotalTablasSub">tablas disponibles</strong> en MySQL (phpMyAdmin)
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <span class="status-indicator ok" style="font-size:12px; padding:6px 14px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:var(--radius-sm);">
+                            <strong id="txtBadgeTablasCount">Consultando tablas</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAYOUT EN 2 COLUMNAS: ÁRBOL DE TABLAS + VISUALIZADOR DE DATOS -->
+            <div class="tables-layout">
+                <!-- COLUMNA 1: LISTADO DE TABLAS POR MÓDULO -->
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px;" id="txtHeaderModulos">
+                        Módulos Oficiales &bull; Base de Datos
+                    </div>
+                    <div id="contenedorModulosTablas">
+                        <div style="padding:20px; text-align:center; color:var(--text-muted);">Cargando catálogo de tablas...</div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 2: VISUALIZADOR DE ESTRUCTURA Y REGISTROS EN VIVO -->
+                <div>
+                    <!-- CAJA 1: DICCIONARIO DE COLUMNAS (SCHEMA) -->
+                    <div class="panel-card" style="padding:0; margin-bottom:20px; overflow:hidden;">
+                        <div class="scord-box-header">
+                            <span id="txtTituloEsquema">Estructura &amp; Tipos de Datos (SCHEMA)</span>
+                            <span style="font-size:11px; font-family:var(--font-mono); color:#93C5FD;" id="txtBadgeTablaSel">SELECCIONE UNA TABLA</span>
+                        </div>
+                        <div style="overflow-x:auto; max-height:240px; padding:0;">
+                            <table class="custom-table" style="font-size:12px;">
+                                <thead>
+                                    <tr>
+                                        <th>Columna (Campo)</th>
+                                        <th>Tipo de Dato SQL</th>
+                                        <th style="text-align:center;">¿Permite Nulo?</th>
+                                        <th style="text-align:center;">Llave (Key)</th>
+                                        <th>Valor por Defecto</th>
+                                        <th>Extra</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyColumnasSchema">
+                                    <tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Selecciona una tabla de la izquierda para ver su estructura relacional.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- CAJA 2: REGISTROS EN VIVO (DATOS DE MYSQL) -->
+                    <div class="panel-card" style="padding:0; overflow:hidden;">
+                        <div class="scord-box-header" style="background:#1E293B;">
+                            <span>Registros en Vivo &bull; Datos Físicos en MySQL</span>
+                            <span style="font-size:11px; color:#93C5FD;" id="txtTotalFilasTabla">0 registros encontrados</span>
+                        </div>
+                        
+                        <div style="padding:12px 18px; background:#F8FAFC; border-bottom:1px solid var(--border-card); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <input type="text" id="filtroBuscadorDatos" class="si-input" style="max-width:300px; font-size:12.5px; height:36px; padding:6px 12px; border:1px solid var(--border-input); border-radius:var(--radius-sm);" placeholder="Filtrar datos en pantalla..." oninput="filtrarDatosEnPantalla()">
+                            <span style="font-size:12px; color:var(--text-muted);">Mostrando registros en tiempo real</span>
+                        </div>
+
+                        <div style="overflow-x:auto; max-height:420px; padding:0;">
+                            <table class="custom-table" style="font-size:12px;" id="tablaDatosEnVivo">
+                                <thead>
+                                    <tr id="theadDatosEnVivo">
+                                        <th style="text-align:center;">-</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyDatosEnVivo">
+                                    <tr><td style="text-align:center; padding:30px; color:var(--text-muted);">Cargando datos...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let modulosData = [];
+let tablaActualNombre = null;
+let datosTablaActual = [];
+let columnasTablaActual = [];
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const u = await protegerPagina();
+    if (!u) return;
+
+    await cargarCatalogoTablas();
+});
+
+async function cargarCatalogoTablas() {
+    try {
+        const res = await fetch('/api/tablas');
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error('No se pudo consultar el catálogo de tablas.');
+
+        const totalT = Number(data.total_tablas ?? (data.modulos || []).reduce((total, modulo) => total + (modulo.tablas || []).length, 0));
+        if (document.getElementById('txtTotalTablasSub')) {
+            document.getElementById('txtTotalTablasSub').textContent = `${totalT} tablas físicas`;
+        }
+        if (document.getElementById('txtBadgeTablasCount')) {
+            document.getElementById('txtBadgeTablasCount').textContent = `${totalT} tablas en el catálogo`;
+        }
+
+        modulosData = data.modulos || [];
+        renderizarArbolModulos();
+
+        // Seleccionar la primera tabla por defecto (ej: usuarios o categorias)
+        if (modulosData.length > 0 && modulosData[0].tablas.length > 0) {
+            cargarDetalleTabla(modulosData[0].tablas[0].nombre);
+        }
+    } catch (e) {
+        console.error('Error al cargar catálogo de tablas:', e);
+        document.getElementById('txtBadgeTablasCount').textContent = 'Catálogo no disponible';
+        document.getElementById('txtTotalTablasSub').textContent = '—';
+        document.getElementById('contenedorModulosTablas').textContent = 'No se pudieron consultar las tablas. Actualiza para reintentar.';
+    }
+}
+
+function renderizarArbolModulos() {
+    const contenedor = document.getElementById('contenedorModulosTablas');
+    let html = '';
+
+    modulosData.forEach(mod => {
+        let itemsHtml = '';
+        mod.tablas.forEach(t => {
+            const isAct = (tablaActualNombre === t.nombre) ? 'active' : '';
+            itemsHtml += `
+                <button type="button" class="table-item-btn ${isAct}" onclick="cargarDetalleTabla('${t.nombre}')">
+                    <span>${t.nombre}</span>
+                    <span class="row-count-badge">${t.total_filas} filas</span>
+                </button>
+            `;
+        });
+
+        html += `
+            <div class="module-group-card">
+                <div class="module-group-header">
+                    <span>${mod.nombre}</span>
+                    <span style="font-size:10px; color:var(--text-muted);">${mod.tablas.length} tablas</span>
+                </div>
+                <div>${itemsHtml}</div>
+            </div>
+        `;
+    });
+
+    contenedor.innerHTML = html;
+}
+
+async function cargarDetalleTabla(nombreTabla) {
+    tablaActualNombre = nombreTabla;
+    renderizarArbolModulos();
+
+    document.getElementById('txtBadgeTablaSel').textContent = `TABLA: ${nombreTabla.toUpperCase()}`;
+    document.getElementById('txtTituloEsquema').textContent = `Estructura SQL de "${nombreTabla}"`;
+
+    const tbodyCols = document.getElementById('tbodyColumnasSchema');
+    tbodyCols.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:15px; color:var(--text-muted);">Consultando estructura...</td></tr>';
+
+    const tbodyDatos = document.getElementById('tbodyDatosEnVivo');
+    tbodyDatos.innerHTML = '<tr><td style="text-align:center; padding:20px; color:var(--text-muted);">Consultando registros en MySQL...</td></tr>';
+
+    try {
+        const res = await fetch(`/api/tablas/${nombreTabla}`);
+        const data = await res.json();
+
+        columnasTablaActual = data.columnas || [];
+        datosTablaActual = data.datos || [];
+
+        // 1. Renderizar Columnas del Schema
+        let colsHtml = '';
+        columnasTablaActual.forEach(c => {
+            let keyBadge = '<span style="color:#94A3B8;">-</span>';
+            if (c.llave === 'PRI') keyBadge = '<span style="color:#2563EB; font-weight:700; background:#EFF6FF; padding:2px 6px; border-radius:4px; border:1px solid #BFDBFE;">PK Primaria</span>';
+            else if (c.llave === 'MUL') keyBadge = '<span style="color:#0284C7; font-weight:600; background:#F0F9FF; padding:2px 6px; border-radius:4px; border:1px solid #BAE6FD;">FK Foránea</span>';
+            else if (c.llave === 'UNI') keyBadge = '<span style="color:#059669; font-weight:600; background:#ECFDF5; padding:2px 6px; border-radius:4px; border:1px solid #A7F3D0;">UNIQUE</span>';
+
+            colsHtml += `
+                <tr>
+                    <td style="font-family:var(--font-mono); font-weight:700; color:#1E293B;">${c.campo}</td>
+                    <td style="font-family:var(--font-mono); color:#475569;">${c.tipo}</td>
+                    <td style="text-align:center;">${c.nulo === 'YES' ? '<span style="color:#059669; font-weight:600;">SÍ</span>' : '<span style="color:#DC2626; font-weight:700;">NO</span>'}</td>
+                    <td style="text-align:center;">${keyBadge}</td>
+                    <td style="font-family:var(--font-mono); color:var(--text-muted);">${c.defecto !== null ? c.defecto : '<span style="color:#CBD5E1;">NULL</span>'}</td>
+                    <td style="font-size:11px; color:var(--text-muted);">${c.extra || '-'}</td>
+                </tr>
+            `;
+        });
+        tbodyCols.innerHTML = colsHtml;
+
+        // 2. Renderizar Datos en Vivo
+        renderizarFilasDatos(datosTablaActual);
+
+    } catch (e) {
+        tbodyCols.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:15px; color:#EF4444;">Error al cargar datos de la tabla.</td></tr>';
+    }
+}
+
+function renderizarFilasDatos(listaFilas) {
+    document.getElementById('txtTotalFilasTabla').textContent = `${listaFilas.length} registros cargados`;
+
+    const thead = document.getElementById('theadDatosEnVivo');
+    const tbody = document.getElementById('tbodyDatosEnVivo');
+
+    if (columnasTablaActual.length === 0) return;
+
+    // Encabezados de columnas
+    let thHtml = '';
+    columnasTablaActual.forEach(c => {
+        thHtml += `<th>${c.campo.toUpperCase()}</th>`;
+    });
+    thead.innerHTML = thHtml;
+
+    if (listaFilas.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${columnasTablaActual.length}" style="text-align:center; padding:25px; color:var(--text-muted);">La tabla no contiene registros aún (está vacía).</td></tr>`;
+        return;
+    }
+
+    let filasHtml = '';
+    listaFilas.forEach(row => {
+        filasHtml += '<tr>';
+        columnasTablaActual.forEach(c => {
+            const val = row[c.campo];
+            let displayVal = val;
+            if (val === null || val === undefined) {
+                displayVal = '<span style="color:#9CA3AF; font-style:italic;">NULL</span>';
+            } else if (typeof val === 'string' && val.length > 45) {
+                displayVal = `<span title="${val}">${val.substring(0, 45)}...</span>`;
+            }
+            filasHtml += `<td style="font-family:var(--font-mono); font-size:11px;">${displayVal}</td>`;
+        });
+        filasHtml += '</tr>';
+    });
+
+    tbody.innerHTML = filasHtml;
+}
+
+function filtrarDatosEnPantalla() {
+    const q = (document.getElementById('filtroBuscadorDatos').value || '').trim().toLowerCase();
+    if (!q) {
+        renderizarFilasDatos(datosTablaActual);
+        return;
+    }
+
+    const filtrados = datosTablaActual.filter(row => {
+        return Object.values(row).some(v => String(v || '').toLowerCase().includes(q));
+    });
+
+    renderizarFilasDatos(filtrados);
+}
+</script>
+</body>
+</html>
+

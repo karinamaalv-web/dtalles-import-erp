@@ -1,0 +1,12 @@
+{
+  "name": "prototipo-seguro-scharff-nsf",
+  "version": "1.0.0",
+  "description": "Prototipo Seguro para el Producto Formativo - SGSI ISO 27001 UPSJB",
+  "main": "server_seguro.js",
+  "scripts": {
+    "start": "node server_seguro.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

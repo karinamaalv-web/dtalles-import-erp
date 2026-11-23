@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos y existencias &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .catalog-grid-card {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+        .catalog-grid-card:hover {
+            border-color: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .nav-tabs-modern {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 11px;
+            border: 1px solid #E2E8F0;
+        }
+        .nav-tab-btn {
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #64748B;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .nav-tab-btn:hover {
+            color: #0F172A;
+        }
+        .nav-tab-btn.active {
+            background: #FFFFFF;
+            color: #2563EB;
+            box-shadow: 0 1px 4px rgba(15,23,42,0.1);
+        }
+        .b2b-card {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 12px;
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .b2b-card:hover {
+            border-color: #0284C7;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.08);
+            transform: translateY(-2px);
+        }
+        .b2b-card.selected {
+            border-color: #059669;
+            background: #F0FDF4;
+            box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+        }
+        .b2b-floating-bar {
+            position: sticky;
+            bottom: 20px;
+            background: #0F172A;
+            color: #FFFFFF;
+            border-radius: 14px;
+            padding: 12px 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 400;
+            margin-top: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Estilos para Carga de Imagen y Categoría */
+        .image-dropzone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 16px 12px;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .image-dropzone:hover, .image-dropzone.dragover {
+            border-color: #0f7f9c !important;
+            background: #f0fdf4 !important;
+        }
+        .cat-dropdown-item {
+            padding: 9px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #0f172a;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.15s;
+        }
+        .cat-dropdown-item:hover, .cat-dropdown-item.active {
+            background: #fff6b8;
+            color: #000;
+        }
+        .cat-dropdown-item-new {
+            background: #f8fafc;
+            color: #0f7f9c;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cat-dropdown-item-new:hover {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+        .prod-initials-fallback {
+            font-family: var(--font-heading, inherit);
+            text-transform: uppercase;
+            user-select: none;
+        }
+    </style>
+
+    <!-- Tipografía Premium y Estilos del Sistema -->
+    <link rel="stylesheet" href="css/estilos_sistema.css?v=2026.11.08">
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- PAGE HEADER IDENTICAL TO TARGET DESIGN (media_1789961728117.png) -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">D'Talles Import · Inventario</div>
+                    <h1 class="inv-header-title">Productos y existencias</h1>
+                    <div class="inv-header-desc">Consulta cantidades, identifica faltantes y administra tu catálogo.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <!-- DATE BADGE PILL -->
+                    <div class="date-badge-pill" id="liveDateBadge">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="calendar-days" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+                        <span id="currentDateFormatted">Fecha actual</span>
+                    </div>
+
+                    <!-- SECONDARY ACTIONS BUTTONS -->
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="exportarInventario()" title="Exportar a Excel">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-spreadsheet" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg>
+                        <span>Excel</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="abrirModalInformeValorizado()" title="Informe Valorado">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="file-chart-column" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 18v-1" /><path d="M12 18v-6" /><path d="M16 18v-3" /></svg>
+                        <span>Informe</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="abrirModalReabastecimiento()" title="Asistente de Reabastecimiento">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 16h6" /><path d="M19 13v6" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></svg>
+                        <span>Reabastecer</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" style="border-radius:12px; font-weight:700; font-size:12.5px; height:42px; padding:0 14px;" onclick="abrirModalLoteBarcode()" title="Impresión Masiva de Códigos de Barra">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="barcode" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14" /><path d="M8 5v14" /><path d="M12 5v14" /><path d="M17 5v14" /><path d="M21 5v14" /></svg>
+                        <span>Etiquetas</span>
+                    </button>
+
+                    <!-- PRIMARY YELLOW BUTTON -->
+                    <button type="button" class="btn-yellow-hero" onclick="abrirModal()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="plus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                        <span>Nuevo Artículo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUBMÓDULOS TABS HEADER -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:12px;">
+                <div class="nav-tabs-modern">
+                    <button type="button" class="nav-tab-btn active" id="tabExistencias" onclick="cambiarPestanaInventario('existencias')">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                        <span>Existencias</span>
+                    </button>
+                    
+                </div>
+            </div>
+
+            <!-- VISTA 1: CONTROL DE EXISTENCIAS & FÍSICO -->
+            <div id="vistaExistencias">
+                <!-- 4 MODERN KPI STAT CARDS -->
+                <div class="inv-kpi-grid">
+                    <!-- CARD 1: VENTAS DEL DÍA -->
+                    <div class="inv-kpi-card" onclick="window.location.href='salidas.html'">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#FFFBEB; color:#D97706;"><svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg></div>
+                                <span class="inv-kpi-title">Unidades en stock</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#FEF3C7; color:#B45309; padding:3px 8px; border-radius:6px;">Existencias</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiVentasDia">—</div>
+                        <div class="inv-kpi-trend positive">
+                            <span>Suma de existencias consultadas</span>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2: TOTAL DE PRODUCTOS -->
+                    <div class="inv-kpi-card" onclick="filtrarEstadoDirecto('todos')">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#EFF6FF; color:#2563EB;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Total de Artículos</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#DBEAFE; color:#1E40AF; padding:3px 8px; border-radius:6px;">Catálogo</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiTotalProds">0</div>
+                        <div class="inv-kpi-trend positive">
+                            <span>Productos del catálogo consultado</span>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3: ALERTAS DE STOCK BAJO -->
+                    <div class="inv-kpi-card" onclick="filtrarEstadoDirecto('bajo')">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#FEF2F2; color:#DC2626;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="triangle-alert" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Stock bajo</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#FEE2E2; color:#DC2626; padding:3px 8px; border-radius:6px;">Alerta</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiStockBajoCount" style="color:#DC2626;">0</div>
+                        <div class="inv-kpi-trend danger">
+                            <span>En el mínimo o por debajo</span>
+                        </div>
+                    </div>
+
+                    <!-- CARD 4: VENTAS DEL MES -->
+                    <div class="inv-kpi-card" onclick="abrirModalInformeValorizado()">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#F3E8FF; color:#7E22CE;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="coins" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Inventario valorizado</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#F3E8FF; color:#6B21A8; padding:3px 8px; border-radius:6px;">Al costo</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiVentasMesVal">S/ 0.00</div>
+                        <div class="inv-kpi-trend positive">
+                            <span>Stock × costo registrado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui-inventory-attention"><span>Alertas según el mínimo de cada producto.</span><button type="button" class="ui-stock-link" onclick="filtrarEstadoDirecto('agotado')" id="stockAgotadoTexto">Consultando existencias…</button></div>
+                <!-- SEARCH & FILTER BAR -->
+                <div class="inv-filter-card">
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; flex:1;">
+                        <div class="filter-field search-field"><label class="field-label" for="busqueda">Buscar producto</label><div class="inv-search-input-wrap">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="text" id="busqueda" placeholder="Nombre, SKU o código de barras" aria-label="Buscar productos"></div>
+                        </div>
+                        <div class="filter-field"><label class="field-label" for="filtroCategoria">Categoría</label><select id="filtroCategoria" class="inv-select-modern">
+                            <option value="">Todas las categorías</option>
+                        </select></div>
+                        <div class="filter-field"><label class="field-label" for="filtroEstado">Estado del stock</label><select id="filtroEstado" class="inv-select-modern">
+                            <option value="todos">Todos los estados</option>
+                            <option value="optimo">Stock Óptimo</option>
+                            <option value="bajo">Stock bajo / crítico</option>
+                            <option value="agotado">Agotados (0 stock)</option>
+                        </select></div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <button type="button" class="btn btn-outline" style="border-radius:10px; font-weight:700; font-size:12.5px; height:40px;" onclick="abrirModalAjuste()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="sliders-horizontal" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4" /><line x1="10" x2="3" y1="4" y2="4" /><line x1="21" x2="12" y1="12" y2="12" /><line x1="8" x2="3" y1="12" y2="12" /><line x1="21" x2="16" y1="20" y2="20" /><line x1="12" x2="3" y1="20" y2="20" /><line x1="14" x2="14" y1="2" y2="6" /><line x1="8" x2="8" y1="10" y2="14" /><line x1="16" x2="16" y1="18" y2="22" /></svg>
+                            <span>Ajuste Físico</span>
+                        </button>
+
+                        <div class="inv-view-toggle">
+                            <button type="button" class="inv-view-btn active" id="btnVistaTabla" onclick="cambiarModoVista('tabla')">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="list" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h.01" /><path d="M3 18h.01" /><path d="M3 6h.01" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M8 6h13" /></svg>
+                                Tabla
+                            </button>
+                            <button type="button" class="inv-view-btn" id="btnVistaTarjetas" onclick="cambiarModoVista('tarjetas')">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="layout-grid" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg>
+                                Cuadrícula
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA 1: TABLA CON DISEÑO IDÉNTICO AL TARGET -->
+                <div class="inv-table-card" id="contenedorVistaTabla">
+                    <div class="inv-table-header-strip">
+                        <div style="display:flex; align-items:center;">
+                            <span class="inv-table-title">Inventario de productos</span>
+                            <span class="badge-almacen-pill">Almacén Central</span>
+                        </div>
+                        <span class="inv-table-count" id="totalRegistrosBadge">0 productos</span>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="inv-custom-table inventory-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px; text-align:center;">
+                                        <input type="checkbox" id="chkSelectAll" onchange="toggleSelectAllItems(this)" style="cursor:pointer;">
+                                    </th>
+                                    <th style="width:40px;">#</th>
+                                    <th style="width:60px;">Imagen</th>
+                                    <th>Artículo / Producto</th>
+                                    <th>Código SKU</th>
+                                    <th>Categoría</th>
+                                    <th class="numeric-cell">Costo Unit.</th>
+                                    <th class="numeric-cell">Precio Venta</th>
+                                    <th class="numeric-cell">Margen</th>
+                                    <th class="numeric-cell">Stock Físico</th>
+                                    <th>Estado</th>
+                                    <th style="text-align:right; width:130px;">Operaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaProductos">
+                                <tr><td colspan="12" style="text-align:center; padding:36px; color:var(--text-muted);">Cargando catálogo...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- PAGINATION FOOTER -->
+                    <div class="inv-pagination-footer" id="invPaginationContainer">
+                        <div class="inv-pagination-text" id="paginacionTexto">Cargando productos…</div>
+                        <div class="inv-pagination-controls" id="paginacionBotones">
+                            <!-- RENDERIZADO DINÁMICO -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA 2: CUADRÍCULA DE TARJETAS VISUALES -->
+                <div id="contenedorVistaTarjetas" style="display:none; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:16px; margin-bottom:24px;">
+                    <!-- RENDERIZADO DINÁMICO -->
+                </div>
+            </div>
+
+            <!-- VISTA 2: SUBMÓDULO CATÁLOGO MAYORISTA B2B (PDF & WHATSAPP) -->
+            <div id="vistaCatalogoMayorista" style="display:none;">
+                <!-- KPI STRIP B2B -->
+                <div class="inv-kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:18px;">
+                    <div class="inv-kpi-card" style="border-left: 4px solid #0284C7;">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#E0F2FE; color:#0284C7;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="list-checks" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Seleccionados para Catálogo</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#E0F2FE; color:#0369A1; padding:3px 8px; border-radius:6px;" id="b2bBadgeContador">0 ítems</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiB2bSeleccionados" style="color:#0284C7;">0</div>
+                        <div class="inv-kpi-trend positive"><span>Modelos que se incluirán</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#DCFCE7; color:#059669;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="percent" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Escalas de Descuento</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#DCFCE7; color:#15803D; padding:3px 8px; border-radius:6px;">Mayorista</span>
+                        </div>
+                        <div class="inv-kpi-val" style="font-size:18px; font-weight:800; color:#059669;">6u: -15% | 12u: -30%</div>
+                        <div class="inv-kpi-trend positive"><span>Tarifas calculadas en vivo</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#FEF3C7; color:#D97706;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="boxes" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Total Modelos Tienda</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#FEF3C7; color:#B45309; padding:3px 8px; border-radius:6px;">Almacén</span>
+                        </div>
+                        <div class="inv-kpi-val" id="kpiB2bTotalDisponibles">0</div>
+                        <div class="inv-kpi-trend positive"><span>Artículos activos en catálogo</span></div>
+                    </div>
+
+                    <div class="inv-kpi-card">
+                        <div class="inv-kpi-top">
+                            <div class="inv-kpi-info-group">
+                                <div class="inv-kpi-icon" style="background:#F3E8FF; color:#7E22CE;">
+                                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="message-circle" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+                                </div>
+                                <span class="inv-kpi-title">Canal Comercial</span>
+                            </div>
+                            <span style="font-size:11px; font-weight:700; background:#F3E8FF; color:#6B21A8; padding:3px 8px; border-radius:6px;">B2B</span>
+                        </div>
+                        <div class="inv-kpi-val" style="font-size:16px; font-weight:800; color:#7E22CE;">WhatsApp &amp; PDF A4</div>
+                        <div class="inv-kpi-trend positive"><span>Exportación multicanal directa</span></div>
+                    </div>
+                </div>
+
+                <!-- PANEL DE PARÁMETROS COMERCIALES DEL CATÁLOGO -->
+                <div class="panel-card" style="padding:16px 20px; margin-bottom:18px; background:#FFFFFF; border:1.5px solid var(--border-card); border-radius:var(--radius-lg);">
+                    <div style="font-weight:800; font-size:14px; color:var(--text-heading); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="sliders-horizontal" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4" /><line x1="10" x2="3" y1="4" y2="4" /><line x1="21" x2="12" y1="12" y2="12" /><line x1="8" x2="3" y1="12" y2="12" /><line x1="21" x2="16" y1="20" y2="20" /><line x1="12" x2="3" y1="20" y2="20" /><line x1="14" x2="14" y1="2" y2="6" /><line x1="8" x2="8" y1="10" y2="14" /><line x1="16" x2="16" y1="18" y2="22" /></svg>
+                        <span>Parámetros del Catálogo Mayorista</span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Filtrar por Categoría</label>
+                            <select id="b2bFiltroCategoria" class="inv-select-modern" style="width:100%; font-size:12.5px;" onchange="renderizarCatalogoMayorista()">
+                                <option value="">Todas las categorías</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Filtro de Existencias</label>
+                            <select id="b2bFiltroStock" class="inv-select-modern" style="width:100%; font-size:12.5px;" onchange="renderizarCatalogoMayorista()">
+                                <option value="con_stock">Solo artículos con stock disponible (>0)</option>
+                                <option value="todos">Todos los artículos del catálogo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Formato de Precios</label>
+                            <select id="b2bTipoPrecios" class="inv-select-modern" style="width:100%; font-size:12.5px;" onchange="renderizarCatalogoMayorista()">
+                                <option value="escalas">Escalas Completas (1u, 6u -15%, 12u -30%)</option>
+                                <option value="mayorista">Solo Precio Mayorista (12u+ Docena)</option>
+                                <option value="retail">️ Solo Precio Regular Unitario</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">WhatsApp del Cliente (Opcional)</label>
+                            <input type="text" id="b2bCelularWhatsApp" placeholder="Ej: 994821034 o 51994821034" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-mono); font-size:12.5px; outline:none;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:12px;">
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Mensaje de Cabecera / Saludo Comercial (para WhatsApp):</label>
+                        <input type="text" id="b2bMensajeHeader" value="¡Hola! Te comparto nuestro Catálogo Mayorista de Novedades e Importaciones 2026 de D'Talles Import S.A.C.  Precios especiales por mayor y cajón cerrado en Mesa Redonda. ¡Envíos a todo el Perú por Shalom / Marvisur! " style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:12.5px; outline:none;">
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid var(--border-card); padding-top:12px;">
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn btn-outline" style="font-size:12px; padding:6px 12px; font-weight:700;" onclick="toggleSeleccionTodoMayorista(true)">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="list-checks" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg>
+                                <span>Seleccionar Todo</span>
+                            </button>
+                            <button type="button" class="btn btn-outline" style="font-size:12px; padding:6px 12px; font-weight:700;" onclick="toggleSeleccionTodoMayorista(false)">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="square-minus" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 12h8" /></svg>
+                                <span>Deseleccionar</span>
+                            </button>
+                        </div>
+                        <div style="font-size:12.5px; color:#64748B; font-weight:600;">
+                            Haz clic en cada tarjeta para incluir o excluir productos del catálogo.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRILLA DE PRODUCTOS SELECCIONABLES B2B -->
+                <div id="b2bGrillaProductos" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap:16px; margin-bottom:24px;">
+                    <!-- RENDERIZADO DINÁMICO -->
+                </div>
+
+                <!-- BARRA FLOTANTE DE ACCIONES COMERCIALES B2B -->
+                <div class="b2b-floating-bar">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="font-size:20px;"></span>
+                        <div>
+                            <div style="font-weight:800; font-size:13.5px;" id="b2bBarraContador">0 artículos seleccionados</div>
+                            <div style="font-size:11px; color:#94A3B8;">Listos para exportar a PDF o enviar a WhatsApp</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.25); font-size:12px; padding:8px 14px;" onclick="copiarCatalogoTexto()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="copy" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                            <span>Copiar Lista</span>
+                        </button>
+                        <button type="button" class="btn btn-outline" style="background:#10B981; color:#fff; border:none; font-size:12px; padding:8px 14px; font-weight:700;" onclick="compartirCatalogoWhatsApp()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="message-circle" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+                            <span>Enviar a WhatsApp</span>
+                        </button>
+                        <button type="button" class="btn btn-yellow-hero" style="font-size:12.5px; padding:8px 18px;" onclick="generarCatalogoPDF()">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                            <span>Generar Catálogo PDF (A4)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- MODAL FLOTANTE CREAR / EDITAR PRODUCTO -->
+<div id="modalOverlay" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:560px;">
+        <div class="modal-dialog-header">
+            <div class="modal-dialog-title" id="modalTitulo">Nuevo Artículo</div>
+            <button type="button" onclick="cerrarModal()" style="background:none; border:none; font-size:22px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <form id="formProducto">
+                <input type="hidden" id="productoId">
+
+                <!-- MEJORA 1: IMAGEN DEL PRODUCTO -->
+                <div class="form-section-title">Imagen del Producto</div>
+                <div style="margin-bottom:14px;">
+                    <input type="file" id="inputImagenProducto" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none;">
+                    
+                    <!-- Dropzone -->
+                    <div id="dropzoneImagenProducto" class="image-dropzone">
+                        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                            <div style="width:36px; height:36px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#475569;">
+                                <svg class="dt-icon" data-dt-icon="image-up" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19 3-3 3 3"/><path d="M17 22v-6"/><circle cx="9" cy="9" r="2"/></svg>
+                            </div>
+                            <div style="font-size:12.5px; font-weight:700; color:#0f172a;">
+                                Arrastra tu imagen aquí o haz clic para subir
+                            </div>
+                            <div style="font-size:11px; color:#64748b;">
+                                Formatos: JPG, PNG o WEBP &middot; Máximo 2 MB (Opcional)
+                            </div>
+                            <button type="button" class="ui-btn ui-btn--chico" style="margin-top:2px;" onclick="document.getElementById('inputImagenProducto').click()">
+                                <svg class="dt-icon" data-dt-icon="upload" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                                <span>Subir imagen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vista previa -->
+                    <div id="previewImagenProductoContainer" style="display:none; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; background:#fff; align-items:center; gap:14px;">
+                        <div style="width:68px; height:68px; border-radius:6px; overflow:hidden; border:1px solid #cbd5e1; background:#f1f5f9; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <img id="imgPreviewProducto" src="" alt="Vista previa" style="max-width:100%; max-height:100%; object-fit:contain;">
+                        </div>
+                        <div style="flex:1; min-width:0;">
+                            <div id="previewNombreArchivo" style="font-size:12.5px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">imagen.png</div>
+                            <div id="previewTamanoArchivo" style="font-size:11px; color:#64748b; margin-top:1px;">—</div>
+                            <div style="display:flex; gap:8px; margin-top:6px;">
+                                <button type="button" class="ui-btn ui-btn--chico" onclick="document.getElementById('inputImagenProducto').click()" style="height:28px; padding:0 10px; font-size:12px;">
+                                    <svg class="dt-icon" data-dt-icon="refresh-cw" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                    <span>Cambiar</span>
+                                </button>
+                                <button type="button" class="ui-btn ui-btn--chico ui-btn--rojo" onclick="quitarImagenProducto()" style="height:28px; padding:0 10px; font-size:12px;">
+                                    <svg class="dt-icon" data-dt-icon="trash-2" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                    <span>Quitar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de error de validación -->
+                    <div id="errorImagenProducto" style="display:none; color:#b3261e; font-size:11.5px; margin-top:5px; font-weight:600;"></div>
+                </div>
+
+                <div class="form-section-title">Datos Principales</div>
+                <div style="margin-bottom:12px;">
+                    <label for="nombre" style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Descripción / Nombre Comercial *</label>
+                    <input type="text" id="nombre" required placeholder="Ej: Abridor de botellas acero inoxidable" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                </div>
+
+                <!-- MEJORA 2: CATEGORÍA AUTOMÁTICA Y SELECTOR CON BUSCADOR -->
+                <div style="margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <label style="font-size:12px; font-weight:700; color:var(--text-heading); margin:0;">Categoría *</label>
+                        <span id="badgeCatSugerida" style="display:none; font-size:11px; font-weight:600; color:#0f7f9c; background:#e8f0fb; padding:2px 8px; border-radius:10px; border:1px solid #bfdbfe; align-items:center; gap:4px;">
+                            <svg class="dt-icon" data-dt-icon="sparkles" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                            Categoría sugerida según el nombre
+                        </span>
+                    </div>
+
+                    <!-- Select original conservado para compatibilidad pero invisible -->
+                    <select id="categoriaId" style="display:none;"></select>
+
+                    <!-- Selector con buscador -->
+                    <div style="position:relative;">
+                        <input type="text" id="catSearchInput" autocomplete="off" placeholder="Buscar o seleccionar categoría..." 
+                               style="width:100%; height:38px; padding:0 34px 0 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); font-size:13px; outline:none; background:#fff; cursor:pointer;">
+                        <span style="position:absolute; right:10px; top:50%; transform:translateY(-50%); pointer-events:none; color:#64748B;">
+                            <svg class="dt-icon" data-dt-icon="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                        
+                        <!-- Menú desplegable -->
+                        <div id="catDropdownList" style="display:none; position:absolute; top:calc(100% + 4px); left:0; right:0; max-height:200px; overflow-y:auto; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.15); z-index:1100;">
+                        </div>
+                    </div>
+
+                    <!-- Mensaje si no hay coincidencia -->
+                    <div id="catSinCoincidenciaBox" style="display:none; margin-top:5px; font-size:11.5px; color:#64748B;">
+                        <span>No se encontró coincidencia para este nombre.</span>
+                        <button type="button" onclick="activarCrearNuevaCategoria()" style="color:#0f7f9c; font-weight:700; text-decoration:underline; background:none; border:none; cursor:pointer; padding:0 4px;">Crear nueva categoría</button>
+                    </div>
+
+                    <!-- Campo desplegable para ingresar nueva categoría -->
+                    <div id="contenedorNuevaCategoria" style="display:none; margin-top:8px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <span style="font-size:12px; font-weight:700; color:#0f172a;">Escribe el nombre de la nueva categoría:</span>
+                            <button type="button" onclick="cancelarNuevaCategoria()" style="background:none; border:none; font-size:11px; color:#64748b; cursor:pointer; text-decoration:underline;">Cancelar</button>
+                        </div>
+                        <input type="text" id="inputNuevaCategoriaNombre" placeholder="Ej: Accesorios Gourmet" style="width:100%; height:34px; padding:0 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; outline:none; background:#fff;">
+                        <div style="font-size:11px; color:#64748b; margin-top:4px;">Se registrará automáticamente al guardar el artículo.</div>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Identificación de Almacén</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label for="codigo" style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Código SKU *</label>
+                        <input type="text" id="codigo" required placeholder="Ej: PM-120" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                    <div>
+                        <label for="codigo_barra" style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Código de Barras</label>
+                        <input type="text" id="codigo_barra" placeholder="Ej: 7750000000018" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-size:13px;">
+                    </div>
+                </div>
+
+                <div class="form-section-title">Precios</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label for="costo" style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Costo de Compra (S/) *</label>
+                        <input type="number" step="0.01" min="0" id="costo" required value="0.00" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none;">
+                    </div>
+                    <div>
+                        <label for="precio" style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Precio de Venta (S/) *</label>
+                        <input type="number" step="0.01" min="0" id="precio" required placeholder="0.00" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none;">
+                    </div>
+                </div>
+
+                <div class="form-section-title">Existencias</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+                    <div>
+                        <label for="stock" style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Stock Inicial *</label>
+                        <input type="number" min="0" id="stock" required placeholder="0" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none;">
+                    </div>
+                    <div>
+                        <label for="stockMinimo" style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Stock Mínimo (Alerta) *</label>
+                        <input type="number" min="0" id="stockMinimo" required value="3" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none;">
+                    </div>
+                </div>
+
+                <p class="form-note">Cantidades en unidades. La alerta se activa al llegar al mínimo configurado o quedar por debajo. Los campos con * son obligatorios.</p>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-yellow-hero" style="flex:1; justify-content:center;">Guardar Artículo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL LOTE DE CÓDIGOS DE BARRA -->
+<div id="modalLoteBarcode" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:680px;">
+        <div class="modal-dialog-header">
+            <div class="modal-dialog-title">Impresión Masiva de Etiquetas con Código de Barras</div>
+            <button type="button" onclick="cerrarModalLoteBarcode()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+                Genera planchas de stickers autoadhesivos con formato corporativo D'Talles Import, código SKU, precio y barras escaneables.
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Filtrar por Categoría</label>
+                    <select id="loteCategoriaSelect" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:13px;" onchange="actualizarListaLoteBarcode()"></select>
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Copias por Producto</label>
+                    <input type="number" min="1" max="100" id="loteCopiasPorItem" value="1" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:13px; font-weight:700;">
+                </div>
+            </div>
+
+            <div style="max-height:220px; overflow-y:auto; border:1px solid var(--border-card); border-radius:var(--radius-md); padding:10px; margin-bottom:14px; background:#F8FAFC;" id="loteProductosChecklist">
+                <!-- Checklist de productos -->
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-size:12px; color:var(--text-muted);" id="loteContadorSeleccion">0 artículos seleccionados</span>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-outline" style="font-size:11.5px; padding:4px 10px;" onclick="seleccionarTodosLoteBarcode(true)">Seleccionar Todos</button>
+                    <button type="button" class="btn btn-outline" style="font-size:11.5px; padding:4px 10px;" onclick="seleccionarTodosLoteBarcode(false)">Deseleccionar</button>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalLoteBarcode()">Cancelar</button>
+                <button type="button" class="btn btn-yellow-hero" style="flex:1; justify-content:center;" onclick="ejecutarImpresionLoteBarcode()">
+                    <svg viewBox="0 0 24 24" style="margin-right:6px;" class="dt-icon" data-dt-icon="barcode" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14" /><path d="M8 5v14" /><path d="M12 5v14" /><path d="M17 5v14" /><path d="M21 5v14" /></svg>
+                    Imprimir Plancha de Etiquetas
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL AJUSTE FÍSICO DE STOCK -->
+<div id="modalAjusteOverlay" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:480px;">
+        <div class="modal-dialog-header">
+            <div class="modal-dialog-title">Ajuste Físico de Inventario</div>
+            <button type="button" onclick="cerrarModalAjuste()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <form id="formAjusteStock">
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Seleccionar Artículo / SKU *</label>
+                    <select id="ajusteProductoSelect" required style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none;" onchange="actualizarStockActualAjuste()"></select>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Stock en Sistema</label>
+                        <input type="text" id="ajusteStockSistema" readonly value="0 und." style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); background:#F8FAFC; color:#64748B; font-weight:700; outline:none;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Nuevo Conteo Físico *</label>
+                        <input type="number" min="0" id="ajusteNuevoStock" required placeholder="Cantidad contada" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none; font-weight:700;">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:18px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Motivo / Justificación de Auditoría *</label>
+                    <input type="text" id="ajusteMotivo" required placeholder="Ej: Conteo físico mensual, reposición de faltante" style="width:100%; padding:8px 12px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-family:var(--font-main); outline:none;">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Este ajuste se registrará con tu IP y usuario en la Bitácora de Auditoría.</div>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalAjuste()">Cancelar</button>
+                    <button type="submit" class="btn btn-yellow-hero" style="flex:1; justify-content:center;">Aplicar Ajuste</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL BARCODE INDIVIDUAL -->
+<div id="modalBarcode" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:420px;">
+        <div class="modal-dialog-header no-print">
+            <div class="modal-dialog-title">Generador de Etiquetas Barcode</div>
+            <button type="button" onclick="cerrarModalBarcode()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <div class="printable-modal-area" style="text-align:center; background:#fff; border:1px solid #0F172A; padding:16px; border-radius:8px; margin-bottom:14px;">
+                <div style="font-size:11px; font-weight:800; color:#0F172A; letter-spacing:0.5px;">D'TALLES IMPORT S.A.C.</div>
+                <div style="font-size:12.5px; font-weight:700; color:#334155; margin:4px 0;" id="barcodeLabelNombre">Nombre Producto</div>
+                
+                <!-- CÓDIGO DE BARRAS RENDERIZADO EN SVG -->
+                <div id="barcodeSvgContainer" style="display:flex; justify-content:center; margin:8px 0;"></div>
+                
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #E2E8F0; padding-top:6px; margin-top:4px;">
+                    <span style="font-family:var(--font-mono); font-size:12px; font-weight:800;" id="barcodeLabelSku">SKU: PM-01</span>
+                    <strong style="font-size:15px; font-weight:800; color:var(--text-heading);" id="barcodeLabelPrecio">S/ 0.00</strong>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px;" class="no-print">
+                <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalBarcode()">Cerrar</button>
+                <button type="button" class="btn btn-yellow-hero" style="flex:1; justify-content:center;" onclick="imprimirStickerBarcodeActual()">Imprimir Sticker</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL ASISTENTE DE REABASTECIMIENTO -->
+<div id="modalReabastecimiento" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:760px;">
+        <div class="modal-dialog-header">
+            <div class="modal-dialog-title">Asistente de Reabastecimiento &amp; Sugerencia de Compras</div>
+            <button type="button" onclick="cerrarModalReabastecimiento()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+                Cálculo algorítmico de reposición de inventario basado en <strong>Punto de Reorden</strong> y <strong>Stock de Seguridad</strong>.
+            </div>
+
+            <div style="max-height:340px; overflow-y:auto; margin-bottom:14px;">
+                <table class="inv-custom-table">
+                    <thead>
+                        <tr>
+                            <th>Artículo Crítico</th>
+                            <th>SKU</th>
+                            <th>Stock Actual</th>
+                            <th>Stock Mínimo</th>
+                            <th>Sugerencia de Pedido</th>
+                            <th>Costo Est. (S/)</th>
+                            <th>Inversión (S/)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaSugerenciasReabastecimiento"></tbody>
+                </table>
+            </div>
+
+            <div style="background:var(--bg-surface); padding:12px 16px; border-radius:var(--radius-md); display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-weight:700; font-size:13px; color:var(--text-heading);">Capital Total Requerido para Reabastecer Almacén:</span>
+                <strong style="font-size:18px; font-weight:800; color:var(--text-heading);" id="totalInversionReabastecimiento">S/ 0.00</strong>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalReabastecimiento()">Cerrar</button>
+                <a href="entradas.html" class="btn btn-yellow-hero" style="flex:1; justify-content:center; text-decoration:none;">Ir al Módulo de Entradas</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL INFORME VALORIZADO -->
+<div id="modalInformeValorizado" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog" style="max-width:680px;">
+        <div class="modal-dialog-header no-print">
+            <div class="modal-dialog-title">Informe Oficial de Inventario Valorado</div>
+            <button type="button" onclick="cerrarModalInformeValorizado()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+        </div>
+        <div class="modal-dialog-body">
+            <div class="printable-modal-area" style="background:#fff; border:1px solid #CBD5E1; padding:24px; border-radius:8px; font-size:12px; color:#0F172A;">
+                <div style="text-align:center; border-bottom:2px solid #0F172A; padding-bottom:12px; margin-bottom:14px;">
+                    <div style="font-size:16px; font-weight:800; color:#0F172A;">D'TALLES IMPORT S.A.C.</div>
+                    <div style="font-size:11px; color:#475569;">R.U.C. N° 20602278043 &middot; ALMACÉN CENTRAL &amp; DISTRIBUCIÓN</div>
+                    <div style="font-size:13.5px; font-weight:800; margin-top:8px; color:#0F172A; letter-spacing:0.2px;">INFORME OFICIAL DE INVENTARIO FÍSICO Y VALORIZACIÓN CONTABLE</div>
+                    <div style="font-size:11px; color:#64748B;" id="infFechaHora">Generado el: 01/01/2026 00:00</div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px;">
+                    <div style="background:#F8FAFC; padding:10px; border-radius:6px; border:1px solid #E2E8F0; text-align:center;">
+                        <div style="font-size:10.5px; font-weight:700; color:#64748B;">TOTAL SKUS</div>
+                        <div style="font-size:16px; font-weight:800;" id="infTotalSkus">0</div>
+                    </div>
+                    <div style="background:#F8FAFC; padding:10px; border-radius:6px; border:1px solid #E2E8F0; text-align:center;">
+                        <div style="font-size:10.5px; font-weight:700; color:#64748B;">STOCK FÍSICO TOTAL</div>
+                        <div style="font-size:16px; font-weight:800;" id="infStockTotal">0 und.</div>
+                    </div>
+                    <div style="background:#F8FAFC; padding:10px; border-radius:6px; border:1px solid #E2E8F0; text-align:center;">
+                        <div style="font-size:10.5px; font-weight:700; color:#64748B;">CAPITAL VALORADO (COSTO)</div>
+                        <div style="font-size:16px; font-weight:800; color:#E11D48;" id="infValorTotal">S/ 0.00</div>
+                    </div>
+                </div>
+
+                <div style="font-weight:700; font-size:12px; margin-bottom:6px; color:#334155;">DESGLOSE POR FAMILIAS COMERCIALES:</div>
+                <div style="max-height:160px; overflow-y:auto; margin-bottom:20px;">
+                    <table class="inv-custom-table" style="font-size:11.5px;">
+                        <thead>
+                            <tr>
+                                <th>Familia / Categoría</th>
+                                <th>Modelos</th>
+                                <th>Stock Físico</th>
+                                <th style="text-align:right;">Valorizado (S/)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="infTablaCategorias"></tbody>
+                    </table>
+                </div>
+
+                <div style="font-size:10.5px; color:#64748B; margin-bottom:24px; line-height:1.4;">
+                    Certificación: Se deja constancia de que las cantidades físicas y costos unitarios registrados en el presente informe corresponden fielmente a los saldos auditados en el almacén de D'Talles Import S.A.C.
+                </div>
+
+                <div style="display:flex; justify-content:space-around; margin-top:28px; padding-top:10px; border-top:1px solid var(--border-card); font-size:10.5px; text-align:center; color:#475569;">
+                    <div>
+                        ___________________________<br>
+                        <strong>Jefe de Almacén</strong><br>
+                        D'Talles Import S.A.C.
+                    </div>
+                    <div>
+                        ___________________________<br>
+                        <strong>Auditor Contable / Sistemas</strong><br>
+                        V°B° Auditoría General
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:14px;" class="no-print">
+                <button type="button" class="btn btn-outline" style="flex:1;" onclick="cerrarModalInformeValorizado()">Cerrar</button>
+                <button type="button" class="btn btn-yellow-hero" style="flex:1; justify-content:center;" onclick="imprimirInformeValorizadoPDF()">Imprimir Informe Oficial (PDF)</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+let productosCache = [];
+let categoriasCache = [];
+let modoVistaActual = 'tabla';
+let paginaActual = 1;
+const itemsPorPagina = 10;
+let listaProductosFiltrados = [];
+let pestanaInventarioActual = 'existencias';
+let productosB2BSeleccionados = new Set();
+let archivoImagenSeleccionado = null;
+let eliminarImagenSeleccionada = false;
+let categoriaFueModificadaManualmente = false;
+
+const STOP_WORDS_ES = new Set([
+    'de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'unos', 'unas',
+    'en', 'para', 'por', 'con', 'sin', 'y', 'o', 'a', 'al', 'e', 'u',
+    'modelo', 'tipo', 'color', 'tamano', 'talla', 'cm', 'ml', 'pack', 'set'
+]);
+
+function normalizarTextoBusqueda(str) {
+    return (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .trim();
+}
+
+function obtenerInicialesProducto(nombre) {
+    if (!nombre) return 'PR';
+    const palabras = nombre.trim().split(/\s+/).filter(w => w.length > 0);
+    if (palabras.length === 1) {
+        return palabras[0].substring(0, 2).toUpperCase();
+    }
+    return (palabras[0][0] + palabras[1][0]).toUpperCase();
+}
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"']/g, (m) => {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+}
+
+function sugerirCategoriaPorNombre(nombreInput) {
+    if (!nombreInput || !productosCache || productosCache.length === 0) return null;
+    
+    const textoNorm = normalizarTextoBusqueda(nombreInput);
+    const palabrasInput = textoNorm.split(/\s+/).filter(w => w.length >= 3 && !STOP_WORDS_ES.has(w));
+    if (palabrasInput.length === 0) return null;
+
+    const votosPorCategoria = {};
+
+    for (const p of productosCache) {
+        if (!p.nombre || !p.categoria_id) continue;
+        const pNorm = normalizarTextoBusqueda(p.nombre);
+        const palabrasP = pNorm.split(/\s+/).filter(w => w.length >= 3 && !STOP_WORDS_ES.has(w));
+        
+        let puntos = 0;
+        for (const wIn of palabrasInput) {
+            for (const wP of palabrasP) {
+                if (wIn === wP) {
+                    puntos += 3;
+                } else if (wIn.length >= 4 && wP.length >= 4 && (wIn.startsWith(wP) || wP.startsWith(wIn))) {
+                    puntos += 2;
+                }
+            }
+        }
+
+        if (pNorm.includes(textoNorm) || textoNorm.includes(pNorm)) {
+            puntos += 5;
+        }
+
+        if (puntos > 0) {
+            votosPorCategoria[p.categoria_id] = (votosPorCategoria[p.categoria_id] || 0) + puntos;
+        }
+    }
+
+    if (categoriasCache && categoriasCache.length > 0) {
+        for (const cat of categoriasCache) {
+            const catNorm = normalizarTextoBusqueda(cat.nombre);
+            const palabrasCat = catNorm.split(/\s+/).filter(w => w.length >= 3 && !STOP_WORDS_ES.has(w));
+            for (const wIn of palabrasInput) {
+                for (const wC of palabrasCat) {
+                    if (wIn === wC || (wIn.length >= 4 && (wC.startsWith(wIn) || wIn.startsWith(wC)))) {
+                        votosPorCategoria[cat.id] = (votosPorCategoria[cat.id] || 0) + 4;
+                    }
+                }
+            }
+        }
+    }
+
+    let mejorCatId = null;
+    let maxPuntos = 0;
+    for (const [catId, puntos] of Object.entries(votosPorCategoria)) {
+        if (puntos > maxPuntos) {
+            maxPuntos = puntos;
+            mejorCatId = catId;
+        }
+    }
+
+    return mejorCatId;
+}
+
+function aplicarCategoriaSugerida(catId) {
+    const cat = categoriasCache.find(c => c.id == catId);
+    if (!cat) return;
+
+    document.getElementById('categoriaId').value = cat.id;
+    document.getElementById('catSearchInput').value = cat.nombre;
+    
+    const badge = document.getElementById('badgeCatSugerida');
+    if (badge) badge.style.display = 'inline-flex';
+
+    const sinCoinc = document.getElementById('catSinCoincidenciaBox');
+    if (sinCoinc) sinCoinc.style.display = 'none';
+    const contNueva = document.getElementById('contenedorNuevaCategoria');
+    if (contNueva) contNueva.style.display = 'none';
+    document.getElementById('inputNuevaCategoriaNombre').value = '';
+}
+
+function limpiarCategoriaYMostrarOpcionCrear() {
+    document.getElementById('categoriaId').value = '';
+    document.getElementById('catSearchInput').value = '';
+    
+    const badge = document.getElementById('badgeCatSugerida');
+    if (badge) badge.style.display = 'none';
+
+    const sinCoinc = document.getElementById('catSinCoincidenciaBox');
+    if (sinCoinc) sinCoinc.style.display = 'block';
+}
+
+function seleccionarCategoriaManualmente(catId, catNombre) {
+    document.getElementById('categoriaId').value = catId;
+    document.getElementById('catSearchInput').value = catNombre;
+    
+    categoriaFueModificadaManualmente = true;
+    
+    const badge = document.getElementById('badgeCatSugerida');
+    if (badge) badge.style.display = 'none';
+
+    document.getElementById('catSinCoincidenciaBox').style.display = 'none';
+    document.getElementById('contenedorNuevaCategoria').style.display = 'none';
+    document.getElementById('inputNuevaCategoriaNombre').value = '';
+    cerrarCatDropdown();
+}
+
+function activarCrearNuevaCategoria() {
+    categoriaFueModificadaManualmente = true;
+    
+    const badge = document.getElementById('badgeCatSugerida');
+    if (badge) badge.style.display = 'none';
+
+    document.getElementById('catSinCoincidenciaBox').style.display = 'none';
+    cerrarCatDropdown();
+
+    const contenedor = document.getElementById('contenedorNuevaCategoria');
+    contenedor.style.display = 'block';
+    
+    const busquedaActual = document.getElementById('catSearchInput').value.trim();
+    const inputNombre = document.getElementById('inputNuevaCategoriaNombre');
+    if (busquedaActual && !categoriasCache.some(c => c.nombre.toLowerCase() === busquedaActual.toLowerCase())) {
+        inputNombre.value = busquedaActual;
+    }
+    inputNombre.focus();
+}
+
+function cancelarNuevaCategoria() {
+    document.getElementById('contenedorNuevaCategoria').style.display = 'none';
+    document.getElementById('inputNuevaCategoriaNombre').value = '';
+    const catId = document.getElementById('categoriaId').value;
+    const cat = categoriasCache.find(c => c.id == catId);
+    document.getElementById('catSearchInput').value = cat ? cat.nombre : '';
+}
+
+function renderizarOpcionesCatDropdown(filtro = '') {
+    const listEl = document.getElementById('catDropdownList');
+    if (!listEl) return;
+
+    const filtroNorm = normalizarTextoBusqueda(filtro);
+    let cats = categoriasCache;
+    if (filtroNorm) {
+        cats = categoriasCache.filter(c => normalizarTextoBusqueda(c.nombre).includes(filtroNorm));
+    }
+
+    let html = '';
+    if (cats.length === 0) {
+        html += `<div style="padding:10px 12px; font-size:12.5px; color:#64748B;">No se encontraron categorías coincidentes.</div>`;
+    } else {
+        html += cats.map(c => `
+            <div class="cat-dropdown-item" onclick="seleccionarCategoriaManualmente(${c.id}, '${escapeHtml(c.nombre)}')">
+                ${safeText(c.nombre)}
+            </div>
+        `).join('');
+    }
+
+    html += `
+        <div class="cat-dropdown-item cat-dropdown-item-new" onclick="activarCrearNuevaCategoria()">
+            <svg class="dt-icon" data-dt-icon="plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>+ Nueva categoría</span>
+        </div>
+    `;
+
+    listEl.innerHTML = html;
+}
+
+function abrirCatDropdown() {
+    const val = document.getElementById('catSearchInput').value;
+    renderizarOpcionesCatDropdown(val);
+    document.getElementById('catDropdownList').style.display = 'block';
+}
+
+function cerrarCatDropdown() {
+    const listEl = document.getElementById('catDropdownList');
+    if (listEl) listEl.style.display = 'none';
+}
+
+function validarYProcesarArchivoImagen(file) {
+    const errorEl = document.getElementById('errorImagenProducto');
+    errorEl.style.display = 'none';
+    errorEl.textContent = '';
+
+    if (!file) return;
+
+    const tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp'];
+    const extsPermitidas = ['.jpg', '.jpeg', '.png', '.webp'];
+    const nombreExt = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+
+    if (!tiposPermitidos.includes(file.type) && !extsPermitidas.includes(nombreExt)) {
+        errorEl.textContent = 'Formato no permitido. Solo se aceptan imágenes JPG, PNG o WEBP.';
+        errorEl.style.display = 'block';
+        document.getElementById('inputImagenProducto').value = '';
+        return;
+    }
+
+    const maxBytes = 2 * 1024 * 1024;
+    if (file.size > maxBytes) {
+        const tamMb = (file.size / (1024 * 1024)).toFixed(2);
+        errorEl.textContent = `La imagen pesa ${tamMb} MB. El tamaño máximo permitido es 2 MB.`;
+        errorEl.style.display = 'block';
+        document.getElementById('inputImagenProducto').value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        document.getElementById('imgPreviewProducto').src = e.target.result;
+        document.getElementById('previewNombreArchivo').textContent = file.name;
+        document.getElementById('previewTamanoArchivo').textContent = `${(file.size / 1024).toFixed(1)} KB · ${file.type.replace('image/', '').toUpperCase()}`;
+        document.getElementById('previewImagenProductoContainer').style.display = 'flex';
+        document.getElementById('dropzoneImagenProducto').style.display = 'none';
+        archivoImagenSeleccionado = file;
+        eliminarImagenSeleccionada = false;
+    };
+    reader.readAsDataURL(file);
+}
+
+function quitarImagenProducto() {
+    archivoImagenSeleccionado = null;
+    eliminarImagenSeleccionada = true;
+    document.getElementById('inputImagenProducto').value = '';
+    document.getElementById('previewImagenProductoContainer').style.display = 'none';
+    document.getElementById('dropzoneImagenProducto').style.display = 'block';
+    const errorEl = document.getElementById('errorImagenProducto');
+    if (errorEl) {
+        errorEl.style.display = 'none';
+        errorEl.textContent = '';
+    }
+}
+
+function renderMiniaturaProducto(p) {
+    const iniciales = obtenerInicialesProducto(p.nombre);
+    const imagenSrc = p.imagen || (typeof FOTOS_EXACTAS_PRODUCTOS !== 'undefined' && FOTOS_EXACTAS_PRODUCTOS[p.codigo] ? FOTOS_EXACTAS_PRODUCTOS[p.codigo] : null);
+
+    if (imagenSrc) {
+        return `
+            <div class="table-prod-img-box" style="position:relative; width:40px; height:40px; border-radius:6px; overflow:hidden; background:#f1f5f9; display:flex; align-items:center; justify-content:center; border:1px solid #e2e8f0;">
+                <img src="${imagenSrc}" alt="${safeText(p.nombre)}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="prod-initials-fallback" style="display:none; width:100%; height:100%; background:#e2e8f0; color:#475569; font-weight:800; font-size:13px; align-items:center; justify-content:center; letter-spacing:0.5px;">${iniciales}</div>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="table-prod-img-box" style="width:40px; height:40px; border-radius:6px; overflow:hidden; background:#e2e8f0; border:1px solid #cbd5e1; display:flex; align-items:center; justify-content:center;">
+            <div class="prod-initials-fallback" style="width:100%; height:100%; background:#e2e8f0; color:#475569; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; letter-spacing:0.5px;">${iniciales}</div>
+        </div>
+    `;
+}
+
+function renderTarjetaImagenProducto(p) {
+    const iniciales = obtenerInicialesProducto(p.nombre);
+    const imagenSrc = p.imagen || (typeof FOTOS_EXACTAS_PRODUCTOS !== 'undefined' && FOTOS_EXACTAS_PRODUCTOS[p.codigo] ? FOTOS_EXACTAS_PRODUCTOS[p.codigo] : null);
+
+    if (imagenSrc) {
+        return `
+            <div style="text-align:center; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:10px; background:#F8FAFC; border-radius:10px; overflow:hidden; border:1px solid #E2E8F0; position:relative;">
+                <img src="${imagenSrc}" alt="${safeText(p.nombre)}" style="max-height:110px; max-width:100%; object-fit:contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="prod-initials-fallback" style="display:none; width:100%; height:100%; background:#e2e8f0; color:#475569; font-weight:800; font-size:26px; align-items:center; justify-content:center; letter-spacing:1px;">${iniciales}</div>
+            </div>
+        `;
+    }
+
+    return `
+        <div style="text-align:center; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:10px; background:#e2e8f0; border-radius:10px; overflow:hidden; border:1px solid #cbd5e1;">
+            <div class="prod-initials-fallback" style="width:100%; height:100%; background:#e2e8f0; color:#475569; font-weight:800; font-size:26px; display:flex; align-items:center; justify-content:center; letter-spacing:1px;">${iniciales}</div>
+        </div>
+    `;
+}
+
+function renderCatalogoB2BImagen(p) {
+    const iniciales = obtenerInicialesProducto(p.nombre);
+    const imagenSrc = p.imagen || (typeof FOTOS_EXACTAS_PRODUCTOS !== 'undefined' && FOTOS_EXACTAS_PRODUCTOS[p.codigo] ? FOTOS_EXACTAS_PRODUCTOS[p.codigo] : null);
+
+    if (imagenSrc) {
+        return `
+            <div style="text-align:center; height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:8px; background:#fff; border-radius:8px; overflow:hidden; border:1px solid #F1F5F9; position:relative;">
+                <img src="${imagenSrc}" alt="${safeText(p.nombre)}" style="max-height:100px; max-width:100%; object-fit:contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display:none; width:100%; height:100%; background:#e2e8f0; color:#475569; font-weight:800; font-size:24px; align-items:center; justify-content:center;">${iniciales}</div>
+            </div>
+        `;
+    }
+
+    return `
+        <div style="text-align:center; height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:8px; background:#e2e8f0; border-radius:8px; overflow:hidden; border:1px solid #cbd5e1;">
+            <div style="width:100%; height:100%; background:#e2e8f0; color:#475569; font-weight:800; font-size:24px; display:flex; align-items:center; justify-content:center;">${iniciales}</div>
+        </div>
+    `;
+}
+
+function cambiarPestanaInventario(pestana) {
+    pestanaInventarioActual = pestana;
+    const btnEx = document.getElementById('tabExistencias');
+    const btnCat = document.getElementById('tabCatalogoMayorista');
+    const vEx = document.getElementById('vistaExistencias');
+    const vCat = document.getElementById('vistaCatalogoMayorista');
+
+    btnEx.classList.remove('active');
+    btnCat.classList.remove('active');
+    vEx.style.display = 'none';
+    vCat.style.display = 'none';
+
+    if (pestana === 'existencias') {
+        btnEx.classList.add('active');
+        vEx.style.display = 'block';
+    } else if (pestana === 'catalogo') {
+        btnCat.classList.add('active');
+        vCat.style.display = 'block';
+        inicializarCatalogoMayorista();
+    }
+}
+
+function inicializarCatalogoMayorista() {
+    const selCat = document.getElementById('b2bFiltroCategoria');
+    if (selCat && categoriasCache.length > 0) {
+        selCat.innerHTML = '<option value="">Todas las categorías</option>' +
+            categoriasCache.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
+    }
+    if (productosB2BSeleccionados.size === 0 && productosCache.length > 0) {
+        productosCache.forEach(p => {
+            if (Number(p.stock) > 0) {
+                productosB2BSeleccionados.add(p.id);
+            }
+        });
+    }
+    renderizarCatalogoMayorista();
+}
+
+function renderizarCatalogoMayorista() {
+    const catId = document.getElementById('b2bFiltroCategoria')?.value || '';
+    const filtroStock = document.getElementById('b2bFiltroStock')?.value || 'con_stock';
+    const tipoPrecios = document.getElementById('b2bTipoPrecios')?.value || 'escalas';
+    const container = document.getElementById('b2bGrillaProductos');
+    if (!container) return;
+
+    let prods = [...productosCache];
+    if (catId) prods = prods.filter(p => p.categoria_id == catId);
+    if (filtroStock === 'con_stock') prods = prods.filter(p => Number(p.stock) > 0);
+
+    const totalDisp = document.getElementById('kpiB2bTotalDisponibles');
+    if (totalDisp) totalDisp.textContent = productosCache.length;
+
+    actualizarContadorMayorista();
+
+    if (prods.length === 0) {
+        container.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted); font-size:13px;">No se encontraron artículos con los filtros seleccionados.</p>';
+        return;
+    }
+
+    container.innerHTML = prods.map(p => {
+        const isSelected = productosB2BSeleccionados.has(p.id);
+        const fotoUrl = obtenerFotoProducto(p.codigo, p.categoria_nombre);
+        const stock = safeNumber(p.stock);
+        const p1 = Number(p.precio);
+        const p6 = (p1 * 0.85).toFixed(2);
+        const p12 = (p1 * 0.70).toFixed(2);
+
+        let preciosHtml = '';
+        if (tipoPrecios === 'escalas') {
+            preciosHtml = `
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:6px 8px; font-size:11px; margin-top:8px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:2px; color:#475569;">
+                        <span>Unitario (1-5u):</span>
+                        <strong style="font-family:var(--font-mono);">${money(p1)}</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:2px; color:#0284C7;">
+                        <span> 6u+ Media (-15%):</span>
+                        <strong style="font-family:var(--font-mono);">S/ ${p6}</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; color:#059669; font-weight:700;">
+                        <span> 12u+ Docena (-30%):</span>
+                        <strong style="font-family:var(--font-mono);">S/ ${p12}</strong>
+                    </div>
+                </div>
+            `;
+        } else if (tipoPrecios === 'mayorista') {
+            preciosHtml = `
+                <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:8px 10px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:11px; font-weight:700; color:#065F46;">Precio Mayorista:</span>
+                    <strong style="font-family:var(--font-mono); font-size:14px; color:#047857;">S/ ${p12}</strong>
+                </div>
+            `;
+        } else {
+            preciosHtml = `
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:11px; font-weight:700; color:#475569;">Precio Regular:</span>
+                    <strong style="font-family:var(--font-mono); font-size:14px; color:#0F172A;">${money(p1)}</strong>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="b2b-card ${isSelected ? 'selected' : ''}" onclick="toggleSeleccionItemMayorista(${p.id})">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="sku-pill-modern" style="font-size:10px;">${safeText(p.codigo)}</span>
+                    <div style="width:20px; height:20px; border-radius:6px; border:2px solid ${isSelected ? '#059669' : '#CBD5E1'}; background:${isSelected ? '#059669' : '#fff'}; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:900;">
+                        ${isSelected ? DTIcons.svg('check') : ''}
+                    </div>
+                </div>
+
+                ${renderCatalogoB2BImagen(p)}
+
+                <div>
+                    <div style="font-size:10.5px; color:#64748B; margin-bottom:2px;">${safeText(p.categoria_nombre, 'General')}</div>
+                    <div style="font-weight:700; font-size:12.5px; color:#0F172A; line-height:1.25; min-height:32px; margin-bottom:4px;">${safeText(p.nombre)}</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:10.5px; color:#64748B;">Disponible:</span>
+                        <strong style="font-family:var(--font-mono); font-size:11.5px; color:${stock <= safeNumber(p.stock_minimo) ? '#DC2626' : '#059669'};">${stock} und.</strong>
+                    </div>
+                </div>
+
+                ${preciosHtml}
+            </div>
+        `;
+    }).join('');
+}
+
+function toggleSeleccionItemMayorista(prodId) {
+    if (productosB2BSeleccionados.has(prodId)) {
+        productosB2BSeleccionados.delete(prodId);
+    } else {
+        productosB2BSeleccionados.add(prodId);
+    }
+    renderizarCatalogoMayorista();
+}
+
+function toggleSeleccionTodoMayorista(seleccionar) {
+    if (seleccionar) {
+        productosCache.forEach(p => productosB2BSeleccionados.add(p.id));
+    } else {
+        productosB2BSeleccionados.clear();
+    }
+    renderizarCatalogoMayorista();
+}
+
+function actualizarContadorMayorista() {
+    const total = productosB2BSeleccionados.size;
+    const badge = document.getElementById('b2bBadgeContador');
+    const kpi = document.getElementById('kpiB2bSeleccionados');
+    const barra = document.getElementById('b2bBarraContador');
+
+    if (badge) badge.textContent = `${total} ítems`;
+    if (kpi) kpi.textContent = total;
+    if (barra) barra.textContent = `${total} artículos seleccionados`;
+}
+
+function compartirCatalogoWhatsApp() {
+    if (productosB2BSeleccionados.size === 0) {
+        mostrarToast('Selecciona al menos un producto para enviar por WhatsApp.', 'error');
+        return;
+    }
+
+    const tipoPrecios = document.getElementById('b2bTipoPrecios')?.value || 'escalas';
+    const mensajeHeader = document.getElementById('b2bMensajeHeader')?.value.trim() || 'Catálogo Mayorista D\'Talles Import';
+    const celular = document.getElementById('b2bCelularWhatsApp')?.value.trim().replace(/\D/g, '');
+
+    const prods = productosCache.filter(p => productosB2BSeleccionados.has(p.id));
+
+    let texto = `${mensajeHeader}\n\n`;
+    texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+    texto += ` *CATÁLOGO DE PRODUCTOS Y PRECIOS*\n`;
+    texto += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+    prods.forEach((p, idx) => {
+        const p1 = Number(p.precio);
+        const p6 = (p1 * 0.85).toFixed(2);
+        const p12 = (p1 * 0.70).toFixed(2);
+        const stock = safeNumber(p.stock);
+
+        texto += `*${idx + 1}. ${p.nombre.toUpperCase()}*\n`;
+        texto += `   🏷️ SKU: \`${p.codigo}\` | Stock: ${stock} und.\n`;
+
+        if (tipoPrecios === 'escalas') {
+            texto += `    Unidad: S/ ${p1.toFixed(2)}\n`;
+            texto += `    *Media Docena (6u+)*: S/ ${p6} (-15%)\n`;
+            texto += `    *Cajón / Docena (12u+)*: S/ ${p12} (-30%)\n\n`;
+        } else if (tipoPrecios === 'mayorista') {
+            texto += `    *Precio Mayorista Docena*: S/ ${p12}\n\n`;
+        } else {
+            texto += `    *Precio Regular*: S/ ${p1.toFixed(2)}\n\n`;
+        }
+    });
+
+    texto += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+    texto += ` *D'TALLES IMPORT S.A.C.* · RUC 20602278043\n`;
+    texto += ` *Tienda Mesa Redonda:* Jr. Cusco 626 Int. E38\n`;
+    texto += ` *Tienda Barrios Altos:* Jr. Andahuaylas 284\n`;
+    texto += ` *Envíos diarios a provincia por Shalom, Marvisur y agencias.*\n`;
+    texto += ` *Pedidos WhatsApp:* 994 821 034 / (01) 428-1920\n`;
+
+    const encoded = encodeURIComponent(texto);
+    let waUrl = `https://wa.me/?text=${encoded}`;
+    if (celular) {
+        const num = celular.startsWith('51') ? celular : `51${celular}`;
+        waUrl = `https://wa.me/${num}?text=${encoded}`;
+    }
+
+    window.open(waUrl, '_blank');
+}
+
+function copiarCatalogoTexto() {
+    if (productosB2BSeleccionados.size === 0) {
+        mostrarToast('Selecciona al menos un producto para copiar.', 'error');
+        return;
+    }
+
+    const tipoPrecios = document.getElementById('b2bTipoPrecios')?.value || 'escalas';
+    const mensajeHeader = document.getElementById('b2bMensajeHeader')?.value.trim() || 'Catálogo Mayorista D\'Talles Import';
+    const prods = productosCache.filter(p => productosB2BSeleccionados.has(p.id));
+
+    let texto = `${mensajeHeader}\n\n`;
+    texto += ` CATÁLOGO DE PRODUCTOS Y PRECIOS MAYORISTAS 2026\n`;
+    texto += `--------------------------------------------------\n\n`;
+
+    prods.forEach((p, idx) => {
+        const p1 = Number(p.precio);
+        const p6 = (p1 * 0.85).toFixed(2);
+        const p12 = (p1 * 0.70).toFixed(2);
+        const stock = safeNumber(p.stock);
+
+        texto += `${idx + 1}. ${p.nombre.toUpperCase()}\n`;
+        texto += `   SKU: ${p.codigo} | Stock: ${stock} und.\n`;
+
+        if (tipoPrecios === 'escalas') {
+            texto += `   - Unidad (1-5u): S/ ${p1.toFixed(2)}\n`;
+            texto += `   - Media Docena (6u+): S/ ${p6}\n`;
+            texto += `   - Cajón Cerrado (12u+): S/ ${p12}\n\n`;
+        } else if (tipoPrecios === 'mayorista') {
+            texto += `   - Precio Mayorista: S/ ${p12}\n\n`;
+        } else {
+            texto += `   - Precio: S/ ${p1.toFixed(2)}\n\n`;
+        }
+    });
+
+    texto += `--------------------------------------------------\n`;
+    texto += `D'TALLES IMPORT S.A.C. · Mesa Redonda & Barrios Altos · Telf: 994 821 034\n`;
+
+    navigator.clipboard.writeText(texto).then(() => {
+        mostrarToast('¡Lista de precios copiada al portapapeles!');
+    }).catch(() => {
+        mostrarToast('Error al copiar texto.', 'error');
+    });
+}
+
+function generarCatalogoPDF() {
+    if (productosB2BSeleccionados.size === 0) {
+        mostrarToast('Selecciona al menos un producto para generar el PDF.', 'error');
+        return;
+    }
+
+    const prods = productosCache.filter(p => productosB2BSeleccionados.has(p.id));
+    const tipoPrecios = document.getElementById('b2bTipoPrecios')?.value || 'escalas';
+    const usuarioNombre = document.querySelector('.user-header-name')?.textContent || 'Ventas Mayoristas';
+    const fechaStr = new Date().toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+    let itemsGridHtml = '';
+    prods.forEach(p => {
+        const fotoUrl = obtenerFotoProducto(p.codigo, p.categoria_nombre);
+        const p1 = Number(p.precio);
+        const p6 = (p1 * 0.85).toFixed(2);
+        const p12 = (p1 * 0.70).toFixed(2);
+        const stock = safeNumber(p.stock);
+
+        itemsGridHtml += `
+            <div class="pdf-product-item">
+                <div class="pdf-product-img-box">
+                    <img src="${fotoUrl}" alt="${p.nombre}" onerror="this.onerror=null; this.src='img/Logo_detalles_import.png';">
+                </div>
+                <div class="pdf-product-details">
+                    <span class="pdf-sku-tag">${p.codigo}</span>
+                    <div class="pdf-product-title">${p.nombre}</div>
+                    <div class="pdf-product-category">${p.categoria_nombre || 'Bazar & Regalos'}</div>
+                    <div class="pdf-stock-line">Disponible: <strong>${stock} und.</strong></div>
+
+                    <div class="pdf-price-table">
+                        <div class="pdf-price-row">
+                            <span>P. Unitario:</span>
+                            <strong>${money(p1)}</strong>
+                        </div>
+                        <div class="pdf-price-row highlight-blue">
+                            <span> Media (6u+):</span>
+                            <strong>S/ ${p6}</strong>
+                        </div>
+                        <div class="pdf-price-row highlight-green">
+                            <span> Docena (12u+):</span>
+                            <strong>S/ ${p12}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    const printDoc = `
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <title>Catálogo Oficial Mayorista &middot; D'Talles Import S.A.C.</title>
+            <style>
+                * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+                body { background: #FFFFFF; color: #0F172A; padding: 10mm; font-size: 11pt; }
+                
+                .pdf-header {
+                    border-bottom: 2.5px solid #0F172A;
+                    padding-bottom: 12px;
+                    margin-bottom: 16px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                }
+                .pdf-company-title {
+                    font-size: 18pt;
+                    font-weight: 900;
+                    color: #0F172A;
+                    letter-spacing: 0.5px;
+                }
+                .pdf-company-sub {
+                    font-size: 8.5pt;
+                    color: #475569;
+                    margin-top: 3px;
+                    line-height: 1.35;
+                }
+                .pdf-doc-badge {
+                    text-align: right;
+                    background: #F8FAFC;
+                    border: 1px solid #CBD5E1;
+                    padding: 8px 14px;
+                    border-radius: 6px;
+                }
+                .pdf-doc-type {
+                    font-size: 10pt;
+                    font-weight: 800;
+                    color: #0284C7;
+                    text-transform: uppercase;
+                }
+                .pdf-doc-date {
+                    font-size: 8.5pt;
+                    color: #64748B;
+                    margin-top: 2px;
+                }
+
+                .pdf-catalog-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 12px;
+                    margin-bottom: 18px;
+                }
+
+                .pdf-product-item {
+                    border: 1px solid #CBD5E1;
+                    border-radius: 8px;
+                    padding: 10px;
+                    page-break-inside: avoid;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    background: #FFFFFF;
+                }
+
+                .pdf-product-img-box {
+                    height: 115px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: #F8FAFC;
+                    border-radius: 6px;
+                    margin-bottom: 8px;
+                    overflow: hidden;
+                }
+                .pdf-product-img-box img {
+                    max-height: 105px;
+                    max-width: 100%;
+                    object-fit: contain;
+                }
+
+                .pdf-sku-tag {
+                    display: inline-block;
+                    font-size: 7.5pt;
+                    font-family: monospace;
+                    font-weight: 800;
+                    background: #E0F2FE;
+                    color: #0369A1;
+                    padding: 2px 6px;
+                    border-radius: 4px;
+                    margin-bottom: 4px;
+                }
+                .pdf-product-title {
+                    font-size: 9.5pt;
+                    font-weight: 700;
+                    color: #0F172A;
+                    line-height: 1.25;
+                    height: 28px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    margin-bottom: 2px;
+                }
+                .pdf-product-category {
+                    font-size: 8pt;
+                    color: #64748B;
+                    margin-bottom: 4px;
+                }
+                .pdf-stock-line {
+                    font-size: 8pt;
+                    color: #475569;
+                    margin-bottom: 6px;
+                    border-top: 1px dashed #E2E8F0;
+                    padding-top: 4px;
+                }
+
+                .pdf-price-table {
+                    background: #F8FAFC;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 6px;
+                    padding: 4px 6px;
+                    font-size: 8pt;
+                }
+                .pdf-price-row {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 2px 0;
+                    color: #475569;
+                }
+                .pdf-price-row.highlight-blue {
+                    color: #0284C7;
+                    font-weight: 700;
+                }
+                .pdf-price-row.highlight-green {
+                    color: #059669;
+                    font-weight: 800;
+                    border-top: 1px solid #E2E8F0;
+                    margin-top: 2px;
+                    padding-top: 2px;
+                }
+
+                .pdf-footer {
+                    border-top: 2px solid #0F172A;
+                    padding-top: 10px;
+                    margin-top: 16px;
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 8pt;
+                    color: #475569;
+                    page-break-inside: avoid;
+                }
+                .pdf-terms {
+                    max-width: 60%;
+                    line-height: 1.35;
+                }
+                .pdf-signatures {
+                    text-align: right;
+                    line-height: 1.35;
+                }
+
+                @media print {
+                    body { padding: 5mm; }
+                    @page { size: A4 portrait; margin: 8mm; }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="pdf-header">
+                <div>
+                    <div class="pdf-company-title">D'TALLES IMPORT S.A.C.</div>
+                    <div class="pdf-company-sub">
+                        R.U.C. N° 20602278043 &middot; Importaciones Directas de Fábrica (China / Callao)<br>
+                        Sede Central: Av. España 782 Dpto 701, Breña &middot; Tiendas: Jr. Cusco 626 (Mesa Redonda) &middot; Jr. Andahuaylas 284 (Barrios Altos)<br>
+                        Central de Pedidos: (01) 428-1920 &middot; WhatsApp Mayorista: 994 821 034
+                    </div>
+                </div>
+                <div class="pdf-doc-badge">
+                    <div class="pdf-doc-type">Catálogo Mayorista B2B</div>
+                    <div class="pdf-doc-date">Emisión: ${fechaStr}</div>
+                    <div class="pdf-doc-date">Ítems: <strong>${prods.length} productos</strong></div>
+                </div>
+            </div>
+
+            <div class="pdf-catalog-grid">
+                ${itemsGridHtml}
+            </div>
+
+            <div class="pdf-footer">
+                <div class="pdf-terms">
+                    <strong>CONDICIONES COMERCIALES MAYORISTAS:</strong><br>
+                    • Precios incluyen IGV (Factura o Boleta Electrónica).<br>
+                    • Despachos diarios a todo el Perú por agencias de carga (Shalom, Marvisur, Flores Carga, etc.).<br>
+                    • Cuentas Corrientes BCP, Interbank y BBVA a nombre de D'Talles Import S.A.C.<br>
+                    • Precios y stock válidos hasta agotar existencias en almacén.
+                </div>
+                <div class="pdf-signatures">
+                    <strong>EMISOR COMERCIAL:</strong> ${usuarioNombre}<br>
+                    <strong>D'TALLES IMPORT S.A.C.</strong><br>
+                    <em>Importador &amp; Distribuidor Mayorista</em>
+                </div>
+            </div>
+        </body>
+        </html>
+    `;
+
+    let iframe = document.getElementById('iframeCatalogoPdfPrint');
+    if (iframe) iframe.remove();
+
+    iframe = document.createElement('iframe');
+    iframe.id = 'iframeCatalogoPdfPrint';
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(printDoc);
+    doc.close();
+
+    iframe.onload = () => {
+        setTimeout(() => {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+        }, 300);
+    };
+
+    mostrarToast(`Generando Catálogo PDF con fotos para ${prods.length} productos...`);
+}
+
+// Reloj y fecha en vivo
+function actualizarFechaCabecera() {
+    const ahora = new Date();
+    const opciones = { 
+        weekday: 'short', 
+        day: 'numeric', 
+        month: 'short', 
+        year: 'numeric', 
+        hour: 'numeric', 
+        minute: '2-digit', 
+        hour12: true 
+    };
+    let formatted = ahora.toLocaleString('es-PE', opciones);
+    formatted = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    const badge = document.getElementById('currentDateFormatted');
+    if (badge) badge.textContent = formatted;
+}
+
+function cambiarModoVista(modo) {
+    modoVistaActual = modo;
+    const btnT = document.getElementById('btnVistaTabla');
+    const btnC = document.getElementById('btnVistaTarjetas');
+    const cTabla = document.getElementById('contenedorVistaTabla');
+    const cTarj = document.getElementById('contenedorVistaTarjetas');
+
+    if (modo === 'tabla') {
+        btnT.classList.add('active');
+        btnC.classList.remove('active');
+        cTabla.style.display = 'block';
+        cTarj.style.display = 'none';
+    } else {
+        btnT.classList.remove('active');
+        btnC.classList.add('active');
+        cTabla.style.display = 'none';
+        cTarj.style.display = 'grid';
+    }
+    renderizarProductosFiltrados();
+}
+
+async function cargarCategorias() {
+    try {
+        const res = await fetch('/api/productos/categorias');
+        categoriasCache = await res.json();
+        const selFiltro = document.getElementById('filtroCategoria');
+        const selModal = document.getElementById('categoriaId');
+
+        selFiltro.innerHTML = '<option value="">Todas las categorías</option>' +
+            categoriasCache.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
+
+        if (selModal) {
+            selModal.innerHTML = '<option value="">-- Seleccionar categoría --</option>' +
+                categoriasCache.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
+        }
+
+        renderizarOpcionesCatDropdown();
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+let _productosRequest = 0;
+async function cargarProductos() {
+    const requestId = ++_productosRequest;
+    const tbody = document.getElementById('tablaProductos');
+    const cards = document.getElementById('contenedorVistaTarjetas');
+    const params = new URLSearchParams();
+    const q = document.getElementById('busqueda').value;
+    const cat = document.getElementById('filtroCategoria').value;
+    if (q) params.set('q', q);
+    if (cat) params.set('categoria', cat);
+    tbody.dataset.loadState = 'loading';
+    tbody.setAttribute('aria-busy', 'true');
+    cards.setAttribute('aria-busy', 'true');
+    tbody.innerHTML = '<tr><td colspan="12" class="table-state" role="status">Cargando productos…</td></tr>';
+    cards.innerHTML = '<p class="table-state" role="status">Cargando productos…</p>';
+    document.getElementById('paginacionTexto').textContent = 'Cargando productos…';
+    document.getElementById('paginacionBotones').innerHTML = '';
+    document.getElementById('totalRegistrosBadge').textContent = 'Consultando…';
+    ['kpiVentasDia','kpiTotalProds','kpiStockBajoCount','kpiVentasMesVal'].forEach(id => document.getElementById(id).textContent = '—');
+    document.getElementById('stockAgotadoTexto').textContent = 'Consultando existencias…';
+    try {
+        const res = await fetch('/api/productos?' + params.toString());
+        if (!res.ok) throw new Error('No se pudo consultar el inventario.');
+        const productos = await res.json();
+        if (!Array.isArray(productos)) throw new Error('Respuesta de inventario inválida.');
+        if (requestId !== _productosRequest) return;
+        productosCache = productos;
+        tbody.dataset.loadState = 'ready';
+        actualizarKpisInventario(productosCache);
+        paginaActual = 1;
+        const selectAll = document.getElementById('chkSelectAll');
+        if (selectAll) selectAll.checked = false;
+        renderizarProductosFiltrados();
+    } catch (e) {
+        if (requestId !== _productosRequest) return;
+        tbody.dataset.loadState = 'error';
+        productosCache = [];
+        listaProductosFiltrados = [];
+        const error = '<span>No se pudo cargar el inventario. Revisa la conexión e inténtalo nuevamente.</span> <button type="button" class="btn btn-outline" onclick="cargarProductos()">Reintentar</button>';
+        tbody.innerHTML = `<tr><td colspan="12" class="table-state state-error" role="alert">${error}</td></tr>`;
+        cards.innerHTML = `<div class="table-state state-error" role="alert">${error}</div>`;
+        document.getElementById('totalRegistrosBadge').textContent = 'Datos no disponibles';
+        document.getElementById('paginacionTexto').textContent = 'Consulta no disponible';
+        document.getElementById('stockAgotadoTexto').textContent = 'Existencias no disponibles';
+    } finally {
+        if (requestId === _productosRequest) {
+            tbody.setAttribute('aria-busy', 'false');
+            cards.setAttribute('aria-busy', 'false');
+        }
+    }
+}
+
+function actualizarKpisInventario(prods) {
+    const totalSkus = prods.length;
+    const totalProdsEl = document.getElementById('kpiTotalProds');
+    if (totalProdsEl) totalProdsEl.textContent = totalSkus;
+    
+    const stockBajo = prods.filter(p => Number(p.stock) > 0 && Number(p.stock) <= Number(p.stock_minimo)).length;
+    const stockBajoEl = document.getElementById('kpiStockBajoCount');
+    if (stockBajoEl) stockBajoEl.textContent = stockBajo;
+
+    const stockTotal = prods.reduce((acc, p) => acc + Number(p.stock || 0), 0);
+    const valorCosto = prods.reduce((acc, p) => acc + (Number(p.stock || 0) * Number(p.costo || 0)), 0);
+
+    document.getElementById('kpiVentasDia').textContent = `${stockTotal.toLocaleString('es-PE')} und.`;
+    document.getElementById('stockAgotadoTexto').textContent = (prods.filter(p => Number(p.stock) <= 0).length === 1 ? '1 producto agotado' : `${prods.filter(p => Number(p.stock) <= 0).length} productos agotados`);
+    const ventasMesEl = document.getElementById('kpiVentasMesVal');
+    if (ventasMesEl) {
+        ventasMesEl.textContent = money(valorCosto);
+    }
+}
+
+function filtrarEstadoDirecto(estado) {
+    const sel = document.getElementById('filtroEstado');
+    if (sel) {
+        sel.value = estado;
+        paginaActual = 1;
+        renderizarProductosFiltrados();
+    }
+}
+
+function renderizarProductosFiltrados() {
+    if (document.getElementById('tablaProductos').dataset.loadState !== 'ready') return;
+    const est = document.getElementById('filtroEstado').value;
+    let prods = [...productosCache];
+
+    if (est === 'optimo') prods = prods.filter(p => Number(p.stock) > Number(p.stock_minimo));
+    if (est === 'bajo') prods = prods.filter(p => Number(p.stock) <= Number(p.stock_minimo) && Number(p.stock) > 0);
+    if (est === 'agotado') prods = prods.filter(p => Number(p.stock) <= 0);
+
+    listaProductosFiltrados = prods;
+    document.getElementById('totalRegistrosBadge').textContent = `${prods.length} productos`;
+
+    if (modoVistaActual === 'tabla') {
+        renderTabla(prods);
+    } else {
+        renderTarjetas(prods);
+    }
+}
+
+function irAPagina(numPagina) {
+    const totalPaginas = Math.ceil(listaProductosFiltrados.length / itemsPorPagina) || 1;
+    if (numPagina < 1 || numPagina > totalPaginas) return;
+    paginaActual = numPagina;
+    renderTabla(listaProductosFiltrados);
+}
+
+function toggleSelectAllItems(chk) {
+    const chks = document.querySelectorAll('.row-chk-item');
+    chks.forEach(c => c.checked = chk.checked);
+}
+
+function renderTabla(prods) {
+    const tbody = document.getElementById('tablaProductos');
+    if (prods.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:36px; color:var(--text-muted);">No hay productos para estos filtros. Prueba otra búsqueda o categoría.</td></tr>';
+        document.getElementById('paginacionTexto').textContent = 'Mostrando 0 de 0 productos';
+        document.getElementById('paginacionBotones').innerHTML = '';
+        return;
+    }
+
+    const totalPaginas = Math.ceil(prods.length / itemsPorPagina);
+    if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+    
+    const start = (paginaActual - 1) * itemsPorPagina;
+    const end = start + itemsPorPagina;
+    const prodsPagina = prods.slice(start, end);
+
+    tbody.innerHTML = prodsPagina.map((p, idx) => {
+        const rowNumber = start + idx + 1;
+        const stock = safeNumber(p.stock);
+        const stockMin = safeNumber(p.stock_minimo);
+        const costo = safeNumber(p.costo);
+        const precio = safeNumber(p.precio);
+        const margen = costo > 0 ? (((precio - costo) / costo) * 100).toFixed(1) : '0.0';
+
+        let statusHtml = '<span class="status-pill-modern ok"><span class="status-icon" aria-hidden="true"><svg class="dt-icon" data-dt-icon="check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span> &Oacute;ptimo</span>';
+        if (stock <= 0) {
+            statusHtml = '<span class="status-pill-modern danger"><span class="status-icon" aria-hidden="true"><svg class="dt-icon" data-dt-icon="package-x" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /><path d="m17 13 5 5m-5 0 5-5" /></svg></span> Agotado</span>';
+        } else if (stock <= stockMin) {
+            statusHtml = '<span class="status-pill-modern alert"><span class="status-icon" aria-hidden="true"><svg class="dt-icon" data-dt-icon="triangle-alert" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg></span> Stock Bajo</span>';
+        }
+
+        const fotoUrl = obtenerFotoProducto(p.codigo, p.categoria_nombre);
+
+        return `
+            <tr>
+                <td style="text-align:center;">
+                    <input type="checkbox" class="row-chk-item" value="${p.id}" style="cursor:pointer;">
+                </td>
+                <td style="color:#94A3B8; font-weight:700; font-size:12.5px;">${rowNumber}</td>
+                <td>
+                    ${renderMiniaturaProducto(p)}
+                </td>
+                <td>
+                    <div>
+                        <div style="font-weight:700; color:#0F172A; font-size:13.5px;">${safeText(p.nombre)}</div>
+                        <div style="font-size:11px; color:#64748B; margin-top:1px;">M&iacute;nimo requerido: ${stockMin} und.</div>
+                    </div>
+                </td>
+                <td>
+                    <span class="sku-pill-modern">${safeText(p.codigo)}</span>
+                </td>
+                <td>
+                    <span style="font-size:13px; color:#334155; font-weight:500;">${safeText(p.categoria_nombre, 'Accesorios de Bar')}</span>
+                </td>
+                <td style="font-family:var(--font-mono); font-size:13px; color:#64748B;">${safeMoney(p.costo)}</td>
+                <td style="font-family:var(--font-mono); font-weight:800; color:#0F172A; font-size:13.5px;">${safeMoney(p.precio)}</td>
+                <td>
+                    <span class="margin-pill-modern">+${margen}%</span>
+                </td>
+                <td>
+                    <strong style="font-family:var(--font-mono); font-size:13.5px; color:${stock <= stockMin ? '#DC2626' : '#0F172A'};">
+                        ${stock.toLocaleString()} <span style="font-size:11px; font-weight:500; color:#64748B;">und.</span>
+                    </strong>
+                </td>
+                <td>${statusHtml}</td>
+                <td style="text-align:right;">
+                    <div style="display:inline-flex; gap:6px; align-items:center;">
+                        <button type="button" class="op-btn-modern" onclick="abrirModalBarcode(${p.id})" title="Ver etiquetas" aria-label="Ver etiquetas">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="barcode" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14" /><path d="M8 5v14" /><path d="M12 5v14" /><path d="M17 5v14" /><path d="M21 5v14" /></svg>
+                        </button>
+                        <button type="button" class="op-btn-modern" onclick="abrirModal(${p.id})" title="Editar producto" aria-label="Editar producto">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="pencil" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                        </button>
+                        <a href="kardex.html?sku=${encodeURIComponent(p.codigo)}" class="op-btn-modern" title="Ver Kardex" aria-label="Ver Kardex">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="notebook-tabs" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></svg>
+                        </a>
+                        <button type="button" class="op-btn-modern danger" onclick="eliminarProducto(${p.id})" title="Dar de baja" aria-label="Dar de baja">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="trash-2" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    // Actualizar paginación
+    const showingStart = start + 1;
+    const showingEnd = Math.min(end, prods.length);
+    document.getElementById('paginacionTexto').textContent = `Mostrando ${showingStart} - ${showingEnd} de ${prods.length} productos`;
+
+    let btnsHtml = `
+        <button class="inv-page-btn ${paginaActual === 1 ? 'disabled' : ''}" onclick="irAPagina(${paginaActual - 1})">&lt;</button>
+    `;
+
+    for (let i = 1; i <= totalPaginas; i++) {
+        if (i === 1 || i === totalPaginas || (i >= paginaActual - 2 && i <= paginaActual + 2)) {
+            btnsHtml += `<button class="inv-page-btn ${i === paginaActual ? 'active' : ''}" onclick="irAPagina(${i})">${i}</button>`;
+        } else if (i === paginaActual - 3 || i === paginaActual + 3) {
+            btnsHtml += `<span style="padding:0 4px; color:#94A3B8;">...</span>`;
+        }
+    }
+
+    btnsHtml += `
+        <button class="inv-page-btn ${paginaActual === totalPaginas ? 'disabled' : ''}" onclick="irAPagina(${paginaActual + 1})">&gt;</button>
+    `;
+
+    document.getElementById('paginacionBotones').innerHTML = btnsHtml;
+}
+
+function renderTarjetas(prods) {
+    const container = document.getElementById('contenedorVistaTarjetas');
+    if (prods.length === 0) {
+        container.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">No hay productos para estos filtros. Prueba otra búsqueda o categoría.</p>';
+        return;
+    }
+
+    container.innerHTML = prods.map(p => {
+        const fotoUrl = obtenerFotoProducto(p.codigo, p.categoria_nombre);
+        const stock = safeNumber(p.stock);
+        const stockMin = safeNumber(p.stock_minimo);
+
+        return `
+            <div class="catalog-grid-card">
+                ${renderTarjetaImagenProducto(p)}
+                <div style="margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="sku-pill-modern" style="font-size:11px;">${safeText(p.codigo)}</span>
+                    </div>
+                    <div style="font-family:var(--font-main); font-weight:700; font-size:13.5px; color:#0F172A; line-height:1.3; margin-top:6px; min-height:36px;">${safeText(p.nombre)}</div>
+                    <div style="font-size:11.5px; color:#64748B; margin-top:2px;">${safeText(p.categoria_nombre, 'Bazar')}</div>
+                </div>
+                <div style="border-top:1px solid #E2E8F0; padding-top:10px; margin-top:6px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span style="font-size:11.5px; color:#64748B;">Stock Almacén:</span>
+                        <strong style="font-family:var(--font-mono); color:${stock <= stockMin ? '#DC2626' : '#0F172A'}; font-size:13px;">${stock} und.</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <span style="font-size:11.5px; color:#64748B;">Precio Venta:</span>
+                        <strong style="font-family:var(--font-mono); color:#0F172A; font-size:14px; font-weight:800;">${safeMoney(p.precio)}</strong>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn btn-outline" style="flex:1; padding:6px 0; font-size:11.5px; text-align:center;" onclick="abrirModalBarcode(${p.id})">
+                            Barcode
+                        </button>
+                        <a href="kardex.html?sku=${encodeURIComponent(p.codigo)}" class="btn btn-outline" style="flex:1; padding:6px 0; font-size:11.5px; text-align:center; text-decoration:none;">
+                            Kardex
+                        </a>
+                        <button type="button" class="btn btn-outline" style="padding:6px 8px; font-size:11.5px;" onclick="abrirModal(${p.id})">
+                            <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="pencil" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+let _productoBarcodeSeleccionado = null;
+
+function abrirModalBarcode(prodId) {
+    const p = productosCache.find(it => it.id === prodId);
+    if (!p) return;
+
+    _productoBarcodeSeleccionado = p;
+    const codigoBarra = p.codigo_barra || p.codigo;
+
+    document.getElementById('barcodeLabelNombre').textContent = p.nombre;
+    document.getElementById('barcodeLabelSku').textContent = `SKU: ${p.codigo}`;
+    document.getElementById('barcodeLabelPrecio').textContent = safeMoney(p.precio);
+    document.getElementById('barcodeSvgContainer').innerHTML = generarSvgCodigoBarras(codigoBarra, { alto: 44, anchoModulo: 1.5, incluirTexto: true });
+    document.getElementById('modalBarcode').style.display = 'flex';
+}
+
+function cerrarModalBarcode() {
+    document.getElementById('modalBarcode').style.display = 'none';
+    _productoBarcodeSeleccionado = null;
+}
+
+function imprimirStickerBarcodeActual() {
+    if (!_productoBarcodeSeleccionado) return;
+    imprimirEtiquetasCodigoBarras([_productoBarcodeSeleccionado], { copias: 1, formato: 'INDIVIDUAL' });
+}
+
+// BATCH / LOTE DE CÓDIGOS DE BARRA
+function abrirModalLoteBarcode() {
+    const selCat = document.getElementById('loteCategoriaSelect');
+    selCat.innerHTML = '<option value="">Todas las categorías</option>' +
+        categoriasCache.map(c => `<option value="${c.id}">${c.nombre}</option>`).join('');
+
+    actualizarListaLoteBarcode();
+    document.getElementById('modalLoteBarcode').style.display = 'flex';
+}
+
+function cerrarModalLoteBarcode() {
+    document.getElementById('modalLoteBarcode').style.display = 'none';
+}
+
+function actualizarListaLoteBarcode() {
+    const catId = document.getElementById('loteCategoriaSelect').value;
+    let prods = productosCache;
+    if (catId) {
+        prods = prods.filter(p => p.categoria_id == catId);
+    }
+
+    const container = document.getElementById('loteProductosChecklist');
+    container.innerHTML = prods.map(p => `
+        <label style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-bottom:1px solid #E2E8F0; cursor:pointer; font-size:12.5px;">
+            <input type="checkbox" class="lote-chk-prod" value="${p.id}" checked onchange="actualizarContadorLoteBarcode()">
+            <span style="font-family:var(--font-mono); font-weight:700; color:#0284C7; min-width:80px;">${p.codigo}</span>
+            <span style="flex:1; font-weight:600; color:#0F172A;">${p.nombre}</span>
+            <span style="font-family:var(--font-mono); color:#475569;">${safeMoney(p.precio)}</span>
+        </label>
+    `).join('');
+
+    actualizarContadorLoteBarcode();
+}
+
+function seleccionarTodosLoteBarcode(sel) {
+    const chks = document.querySelectorAll('.lote-chk-prod');
+    chks.forEach(c => c.checked = sel);
+    actualizarContadorLoteBarcode();
+}
+
+function actualizarContadorLoteBarcode() {
+    const seleccionados = document.querySelectorAll('.lote-chk-prod:checked').length;
+    document.getElementById('loteContadorSeleccion').textContent = `${seleccionados} artículos seleccionados`;
+}
+
+function ejecutarImpresionLoteBarcode() {
+    const chks = document.querySelectorAll('.lote-chk-prod:checked');
+    if (chks.length === 0) {
+        mostrarToast('Selecciona al menos un artículo para imprimir.', 'error');
+        return;
+    }
+
+    const ids = Array.from(chks).map(c => Number(c.value));
+    const prodsParaImprimir = productosCache.filter(p => ids.includes(p.id));
+    const copias = Number(document.getElementById('loteCopiasPorItem').value) || 1;
+
+    cerrarModalLoteBarcode();
+    imprimirEtiquetasCodigoBarras(prodsParaImprimir, { copias, formato: 'A4_GRID' });
+    mostrarToast(`Generando hoja de etiquetas para ${prodsParaImprimir.length} productos...`);
+}
+
+// ASISTENTE DE REABASTECIMIENTO
+function abrirModalReabastecimiento() {
+    const criticos = productosCache.filter(p => Number(p.stock) <= Number(p.stock_minimo) || Number(p.stock) <= 5);
+    const tbody = document.getElementById('tablaSugerenciasReabastecimiento');
+    let totalInversion = 0;
+
+    if (criticos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Stock de todos los artículos en nivel óptimo.</td></tr>';
+    } else {
+        tbody.innerHTML = criticos.map(p => {
+            const stockActual = Number(p.stock);
+            const stockMin = Number(p.stock_minimo);
+            const pedidoSugerido = Math.max((stockMin * 4) - stockActual, 12);
+            const costo = Number(p.costo) || 0;
+            const inversion = pedidoSugerido * costo;
+            totalInversion += inversion;
+
+            return `
+                <tr>
+                    <td><strong>${p.nombre}</strong></td>
+                    <td><span class="sku-pill-modern">${p.codigo}</span></td>
+                    <td style="color:${stockActual <= 0 ? '#DC2626' : '#D97706'}; font-weight:800;">${stockActual} und.</td>
+                    <td>${stockMin} und.</td>
+                    <td><strong style="color:#059669;">+${pedidoSugerido} und.</strong></td>
+                    <td style="font-family:var(--font-mono);">${money(costo)}</td>
+                    <td style="font-family:var(--font-mono); font-weight:700; color:var(--text-heading);">${money(inversion)}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    document.getElementById('totalInversionReabastecimiento').textContent = money(totalInversion);
+    document.getElementById('modalReabastecimiento').style.display = 'flex';
+}
+
+function cerrarModalReabastecimiento() {
+    document.getElementById('modalReabastecimiento').style.display = 'none';
+}
+
+// INFORME OFICIAL VALORIZADO
+function abrirModalInformeValorizado() {
+    document.getElementById('infFechaHora').textContent = `Generado el: ${new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' })}`;
+    document.getElementById('infTotalSkus').textContent = productosCache.length;
+    const stockTotal = productosCache.reduce((acc, p) => acc + Number(p.stock || 0), 0);
+    const valorTotal = productosCache.reduce((acc, p) => acc + (Number(p.stock || 0) * Number(p.costo || 0)), 0);
+
+    document.getElementById('infStockTotal').textContent = `${stockTotal.toLocaleString()} und.`;
+    document.getElementById('infValorTotal').textContent = money(valorTotal);
+
+    const tbody = document.getElementById('infTablaCategorias');
+    tbody.innerHTML = categoriasCache.map(c => `
+        <tr>
+            <td><strong>${c.nombre}</strong></td>
+            <td>${c.total_productos || 0} modelos</td>
+            <td>${Number(c.stock_total || 0).toLocaleString()} und.</td>
+            <td style="text-align:right; font-weight:700; font-family:var(--font-mono);">${money(c.valor_total || 0)}</td>
+        </tr>
+    `).join('');
+
+    document.getElementById('modalInformeValorizado').style.display = 'flex';
+}
+
+function cerrarModalInformeValorizado() {
+    document.getElementById('modalInformeValorizado').style.display = 'none';
+}
+
+function imprimirInformeValorizadoPDF() {
+    const usuarioNombre = document.querySelector('.user-header-name')?.textContent || 'Administrador General';
+    const stockTotal = productosCache.reduce((acc, p) => acc + Number(p.stock || 0), 0);
+    const valorTotal = productosCache.reduce((acc, p) => acc + (Number(p.stock || 0) * Number(p.costo || 0)), 0);
+    const ventaEstimada = productosCache.reduce((acc, p) => acc + (Number(p.stock || 0) * Number(p.precio || 0)), 0);
+
+    const filas = categoriasCache.map(c => [
+        `<strong>${c.nombre}</strong>`,
+        `${c.total_productos || 0} modelos`,
+        `<strong>${Number(c.stock_total || 0).toLocaleString()} und.</strong>`,
+        `<strong style="font-family:'JetBrains Mono',monospace;">${money(c.valor_total || 0)}</strong>`
+    ]);
+
+    filas.push([
+        '<strong style="text-transform:uppercase;">TOTAL VALORIZADO ALMACÉN</strong>',
+        `<strong>${productosCache.length} modelos</strong>`,
+        `<strong>${stockTotal.toLocaleString()} und.</strong>`,
+        `<strong style="font-family:'JetBrains Mono',monospace; font-size:10.5pt; color:#111827;">${money(valorTotal)}</strong>`
+    ]);
+
+    imprimirDocumentoCorporativo({
+        titulo: 'INFORME OFICIAL DE EXISTENCIAS VALORIZADAS',
+        subtitulo: 'D\'Talles Import S.A.C. · Almacén Central · Consolidado General por Línea Comercial',
+        tipoDocumento: 'BALANCE DE EXISTENCIAS',
+        codigoDoc: 'INF-STK-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)),
+        usuarioEmisor: usuarioNombre,
+        kpis: [
+            { label: 'Total Modelos / SKUs', val: `${productosCache.length} ítems`, sub: 'Artículos activos' },
+            { label: 'Stock Total Físico', val: `${stockTotal.toLocaleString()} und.`, sub: 'Unidades en estantes' },
+            { label: 'Valorización al Costo', val: money(valorTotal), sub: 'Capital contable (S/)' },
+            { label: 'Valor Estimado de Venta', val: money(ventaEstimada), sub: 'Proyección comercial' }
+        ],
+        columnas: ['FAMILIA / LÍNEA COMERCIAL', 'MODELOS CATALOGADOS', 'STOCK FÍSICO CUSTODIADO', 'VALORIZACIÓN TOTAL (S/)'],
+        filas: filas,
+        firmas: [
+            { cargo: 'Jefe de Almacén Central', nombre: 'Custodia & Control' },
+            { cargo: 'Auditor Contable / Sistemas', nombre: 'V°B° Auditoría General' },
+            { cargo: 'Gerencia General', nombre: 'Dirección de Operaciones' }
+        ]
+    });
+}
+
+function abrirModal(id = null) {
+    document.getElementById('modalOverlay').style.display = 'flex';
+    cerrarCatDropdown();
+    
+    archivoImagenSeleccionado = null;
+    eliminarImagenSeleccionada = false;
+    document.getElementById('inputImagenProducto').value = '';
+    const errImg = document.getElementById('errorImagenProducto');
+    if (errImg) {
+        errImg.style.display = 'none';
+        errImg.textContent = '';
+    }
+
+    if (id) {
+        document.getElementById('modalTitulo').textContent = 'Editar Artículo';
+        const p = productosCache.find(it => it.id === id);
+        if (!p) return;
+        document.getElementById('productoId').value = p.id;
+        document.getElementById('codigo').value = safeText(p.codigo, '');
+        document.getElementById('codigo_barra').value = safeText(p.codigo_barra, p.codigo || '');
+        document.getElementById('nombre').value = safeText(p.nombre, '');
+        document.getElementById('categoriaId').value = p.categoria_id;
+        
+        const cat = categoriasCache.find(c => c.id == p.categoria_id);
+        document.getElementById('catSearchInput').value = cat ? cat.nombre : '';
+
+        categoriaFueModificadaManualmente = true;
+        const badge = document.getElementById('badgeCatSugerida');
+        if (badge) badge.style.display = 'none';
+        const boxSinCoinc = document.getElementById('catSinCoincidenciaBox');
+        if (boxSinCoinc) boxSinCoinc.style.display = 'none';
+        const contNueva = document.getElementById('contenedorNuevaCategoria');
+        if (contNueva) contNueva.style.display = 'none';
+        document.getElementById('inputNuevaCategoriaNombre').value = '';
+
+        document.getElementById('costo').value = safeNumber(p.costo, 0).toFixed(2);
+        document.getElementById('precio').value = safeNumber(p.precio, 0).toFixed(2);
+        document.getElementById('stock').value = safeNumber(p.stock, 0);
+        document.getElementById('stockMinimo').value = safeNumber(p.stock_minimo, 3);
+
+        if (p.imagen) {
+            document.getElementById('imgPreviewProducto').src = p.imagen;
+            document.getElementById('previewNombreArchivo').textContent = 'Imagen registrada en el catálogo';
+            document.getElementById('previewTamanoArchivo').textContent = p.imagen.split('/').pop();
+            document.getElementById('previewImagenProductoContainer').style.display = 'flex';
+            document.getElementById('dropzoneImagenProducto').style.display = 'none';
+        } else {
+            document.getElementById('previewImagenProductoContainer').style.display = 'none';
+            document.getElementById('dropzoneImagenProducto').style.display = 'block';
+        }
+    } else {
+        document.getElementById('modalTitulo').textContent = 'Nuevo Artículo';
+        document.getElementById('formProducto').reset();
+        document.getElementById('productoId').value = '';
+        document.getElementById('codigo_barra').value = '';
+        document.getElementById('costo').value = '0.00';
+        document.getElementById('stockMinimo').value = '3';
+        document.getElementById('categoriaId').value = '';
+        document.getElementById('catSearchInput').value = '';
+
+        categoriaFueModificadaManualmente = false;
+        const badge = document.getElementById('badgeCatSugerida');
+        if (badge) badge.style.display = 'none';
+        const boxSinCoinc = document.getElementById('catSinCoincidenciaBox');
+        if (boxSinCoinc) boxSinCoinc.style.display = 'none';
+        const contNueva = document.getElementById('contenedorNuevaCategoria');
+        if (contNueva) contNueva.style.display = 'none';
+        document.getElementById('inputNuevaCategoriaNombre').value = '';
+
+        document.getElementById('previewImagenProductoContainer').style.display = 'none';
+        document.getElementById('dropzoneImagenProducto').style.display = 'block';
+    }
+}
+
+function cerrarModal() {
+    document.getElementById('modalOverlay').style.display = 'none';
+    cerrarCatDropdown();
+    archivoImagenSeleccionado = null;
+    eliminarImagenSeleccionada = false;
+    document.getElementById('inputImagenProducto').value = '';
+    const errImg = document.getElementById('errorImagenProducto');
+    if (errImg) {
+        errImg.style.display = 'none';
+        errImg.textContent = '';
+    }
+}
+
+function abrirModalAjuste() {
+    const sel = document.getElementById('ajusteProductoSelect');
+    sel.innerHTML = '<option value="">-- Elige un producto --</option>' +
+        productosCache.map(p => `<option value="${p.id}" data-stock="${p.stock}">[${p.codigo}] ${p.nombre} (Stock: ${p.stock})</option>`).join('');
+    document.getElementById('ajusteStockSistema').value = '0 und.';
+    document.getElementById('ajusteNuevoStock').value = '';
+    document.getElementById('ajusteMotivo').value = '';
+    document.getElementById('modalAjusteOverlay').style.display = 'flex';
+}
+
+function cerrarModalAjuste() {
+    document.getElementById('modalAjusteOverlay').style.display = 'none';
+}
+
+function actualizarStockActualAjuste() {
+    const sel = document.getElementById('ajusteProductoSelect');
+    const opt = sel.options[sel.selectedIndex];
+    const stock = opt ? opt.getAttribute('data-stock') || '0' : '0';
+    document.getElementById('ajusteStockSistema').value = `${stock} und.`;
+}
+
+document.getElementById('formAjusteStock').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const producto_id = document.getElementById('ajusteProductoSelect').value;
+    const nuevo_stock = document.getElementById('ajusteNuevoStock').value;
+    const motivo_ajuste = document.getElementById('ajusteMotivo').value;
+
+    if (!producto_id) {
+        alert('Selecciona un artículo para ajustar.');
+        return;
+    }
+
+    try {
+        const res = await fetch('/api/inventario/ajuste', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ producto_id, nuevo_stock, motivo_ajuste })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al aplicar ajuste.');
+
+        cerrarModalAjuste();
+        mostrarToast('¡Ajuste de inventario aplicado y auditado con éxito!');
+        cargarProductos();
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+function exportarInventario() {
+    if (productosCache.length === 0) {
+        mostrarToast('No hay productos para exportar.', 'error');
+        return;
+    }
+
+    const headers = [
+        'CÓDIGO SKU',
+        'DESCRIPCIÓN DEL ARTÍCULO',
+        'CATEGORÍA',
+        'COSTO UNITARIO (S/)',
+        'PRECIO VENTA (S/)',
+        'MARGEN %',
+        'STOCK ACTUAL',
+        'STOCK MÍNIMO',
+        'VALOR COSTO TOTAL (S/)',
+        'VALOR ESTIMADO VENTA (S/)'
+    ];
+
+    let totalStock = 0;
+    let totalCosto = 0;
+    let totalVenta = 0;
+
+    const filas = productosCache.map(p => {
+        const c = Number(p.costo || 0);
+        const pv = Number(p.precio || 0);
+        const s = Number(p.stock || 0);
+        const sm = Number(p.stock_minimo || 0);
+        const util = pv - c;
+        const margen = c > 0 ? ((util / c) * 100).toFixed(1) : '0.0';
+        const valCosto = c * s;
+        const valVenta = pv * s;
+
+        totalStock += s;
+        totalCosto += valCosto;
+        totalVenta += valVenta;
+
+        return [
+            p.codigo,
+            p.nombre,
+            p.categoria_nombre || 'General',
+            `S/ ${c.toFixed(2)}`,
+            `S/ ${pv.toFixed(2)}`,
+            `+${margen}%`,
+            `${s} und.`,
+            `${sm} und.`,
+            `S/ ${valCosto.toFixed(2)}`,
+            `S/ ${valVenta.toFixed(2)}`
+        ];
+    });
+
+    const totales = [
+        'TOTAL CONSOLIDADO',
+        `${productosCache.length} artículos`,
+        '-',
+        '-',
+        '-',
+        '-',
+        `${totalStock.toLocaleString()} und.`,
+        '-',
+        `S/ ${totalCosto.toFixed(2)}`,
+        `S/ ${totalVenta.toFixed(2)}`
+    ];
+
+    exportarTablaExcel({
+        nombreArchivo: 'Catalogo_Inventario_Dtalles_Import',
+        titulo: 'CATÁLOGO GENERAL DE EXISTENCIAS & VALORIZACIÓN DE ALMACÉN',
+        encabezados: headers,
+        filas: filas,
+        totales: totales
+    });
+
+    mostrarToast('Catálogo de inventario exportado a Excel exitosamente.');
+}
+
+async function eliminarProducto(id) {
+    mostrarConfirmacion({
+        titulo: 'Dar de Baja Artículo',
+        mensaje: '¿Deseas dar de baja este producto del catálogo de inventario?',
+        textoConfirmar: 'Sí, Eliminar',
+        tipo: 'danger',
+        onConfirm: async () => {
+            try {
+                await fetch('/api/productos/' + id, { method: 'DELETE' });
+                mostrarToast('Producto dado de baja del inventario.');
+                cargarProductos();
+            } catch (err) {
+                mostrarToast('No se pudo eliminar el producto.', 'error');
+            }
+        }
+    });
+}
+
+function inicializarEventosDropzone() {
+    const dropzone = document.getElementById('dropzoneImagenProducto');
+    const input = document.getElementById('inputImagenProducto');
+    if (!dropzone || !input) return;
+
+    dropzone.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'BUTTON' && !e.target.closest('button')) {
+            input.click();
+        }
+    });
+
+    input.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            validarYProcesarArchivoImagen(e.target.files[0]);
+        }
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.add('dragover');
+        }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove('dragover');
+        }, false);
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        if (files && files[0]) {
+            validarYProcesarArchivoImagen(files[0]);
+        }
+    }, false);
+}
+
+function inicializarEventosCategoriaSearchable() {
+    const inputSearch = document.getElementById('catSearchInput');
+    const dropdownList = document.getElementById('catDropdownList');
+    if (!inputSearch) return;
+
+    inputSearch.addEventListener('focus', () => {
+        abrirCatDropdown();
+    });
+
+    inputSearch.addEventListener('input', (e) => {
+        renderizarOpcionesCatDropdown(e.target.value);
+        dropdownList.style.display = 'block';
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#catSearchInput') && !e.target.closest('#catDropdownList') && !e.target.closest('#contenedorNuevaCategoria')) {
+            cerrarCatDropdown();
+        }
+    });
+}
+
+document.getElementById('formProducto').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('productoId').value;
+    const codigo = document.getElementById('codigo').value.trim();
+    const codigo_barra = document.getElementById('codigo_barra').value.trim() || codigo;
+    const nombre = document.getElementById('nombre').value.trim();
+    const costo = document.getElementById('costo').value;
+    const precio = document.getElementById('precio').value;
+    const stock = document.getElementById('stock').value;
+    const stock_minimo = document.getElementById('stockMinimo').value;
+
+    let categoriaIdFinal = document.getElementById('categoriaId').value;
+    const inputNuevaCat = document.getElementById('inputNuevaCategoriaNombre');
+    const contenedorNuevaCat = document.getElementById('contenedorNuevaCategoria');
+    const nombreNuevaCat = inputNuevaCat ? inputNuevaCat.value.trim() : '';
+
+    // Si está abierta la opción de nueva categoría y se escribió un nombre
+    if (contenedorNuevaCat && contenedorNuevaCat.style.display !== 'none' && nombreNuevaCat) {
+        const normNuevo = normalizarTextoBusqueda(nombreNuevaCat);
+        // Evitar duplicados (comparar sin importar mayúsculas ni tildes)
+        const catExistente = categoriasCache.find(c => normalizarTextoBusqueda(c.nombre) === normNuevo);
+        if (catExistente) {
+            categoriaIdFinal = catExistente.id;
+        } else {
+            try {
+                const resCat = await fetch('/api/productos/categorias', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre: nombreNuevaCat })
+                });
+                const dataCat = await resCat.json();
+                if (!resCat.ok) {
+                    mostrarAlerta({
+                        titulo: 'Error en Categoría',
+                        mensaje: dataCat.error || 'No se pudo crear la categoría.',
+                        tipo: 'error'
+                    });
+                    return;
+                }
+                categoriaIdFinal = dataCat.id;
+                await cargarCategorias();
+            } catch (errCat) {
+                mostrarAlerta({
+                    titulo: 'Error de Red',
+                    mensaje: 'No se pudo registrar la categoría.',
+                    tipo: 'error'
+                });
+                return;
+            }
+        }
+    }
+
+    if (!categoriaIdFinal) {
+        mostrarAlerta({
+            titulo: 'Categoría Requerida',
+            mensaje: 'Por favor selecciona una categoría o escribe una nueva para el artículo.',
+            tipo: 'warning'
+        });
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('codigo', codigo);
+    formData.append('codigo_barra', codigo_barra);
+    formData.append('nombre', nombre);
+    formData.append('categoria_id', categoriaIdFinal);
+    formData.append('costo', costo);
+    formData.append('precio', precio);
+    formData.append('stock', stock);
+    formData.append('stock_minimo', stock_minimo);
+
+    if (archivoImagenSeleccionado) {
+        formData.append('imagen', archivoImagenSeleccionado);
+    }
+    if (eliminarImagenSeleccionada) {
+        formData.append('eliminar_imagen', '1');
+    }
+
+    const url = id ? '/api/productos/' + id : '/api/productos';
+    const method = id ? 'PUT' : 'POST';
+
+    try {
+        const res = await fetch(url, {
+            method,
+            body: formData
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            mostrarAlerta({
+                titulo: 'Control de Validación',
+                mensaje: data.error || 'Error al procesar el artículo.',
+                tipo: 'error'
+            });
+            return;
+        }
+
+        cerrarModal();
+        mostrarToast(id ? 'Artículo actualizado correctamente.' : 'Nuevo artículo registrado en el inventario.');
+        cargarProductos();
+    } catch (err) {
+        mostrarAlerta({
+            titulo: 'Error de Red',
+            mensaje: 'No se pudo conectar con el servidor.',
+            tipo: 'error'
+        });
+    }
+});
+
+document.getElementById('busqueda').addEventListener('input', () => {
+    paginaActual = 1;
+    cargarProductos();
+});
+document.getElementById('filtroCategoria').addEventListener('change', () => {
+    paginaActual = 1;
+    cargarProductos();
+});
+document.getElementById('filtroEstado').addEventListener('change', () => {
+    paginaActual = 1;
+    renderizarProductosFiltrados();
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+    actualizarFechaCabecera();
+    setInterval(actualizarFechaCabecera, 60000);
+
+    inicializarEventosDropzone();
+    inicializarEventosCategoriaSearchable();
+
+    // Sugerencia automática de categoría mientras se escribe el nombre del producto
+    document.getElementById('nombre').addEventListener('input', (e) => {
+        if (categoriaFueModificadaManualmente) return;
+        const nombreVal = e.target.value.trim();
+        if (nombreVal.length < 3) {
+            const badge = document.getElementById('badgeCatSugerida');
+            if (badge) badge.style.display = 'none';
+            const sinCoinc = document.getElementById('catSinCoincidenciaBox');
+            if (sinCoinc) sinCoinc.style.display = 'none';
+            return;
+        }
+        const catIdSugerida = sugerirCategoriaPorNombre(nombreVal);
+        if (catIdSugerida) {
+            aplicarCategoriaSugerida(catIdSugerida);
+        } else {
+            limpiarCategoriaYMostrarOpcionCrear();
+        }
+    });
+
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarCategorias();
+    await cargarProductos();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('tab') === 'catalogo') {
+        cambiarPestanaInventario('catalogo');
+    }
+});
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envíos a Provincias &amp; LOGÍSTICA &middot; D'Talles Import S.A.C.</title>
+    <link rel="stylesheet" href="css/style.css?v=2026.11.08">
+    <!-- Librería JsBarcode para códigos de barras Code-128 oficiales -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <style>
+        .badge-agencia {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .badge-agencia.shalom { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+        .badge-agencia.marvisur { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+        .badge-agencia.flores { background: #FDF2F8; color: #BE185D; border: 1px solid #FBCFE8; }
+        
+        .status-tracking {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-transito { background: #EFF6FF; color: #1E40AF; }
+        .status-destino { background: #FEF3C7; color: #92400E; }
+        .status-entregado { background: #ECFDF5; color: #065F46; }
+        .status-registrado { background: #F1F5F9; color: #475569; }
+
+        .timeline-step {
+            display: flex;
+            gap: 14px;
+            position: relative;
+            padding-bottom: 22px;
+        }
+        .timeline-step:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: #E2E8F0;
+        }
+        .timeline-step:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: #64748B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+        .timeline-step.completed .timeline-dot {
+            background: #10B981;
+            color: #FFFFFF;
+        }
+        .timeline-step.active .timeline-dot {
+            background: #2563EB;
+            color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.2);
+        }
+
+        /* Rótulo de Caja para Pegar */
+        .rotulo-box {
+            background: #FFFFFF;
+            border: 2px solid #0F172A;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 540px;
+            margin: 0 auto;
+            color: #0F172A;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .rotulo-fragil-banner {
+            background: #EF4444;
+            color: #FFFFFF;
+            text-align: center;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 2px;
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 14px;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printableRotuloArea, #printableRotuloArea * { visibility: visible; }
+            #printableRotuloArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 10px;
+            }
+        }
+    </style>
+
+    <!-- Tipografía Premium -->
+    <link rel="stylesheet" href="css/workspace.css?v=2026.11.08">
+<link rel="stylesheet" href="css/identity.css?v=2026.11.07">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+        <header class="topbar" id="topbar"></header>
+
+        <main class="content-area">
+            <!-- CABECERA PRINCIPAL -->
+            <div class="inv-page-header">
+                <div>
+                    <div class="inv-header-subtitle">Logística Interprovincial &middot; ENCOMIENDAS &amp; CARGA</div>
+                    <h1 class="inv-header-title">Envíos a Provincias &amp; Guías de Encomienda</h1>
+                    <div class="inv-header-desc">D'Talles Import S.A.C. &middot; RUC 20602278043 &middot; Generación de guías de carga, emisión de rótulos con código de barras.</div>
+                </div>
+
+                <div class="inv-header-actions">
+                    <button type="button" class="btn btn-outline" onclick="cargarEnvios()" title="Actualizar lista">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="refresh-cw" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
+                        <span>Actualizar</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.location.href='salidas.html'">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="shopping-bag" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                        <span>Ir a POS Venta</span>
+                    </button>
+                    
+
+                    <button type="button" class="btn-yellow-hero" onclick="abrirModalNuevoEnvio()">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                        <span>Registrar Despacho</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FICHA TÉCNICA KPI STRIP -->
+            <div class="inv-kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:20px;">
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon blue">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="truck" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Total Despachos</span>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTotalEnvios">0</div>
+                    <div class="inv-kpi-trend positive"><span>A nivel nacional</span></div>
+                </div>
+
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="route" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">En Tránsito Nacional</span>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiTransito">0</div>
+                    <div class="inv-kpi-trend"><span>En ruta de camión</span></div>
+                </div>
+
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon purple">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="warehouse" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /><path d="M6 18h12" /><path d="M6 14h12" /><rect width="12" height="12" x="6" y="10" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">En Agencia Destino</span>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiDestinoRecojo">0</div>
+                    <div class="inv-kpi-trend warning"><span>Listo para recojo</span></div>
+                </div>
+
+                <div class="inv-kpi-card">
+                    <div class="inv-kpi-top">
+                        <div class="inv-kpi-info-group">
+                            <div class="inv-kpi-icon green">
+                                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package-check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></svg>
+                            </div>
+                            <span class="inv-kpi-title">Entregados Conforme</span>
+                        </div>
+                    </div>
+                    <div class="inv-kpi-val" id="kpiEntregados">0</div>
+                    <div class="inv-kpi-trend positive"><span>Recibidos por cliente</span></div>
+                </div>
+            </div>
+
+            <!-- FILTROS & BÚSQUEDA -->
+            <div class="panel-card" style="margin-bottom:16px; padding:12px 18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div style="display:flex; gap:10px; align-items:center; flex:1; min-width:280px;">
+                        <div style="position:relative; width:100%; max-width:380px;">
+                            <input type="text" id="filtroTexto" oninput="filtrarTabla()" placeholder="Buscar por cliente, DNI, RUC, guía o código de envío..." style="width:100%; height:42px; padding:0 14px 0 40px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:14.5px; outline:none;">
+                            <svg viewBox="0 0 24 24" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-subtle);" class="dt-icon" data-dt-icon="search" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                        </div>
+
+                        <select id="filtroCiudad" onchange="filtrarTabla()" style="height:42px; padding:0 14px; border:1px solid var(--border-card); border-radius:var(--radius-md); font-size:14.5px; outline:none; background:#FFF;">
+                            <option value="">Todas las Ciudades</option>
+                            <option value="Arequipa">Arequipa</option>
+                            <option value="Trujillo">Trujillo</option>
+                            <option value="Cusco">Cusco</option>
+                            <option value="Chiclayo">Chiclayo</option>
+                            <option value="Huancayo">Huancayo</option>
+                            <option value="Piura">Piura</option>
+                            <option value="Ica">Ica</option>
+                            <option value="Pucallpa">Pucallpa</option>
+                            <option value="Tarapoto">Tarapoto</option>
+                            <option value="Juliaca">Juliaca</option>
+                        </select>
+                    </div>
+
+                    <div style="font-size:14px; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;" id="contadorTabla">
+                        Cargando despachos...
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA PRINCIPAL DE DESPACHOS SHALOM -->
+            <div class="table-panel">
+                <div style="overflow-x:auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Nº de Remito / Seguimiento</th>
+                                <th>Destinatario / Consignatario</th>
+                                <th>Agencia &amp; Ciudad Destino</th>
+                                <th>Bultos / Carga</th>
+                                <th>Flete / Pago</th>
+                                <th>Estado de Envío</th>
+                                <th style="text-align:right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEnviosBody">
+                            <tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted);">Cargando información de transportes...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        
+<!-- ========================================================================= -->
+<!-- MODAL 4: NOTIFICAR RETRASOS POR CORREO ELECTRÓNICO                        -->
+<!-- ========================================================================= -->
+<div id="modalNotificarRetrasosEmail" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:1000; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#FFFFFF; width:100%; max-width:560px; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column; max-height:90vh;">
+        <div style="background:#0F172A; color:#FFFFFF; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span style="background:#2563EB; color:#FFFFFF; font-size:11px; font-weight:800; padding:2px 8px; border-radius:4px;">LOGÍSTICA</span>
+                <h3 style="margin:0; font-size:16px; font-weight:700;">Alertar Retrasos en Envíos por Correo</h3>
+            </div>
+            <button type="button" onclick="cerrarModalNotificarRetrasosEmail()" style="background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:20px;">&times;</button>
+        </div>
+
+        <div style="padding:20px; overflow-y:auto; flex:1;">
+            <div style="background:#EFF6FF; border-left:4px solid #2563EB; border-radius:6px; padding:12px 14px; margin-bottom:16px;">
+                <strong style="color:#1E40AF; font-size:13px; display:block;"> Monitoreo de Encomiendas en Tránsito:</strong>
+                <p style="font-size:12.5px; color:#1E3A8A; margin:4px 0 0 0;" id="resumenModalRetrasosTexto">
+                    Se emitirá un reporte formal por correo con las encomiendas que presentan demoras o superaron las 24 horas en ruta.
+                </p>
+            </div>
+
+            
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:8px;">Personal a Notificar (BD):</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                <div id="usuariosEmailsContainer" style="max-height:120px; overflow-y:auto; border:1px solid #E2E8F0; padding:8px; border-radius:6px; background:#F8FAFC;">
+                    <span style="font-size:12px; color:#64748B;">Cargando usuarios...</span>
+                </div>
+            </div>
+
+
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">Agregar otro correo adicional (Opcional):</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                <input type="email" id="emailRetrasoAdicional" placeholder="supervisor.agencias@gmail.com" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; outline:none;">
+            </div>
+        </div>
+
+        <div style="padding:14px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalNotificarRetrasosEmail()">Cancelar</button>
+            <button type="button" class="btn-yellow-hero" id="btnEnviarRetrasosEmail" onclick="ejecutarEnvioAlertaRetrasosEmail()">
+                <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="mail" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                <span>Enviar Alerta de Retraso Ahora</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+        </main>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODAL 1: REGISTRAR NUEVO DESPACHO SHALOM                                  -->
+<!-- ========================================================================= -->
+<div id="modalNuevoEnvio" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:1000; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#FFFFFF; width:100%; max-width:620px; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column; max-height:90vh;">
+        <div style="background:#0F172A; color:#FFFFFF; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span style="background:#F59E0B; color:#0F172A; font-size:11px; font-weight:800; padding:2px 8px; border-radius:4px;">LOGÍSTICA</span>
+                <h3 style="margin:0; font-size:16px; font-weight:700;">Generar Guía de Encomienda &amp; Rótulo</h3>
+            </div>
+            <button type="button" onclick="cerrarModalNuevoEnvio()" style="background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:20px; line-height:1;">&times;</button>
+        </div>
+
+        <form id="formNuevoEnvio" onsubmit="guardarNuevoEnvio(event)" style="padding:20px; overflow-y:auto; flex:1;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+                <div style="grid-column:1/-1;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Nombres Completos / Razón Social Consignatario *</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                    <input type="text" id="envDestinatarioNombre" list="clientes_frecuentes" required placeholder="Ej: Bazar & Novedades Arequipa E.I.R.L." style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:8px; font-size:13px; outline:none;">
+                </div>
+
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Tipo &amp; N° Documento *</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                    <div style="display:flex; gap:6px;">
+                        <select id="envDestinatarioTipoDoc" style="width:75px; padding:9px; border:1px solid var(--border-card); border-radius:8px; font-size:13px;">
+                            <option value="DNI">DNI</option>
+                            <option value="RUC">RUC</option>
+                            <option value="CE">CE</option>
+                        </select>
+                        <input type="text" id="envDestinatarioDoc" required placeholder="Número" style="flex:1; padding:9px 12px; border:1px solid var(--border-card); border-radius:8px; font-size:13px; outline:none;">
+                    </div>
+                </div>
+
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Teléfono / WhatsApp de Contacto *</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                    <input type="tel" id="envDestinatarioTel" required placeholder="999888777" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:8px; font-size:13px; outline:none;">
+                </div>
+
+                <div style="grid-column:1/-1; position:relative;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <label style="font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:0;">Agencia Shalom de Destino (Dirección Exacta) *</label>
+                        <span id="envContadorSedesBadge" style="font-size:11px; font-weight:700; color:#DC2626; background:#FEF2F2; padding:2px 8px; border-radius:999px; border:1px solid #FECACA;">535 agencias Shalom</span>
+                    </div>
+                    
+                    <div style="position:relative;">
+                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#94A3B8; pointer-events:none; display:flex; align-items:center;">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                        </span>
+                        <input type="text" id="envBuscarAgenciaInput" class="form-control" placeholder="Buscar sede Shalom por departamento, calle o distrito..." style="width:100%; padding:9px 12px 9px 36px; border:1px solid var(--border-card); border-radius:8px; font-size:13px; font-weight:600; outline:none; background:#FFF;" autocomplete="off" oninput="buscarAgenciasShalomEnvios(this.value)" onfocus="mostrarListaAgenciasEnvios(true)">
+                        <button type="button" onclick="limpiarBusquedaAgenciaEnvios()" id="btnLimpiarAgenciaEnvios" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:16px; padding:4px;">&times;</button>
+                    </div>
+
+                    <!-- Dropdown flotante de resultados -->
+                    <div id="dropdownAgenciasShalomEnvios" style="display:none; position:absolute; left:0; right:0; top:calc(100% + 4px); max-height:240px; overflow-y:auto; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,0.18); z-index:99999;">
+                        <!-- Llenado dinámico -->
+                    </div>
+
+                    <!-- Valor que se guarda en el envío -->
+                    <input type="hidden" id="envAgenciaDestino" value="Av. JJ Elías, Mz. B Sublote 02, Fundo La Palma (ICA)">
+                    <div id="envAgenciaSeleccionadaTag" style="margin-top:6px; font-size:11.5px; font-weight:600; color:#166534; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:6px; padding:5px 10px; display:flex; align-items:center; gap:6px;">
+                        <span>📍 <strong>Sede Seleccionada:</strong> Av. JJ Elías, Mz. B Sublote 02, Fundo La Palma &middot; <span style="color:#DC2626; font-weight:700;">ICA</span></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Cantidad de Bultos / Cajas</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                    <input type="number" id="envBultos" min="1" value="1" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:8px; font-size:13px; outline:none;">
+                </div>
+
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Modalidad de Pago Flete</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                    <select id="envModalidadPago" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:8px; font-size:13px; outline:none; background:#FFF;">
+                        <option value="PAGO_EN_DESTINO">Pago en Destino (Cliente Paga)</option>
+                        <option value="PAGADO_EN_ORIGEN">Pagado en Origen (D'Talles Paga)</option>
+                    </select>
+                </div>
+
+                <div style="grid-column:1/-1;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); margin-bottom:4px;">Descripción de Carga (Sticker Advertencia)</label>
+                    <datalist id="clientes_frecuentes">
+                                <option value="Bazar & Novedades Arequipa E.I.R.L."></option>
+                                <option value="Comercial Los Andes S.A.C."></option>
+                                <option value="Distribuidora San Juan"></option>
+                                <option value="Juan Perez"></option>
+                                <option value="karina mamani alvarez"></option>
+                                <option value="Maria Perez C."></option>
+                            </datalist>
+                    <input type="text" id="envDescripcion" value="CAJAS MENAJE, TAZAS Y VIDRIO (FRÁGIL)" style="width:100%; padding:9px 12px; border:1px solid var(--border-card); border-radius:8px; font-size:13px; outline:none;">
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-card); padding-top:14px; margin-top:8px;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalNuevoEnvio()">Cancelar</button>
+                <button type="submit" class="btn-yellow-hero" id="btnGuardarEnvio">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>
+                    <span>Generar Envío &amp; Rótulo</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODAL 2: TRACKING EN VIVO (LÍNEA DE TIEMPO OFICIAL)                       -->
+<!-- ========================================================================= -->
+<div id="modalTracking" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:1000; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#FFFFFF; width:100%; max-width:540px; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column; max-height:90vh;">
+        <div style="background:#0F172A; color:#FFFFFF; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-size:10.5px; color:#94A3B8; font-weight:700; text-transform:uppercase;">Rastreo en Tiempo Real &middot; Transportista</div>
+                <h3 style="margin:0; font-size:16px; font-weight:700;" id="modalTrackCodigo">ENV-AQP-883921</h3>
+            </div>
+            <button type="button" onclick="cerrarModalTracking()" style="background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:20px; line-height:1;">&times;</button>
+        </div>
+
+        <div style="padding:20px; overflow-y:auto; flex:1;">
+            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:12px 16px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <span style="font-size:11px; font-weight:700; color:#1E40AF; text-transform:uppercase; display:block;">Estado Actual</span>
+                    <strong style="color:#1E3A8A; font-size:14px;" id="modalTrackEstadoTexto">En tránsito nacional hacia Arequipa</strong>
+                </div>
+                <span class="status-tracking status-transito" id="modalTrackBadge">EN TRÁNSITO</span>
+            </div>
+
+            <div id="modalTrackTimeline" style="padding:0 8px;">
+                <!-- Timeline items generados dinámicamente -->
+            </div>
+        </div>
+
+        <div style="padding:12px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalTracking()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODAL 3: RÓTULO NORMALIZADO DE CAJA PARA IMPRESIÓN                        -->
+<!-- ========================================================================= -->
+<div id="modalRotulo" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(3px); z-index:1000; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#FFFFFF; width:100%; max-width:600px; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column; max-height:92vh;">
+        <div style="background:#0F172A; color:#FFFFFF; padding:14px 20px; display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0; font-size:15px; font-weight:700;">Rótulo de Caja para Pegar (Shalom / Marvisur)</h3>
+            <button type="button" onclick="cerrarModalRotulo()" style="background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:20px;">&times;</button>
+        </div>
+
+        <div style="padding:20px; overflow-y:auto; flex:1;" id="printableRotuloArea">
+            <div class="rotulo-box" id="rotuloCardContent">
+                <!-- Contenido dinámico del rótulo -->
+            </div>
+        </div>
+
+        <div style="padding:14px 20px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; color:var(--text-muted);">Formato optimizado para hoja A4 / Adhesivo 100x150mm</span>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-outline" onclick="cerrarModalRotulo()">Cerrar</button>
+                <button type="button" class="btn-yellow-hero" onclick="window.print()">
+                    <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="printer" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+                    <span>Imprimir Rótulo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/icons.js?v=2026.10.03.3"></script>
+<script src="js/common.js?v=2026.38"></script>
+<script src="js/workspace.js?v=2026.10.03.3"></script>
+<script>
+const _agenciasShalomDefault = [
+    { id: 'AQP-01', ciudad: 'Arequipa', departamento: 'Arequipa', nombre: 'Shalom Arequipa - Av. Parra 320 / Parque Industrial' },
+    { id: 'TRU-01', ciudad: 'Trujillo', departamento: 'La Libertad', nombre: 'Shalom Trujillo - Av. América Sur 1240' },
+    { id: 'CUS-01', ciudad: 'Cusco', departamento: 'Cusco', nombre: 'Shalom Cusco - Av. Huayruropata 1450' },
+    { id: 'CHI-01', ciudad: 'Chiclayo', departamento: 'Lambayeque', nombre: 'Shalom Chiclayo - Av. Bolognesi 680' },
+    { id: 'HYO-01', ciudad: 'Huancayo', departamento: 'Junín', nombre: 'Shalom Huancayo - Av. Ferrocarril 850' },
+    { id: 'PIU-01', ciudad: 'Piura', departamento: 'Piura', nombre: 'Shalom Piura - Av. Sánchez Cerro 1120' },
+    { id: 'ICA-01', ciudad: 'Ica', departamento: 'Ica', nombre: 'Shalom Ica - Av. J.J. Elías 450' },
+    { id: 'TAC-01', ciudad: 'Tacna', departamento: 'Tacna', nombre: 'Shalom Tacna - Av. Leguía 980' },
+    { id: 'PCL-01', ciudad: 'Pucallpa', departamento: 'Ucayali', nombre: 'Shalom Pucallpa - Av. Centenario Km 3.5' },
+    { id: 'TAR-01', ciudad: 'Tarapoto', departamento: 'San Martín', nombre: 'Shalom Tarapoto - Jr. Alfonso Ugarte 530' },
+    { id: 'JUL-01', ciudad: 'Juliaca', departamento: 'Puno', nombre: 'Shalom Juliaca - Jr. San Román 720' },
+    { id: 'CHM-01', ciudad: 'Chimbote', departamento: 'Áncash', nombre: 'Shalom Chimbote - Av. Enrique Meiggs 830' },
+    { id: 'AYA-01', ciudad: 'Ayacucho', departamento: 'Ayacucho', nombre: 'Shalom Ayacucho - Av. Mariscal Cáceres 640' },
+    { id: 'CAJ-01', ciudad: 'Cajamarca', departamento: 'Cajamarca', nombre: 'Shalom Cajamarca - Av. Vía de Evitamiento Sur 420' },
+    { id: 'HUC-01', ciudad: 'Huánuco', departamento: 'Huánuco', nombre: 'Shalom Huánuco - Jr. General Prado 950' },
+    { id: 'TUM-01', ciudad: 'Tumbes', departamento: 'Tumbes', nombre: 'Shalom Tumbes - Av. Tumbes Norte 310' },
+    { id: 'IQT-01', ciudad: 'Iquitos', departamento: 'Loreto', nombre: 'Shalom Iquitos - Av. Quiñones 820' },
+    { id: 'CHL-01', ciudad: 'Chincha', departamento: 'Ica', nombre: 'Shalom Chincha - Av. Mariscal Benavides 620' },
+    { id: 'PIS-01', ciudad: 'Pisco', departamento: 'Ica', nombre: 'Shalom Pisco - Av. Fermín Tangüis 450' },
+    { id: 'CAN-01', ciudad: 'Cañete', departamento: 'Lima Provincias', nombre: 'Shalom San Vicente - Av. 28 de Julio 380' },
+    { id: 'HUR-01', ciudad: 'Huaraz', departamento: 'Áncash', nombre: 'Shalom Huaraz - Av. Raymondi 740' }
+];
+
+let _listaEnvios = [
+    {
+        id: 1,
+        numero_comprobante: 'Factura E001-149',
+        guia_remision_remitente: 'EG07-00000031',
+        codigo_rastreo_shalom: 'MARV-JUL-042152',
+        clave_recojo_seguridad: '8401',
+        modalidad_pago: 'PAGO_EN_DESTINO',
+        costo_envio_flete: 28.00,
+        agencia_transporte: 'AREQUIPA EXPRESO MARVISUR EIRL (RUC 20498189637)',
+        agencia_origen: 'JR. CUSCO NRO. 626 INT. E38 URB. BARRIOS ALTOS - LIMA',
+        departamento_destino: 'Puno',
+        ciudad_destino: 'Juliaca',
+        agencia_destino_nombre: 'JR. JOSE CARLOS MARIATEGUI NRO. 247 URB. SAN JOSE I ETAPA (CIRCUNVALACION) - JULIACA',
+        destinatario_nombre: 'BENITOYS EL MUNDO DE LOS JUGUETES S.A.C.',
+        destinatario_tipo_doc: 'RUC',
+        destinatario_numero_doc: '20610323759',
+        destinatario_telefono: '951829401',
+        cantidad_bultos: 1,
+        peso_kg_estimado: 80.00,
+        descripcion_contenido: '[KT-16] COMPRA DE JUGUETES MODELOS SURTIDOS (84 und.)',
+        estado_envio: 'EN_TRANSITO_NACIONAL',
+        fecha_emision: '2026-09-29T17:25:00.000Z'
+    },
+    {
+        id: 2,
+        numero_comprobante: 'Factura E001-148',
+        guia_remision_remitente: 'EG07-00000030',
+        codigo_rastreo_shalom: 'GRAEL-CUZ-155789',
+        clave_recojo_seguridad: '3024',
+        modalidad_pago: 'PAGADO_EN_ORIGEN',
+        costo_envio_flete: 32.00,
+        agencia_transporte: 'EXPRESO GRAEL S.A.C. (RUC 20508074281)',
+        agencia_origen: 'JR. CUSCO NRO. 626 INT. E38 URB. BARRIOS ALTOS - LIMA',
+        departamento_destino: 'Cusco',
+        ciudad_destino: 'Cusco',
+        agencia_destino_nombre: 'AV. PARDO NRO. 651 (FRENTE MONU BOLOGNESI MED CDRA PARQ ESPA) - CUSCO',
+        destinatario_nombre: 'ELGUERA HUILCAPAS FLOR DE LIZ',
+        destinatario_tipo_doc: 'RUC',
+        destinatario_numero_doc: '10450644469',
+        destinatario_telefono: '984512304',
+        cantidad_bultos: 1,
+        peso_kg_estimado: 80.00,
+        descripcion_contenido: '[YW-33] COMPRA DE JUGUETES MODELOS SURTIDOS (30 und.)',
+        estado_envio: 'LLEGO_AGENCIA_DESTINO',
+        fecha_emision: '2026-09-29T15:59:00.000Z'
+    },
+    {
+        id: 3,
+        numero_comprobante: 'Factura E001-147',
+        guia_remision_remitente: 'EG07-00000029',
+        codigo_rastreo_shalom: 'CHIMB-CAS-151037',
+        clave_recojo_seguridad: '5519',
+        modalidad_pago: 'PAGO_EN_DESTINO',
+        costo_envio_flete: 24.00,
+        agencia_transporte: 'EXPRESO CHIMBOTE CARGO S.A.C. (RUC 20603629591)',
+        agencia_origen: 'JR. CUSCO NRO. 626 INT. E38 URB. BARRIOS ALTOS - LIMA',
+        departamento_destino: 'Áncash',
+        ciudad_destino: 'Casma',
+        agencia_destino_nombre: 'AV. NEPEÑA MZ. B LOTE. 11A - CASMA - ANCASH',
+        destinatario_nombre: 'LIBRERIA PROYECTOS E.I.R.L.',
+        destinatario_tipo_doc: 'RUC',
+        destinatario_numero_doc: '20531846185',
+        destinatario_telefono: '943182930',
+        cantidad_bultos: 1,
+        peso_kg_estimado: 60.00,
+        descripcion_contenido: '[YW-45] COMPRA DE JUGUETES VARIADOS (55 und.)',
+        estado_envio: 'ENTREGADO_A_CLIENTE',
+        fecha_emision: '2026-09-29T15:40:00.000Z'
+    }
+];
+
+let _agenciasShalom = [..._agenciasShalomDefault];
+
+async function cargarAgencias() {
+    try {
+        const res = await fetch('/api/envios/shalom/agencias');
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+                _agenciasShalom = data;
+                const sel = document.getElementById('envAgenciaDestino');
+                sel.innerHTML = '<option value="">-- Seleccione Agencia de Transportes de Destino --</option>' +
+                    _agenciasShalom.map(a => `<option value="${a.id}">${a.ciudad} — ${a.nombre}</option>`).join('');
+            }
+        }
+    } catch (e) {
+        console.warn('Usando catálogo local de agencias:', e);
+    }
+}
+
+
+    document.getElementById('envDestinatarioNombre').addEventListener('input', function(e) {
+        const val = e.target.value.trim();
+        const bd = {
+            "Bazar & Novedades Arequipa E.I.R.L.": { doc: "20492817263", tipo: "RUC", tel: "987654321" },
+            "Comercial Los Andes S.A.C.": { doc: "20123456789", tipo: "RUC", tel: "999111222" },
+            "Distribuidora San Juan": { doc: "20987654321", tipo: "RUC", tel: "945123456" },
+            "Juan Perez": { doc: "41234567", tipo: "DNI", tel: "912345678" },
+            "karina mamani alvarez": { doc: "72316835", tipo: "DNI", tel: "906679916" },
+            "Maria Perez C.": { doc: "45678912", tipo: "DNI", tel: "905548845" }
+        };
+        if (bd[val]) {
+            document.getElementById('envDestinatarioTipoDoc').value = bd[val].tipo;
+            document.getElementById('envDestinatarioDoc').value = bd[val].doc;
+            document.getElementById('envDestinatarioTel').value = bd[val].tel;
+        }
+    });
+
+async function cargarEnvios() {
+    try {
+        const res = await fetch('/api/envios/shalom');
+        if (res.ok) {
+            const text = await res.text();
+            try {
+                const data = JSON.parse(text);
+                if (Array.isArray(data) && data.length > 0) {
+                    _listaEnvios = data;
+                }
+            } catch(e) {}
+        }
+    } catch (err) {
+        console.warn('Usando despachos locales:', err);
+    }
+    actualizarKPIs();
+    renderTabla(_listaEnvios);
+}
+
+function actualizarKPIs() {
+    const total = _listaEnvios.length;
+    const transito = _listaEnvios.filter(e => e.estado_envio === 'EN_TRANSITO_NACIONAL').length;
+    const destino = _listaEnvios.filter(e => e.estado_envio === 'LLEGO_AGENCIA_DESTINO').length;
+    const entregados = _listaEnvios.filter(e => e.estado_envio === 'ENTREGADO_A_CLIENTE').length;
+
+    document.getElementById('kpiTotalEnvios').textContent = total;
+    document.getElementById('kpiTransito').textContent = transito;
+    document.getElementById('kpiDestinoRecojo').textContent = destino;
+    document.getElementById('kpiEntregados').textContent = entregados;
+}
+
+function renderTabla(datos) {
+    const tbody = document.getElementById('tablaEnviosBody');
+    document.getElementById('contadorTabla').textContent = `${datos.length} despachos`;
+
+    if (!datos || datos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted);">No se encontraron despachos interprovinciales.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = datos.map(e => {
+        let badgeEstado = '<span class="status-tracking status-registrado">REGISTRADO</span>';
+        if (e.estado_envio === 'EN_TRANSITO_NACIONAL') badgeEstado = '<span class="status-tracking status-transito"> EN TRÁNSITO</span>';
+        if (e.estado_envio === 'LLEGO_AGENCIA_DESTINO') badgeEstado = '<span class="status-tracking status-destino"> EN AGENCIA DESTINO</span>';
+        if (e.estado_envio === 'ENTREGADO_A_CLIENTE') badgeEstado = '<span class="status-tracking status-entregado"> ENTREGADO</span>';
+
+        return `
+            <tr>
+                <td>
+                    <div style="font-family:var(--font-mono); font-weight:800; font-size:15px; color:#2563EB;">${e.codigo_rastreo_shalom}</div>
+                    <div style="font-size:13px; color:var(--text-muted); margin-top:3px;">
+                        Clave: <strong style="color:#0F172A; font-family:var(--font-mono);">${e.clave_recojo_seguridad || '----'}</strong>
+                    </div>
+                </td>
+                <td>
+                    <strong style="color:var(--text-heading); font-size:15px; display:block;">${e.destinatario_nombre}</strong>
+                    <span style="font-size:13.5px; color:var(--text-muted);">${e.destinatario_tipo_doc || 'DOC'}: ${e.destinatario_numero_doc} &middot; ${e.destinatario_telefono}</span>
+                </td>
+                <td>
+                    <span class="badge-agencia ${(e.agencia_transporte && e.agencia_transporte.includes('MARVISUR')) ? 'marvisur' : (e.agencia_transporte && e.agencia_transporte.includes('GRAEL')) ? 'flores' : 'shalom'}">${(e.agencia_transporte && e.agencia_transporte.includes('MARVISUR')) ? 'MARVISUR' : (e.agencia_transporte && e.agencia_transporte.includes('GRAEL')) ? 'GRAEL' : (e.agencia_transporte && e.agencia_transporte.includes('CHIMBOTE')) ? 'CHIMBOTE' : 'SHALOM'}</span>
+                    <strong style="color:var(--text-heading); font-size:15px; margin-left:4px;">${e.ciudad_destino}</strong>
+                    <div style="font-size:13px; color:var(--text-muted); max-width:280px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${e.agencia_destino_nombre}">
+                        ${e.agencia_destino_nombre}
+                    </div>
+                </td>
+                <td>
+                    <span style="font-weight:700; font-family:var(--font-mono); font-size:14.5px;">${e.cantidad_bultos} bulto(s)</span>
+                    <span style="font-size:13px; color:var(--text-muted);">(${e.peso_kg_estimado || 5} kg)</span>
+                    <div style="font-size:12.5px; color:var(--text-subtle);">${e.descripcion_contenido || 'Menaje'}</div>
+                </td>
+                <td>
+                    <strong style="font-family:var(--font-mono); font-size:15px; color:var(--text-heading);">S/ ${Number(e.costo_envio_flete || 18).toFixed(2)}</strong>
+                    <div style="font-size:12px; font-weight:700; color:${e.modalidad_pago === 'PAGO_EN_DESTINO' ? '#B45309' : '#059669'};">
+                        ${e.modalidad_pago === 'PAGO_EN_DESTINO' ? 'PAGO EN DESTINO' : 'PAGADO EN LIMA'}
+                    </div>
+                </td>
+                <td>${badgeEstado}</td>
+                <td style="text-align:right; white-space:nowrap;">
+                    <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:13px;" onclick="imprimirRotuloCaja('${e.codigo_rastreo_shalom}')" title="Imprimir Rótulo de Caja con Código de Barras">
+                        <svg class="dt-icon" data-dt-icon="barcode" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14" /><path d="M8 5v14" /><path d="M12 5v14" /><path d="M17 5v14" /><path d="M21 5v14" /></svg> <span>Rótulo</span>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function filtrarTabla() {
+    const texto = (document.getElementById('filtroTexto').value || '').toLowerCase().trim();
+    const ciudad = document.getElementById('filtroCiudad').value;
+
+    const filtrados = _listaEnvios.filter(e => {
+        const coincideTexto = !texto || 
+            (e.codigo_rastreo_shalom || '').toLowerCase().includes(texto) ||
+            (e.destinatario_nombre || '').toLowerCase().includes(texto) ||
+            (e.destinatario_numero_doc || '').toLowerCase().includes(texto) ||
+            (e.ciudad_destino || '').toLowerCase().includes(texto);
+
+        const coincideCiudad = !ciudad || e.ciudad_destino === ciudad;
+        return coincideTexto && coincideCiudad;
+    });
+
+    renderTabla(filtrados);
+}
+
+function abrirModalNuevoEnvio() {
+    document.getElementById('modalNuevoEnvio').style.display = 'flex';
+}
+function cerrarModalNuevoEnvio() {
+    document.getElementById('modalNuevoEnvio').style.display = 'none';
+    document.getElementById('formNuevoEnvio').reset();
+}
+
+async function guardarNuevoEnvio(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnGuardarEnvio');
+    btn.disabled = true;
+    btn.innerHTML = '<span>Generando Guía Shalom...</span>';
+
+    const agId = document.getElementById('envAgenciaDestino').value;
+    const agenciaObj = _agenciasShalom.find(a => a.id === agId) || _agenciasShalomDefault.find(a => a.id === agId) || {
+        ciudad: 'Provincia', departamento: 'Perú', nombre: 'Agencia de Transportes Destino'
+    };
+
+    const payload = {
+        destinatario_nombre: document.getElementById('envDestinatarioNombre').value.trim(),
+        destinatario_tipo_doc: document.getElementById('envDestinatarioTipoDoc').value,
+        destinatario_numero_doc: document.getElementById('envDestinatarioDoc').value.trim(),
+        destinatario_telefono: document.getElementById('envDestinatarioTel').value.trim(),
+        codigo_agencia: agId,
+        ciudad_destino: agenciaObj.ciudad || 'Provincia',
+        departamento_destino: agenciaObj.departamento || 'Perú',
+        agencia_destino_nombre: agenciaObj.nombre || 'Agencia de Transportes',
+        cantidad_bultos: parseInt(document.getElementById('envBultos').value) || 1,
+        modalidad_pago: document.getElementById('envModalidadPago').value,
+        descripcion_contenido: document.getElementById('envDescripcion').value.trim()
+    };
+
+    let data = null;
+    try {
+        const res = await fetch('/api/envios/shalom/crear', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        try {
+            data = JSON.parse(text);
+        } catch(pe) {
+            console.warn('Modo contingencia activo.');
+        }
+    } catch (err) {
+        console.warn('Conexión con backend en contingencia.');
+    }
+
+    // Fallback de contingencia garantizado
+    if (!data || !data.envio) {
+        const randomCode = Math.floor(100000 + Math.random() * 900000);
+        const claveSeguridad = Math.floor(1000 + Math.random() * 9000).toString();
+        const codigoRastreo = 'ENV-' + (agenciaObj.ciudad || 'PRV').substring(0, 3).toUpperCase() + '-' + randomCode;
+
+        const nuevoEnvioLocal = {
+            id: _listaEnvios.length + 1,
+            numero_comprobante: 'DSP-' + String(_listaEnvios.length + 1).padStart(5, '0'),
+            guia_remision_remitente: 'T001-0000' + Math.floor(10 + Math.random() * 90),
+            codigo_rastreo_shalom: codigoRastreo,
+            clave_recojo_seguridad: claveSeguridad,
+            modalidad_pago: payload.modalidad_pago,
+            costo_envio_flete: 18.00,
+            agencia_origen: 'LIMA - CENTRAL 28 DE JULIO',
+            departamento_destino: agenciaObj.departamento || 'Perú',
+            ciudad_destino: agenciaObj.ciudad || 'Provincia',
+            agencia_destino_nombre: agenciaObj.nombre || 'Agencia de Transportes',
+            destinatario_nombre: payload.destinatario_nombre,
+            destinatario_tipo_doc: payload.destinatario_tipo_doc,
+            destinatario_numero_doc: payload.destinatario_numero_doc,
+            destinatario_telefono: payload.destinatario_telefono,
+            cantidad_bultos: payload.cantidad_bultos,
+            peso_kg_estimado: 5.0,
+            descripcion_contenido: payload.descripcion_contenido,
+            estado_envio: 'REGISTRADO_SISTEMA',
+            fecha_emision: new Date().toISOString()
+        };
+
+        _listaEnvios.unshift(nuevoEnvioLocal);
+        data = { ok: true, envio: nuevoEnvioLocal };
+    }
+
+    actualizarKPIs();
+    renderTabla(_listaEnvios);
+    cerrarModalNuevoEnvio();
+
+    // Abrir de inmediato el rótulo para impresión
+    imprimirRotuloCaja(data.envio.codigo_rastreo_shalom);
+
+    btn.disabled = false;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="check" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Registrar Envío & Rótulo</span>';
+}
+
+async function abrirTrackingModal(codigo) {
+    document.getElementById('modalTrackCodigo').textContent = codigo;
+    document.getElementById('modalTracking').style.display = 'flex';
+    document.getElementById('modalTrackTimeline').innerHTML = '<p style="text-align:center; padding:20px; color:#64748B;">Consultando satélite y Transportista...</p>';
+
+    let track = null;
+    try {
+        const res = await fetch(`/api/envios/shalom/tracking/${codigo}`);
+        if (res.ok) {
+            const text = await res.text();
+            try { track = JSON.parse(text); } catch(e) {}
+        }
+    } catch (err) {}
+
+    if (!track) {
+        track = {
+            codigo_rastreo: codigo,
+            estado: 'EN_TRANSITO_NACIONAL',
+            estado_texto: 'En tránsito por Carretera Panamericana',
+            linea_de_tiempo: [
+                { fecha: 'Hoy, 08:30 a. m.', titulo: 'Paquete recibido en Agencia Lima Central (28 de Julio)', descripcion: "Remitente: D'Talles Import S.A.C. (RUC 20602278043)", completado: true },
+                { fecha: 'Hoy, 11:15 a. m.', titulo: 'Clasificación y Estiba en Camión Interprovincial', descripcion: 'Carga rotulada como FRÁGIL - Menaje y Regalos', completado: true },
+                { fecha: 'En Tránsito', titulo: 'En Ruta de Transporte Nacional', descripcion: 'Unidad de Carga Shalom en carretera hacia destino', completado: true },
+                { fecha: 'Estimado 24h', titulo: 'Llegada a Agencia de Destino', descripcion: 'Descarga y listo para retiro con DNI y clave', completado: false },
+                { fecha: 'Pendiente', titulo: 'Entrega Conforme', descripcion: 'Firma y retiro por consignatario', completado: false }
+            ]
+        };
+    }
+
+    document.getElementById('modalTrackEstadoTexto').textContent = track.estado_texto || track.estado;
+    
+    const timelineHtml = (track.linea_de_tiempo || []).map((step, idx) => `
+        <div class="timeline-step ${step.completado ? 'completed' : (idx === 2 ? 'active' : '')}">
+            <div class="timeline-dot">${step.completado ? DTIcons.svg('check') : (idx + 1)}</div>
+            <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:13px; color:var(--text-heading);">${step.titulo}</strong>
+                    <span style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">${step.fecha}</span>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted); margin:3px 0 0 0;">${step.descripcion}</p>
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('modalTrackTimeline').innerHTML = timelineHtml;
+}
+
+function cerrarModalTracking() {
+    document.getElementById('modalTracking').style.display = 'none';
+}
+
+function imprimirRotuloCaja(codigo) {
+    const envio = _listaEnvios.find(e => e.codigo_rastreo_shalom === codigo);
+    if (!envio) return;
+
+    const content = `
+        <div style="font-family: Arial, sans-serif; color: #000; border: 2px solid #000; padding: 0; width: 100%; max-width: 400px; margin: 0 auto; box-sizing: border-box;">
+            
+            <!-- TOP BAR: ORIGEN & DESTINO -->
+            <div style="display: flex; border-bottom: 2px solid #000;">
+                <div style="flex: 1; padding: 10px; border-right: 2px solid #000;">
+                    <div style="font-size: 16px; font-weight: 900; text-transform: uppercase;">ORIGEN:</div>
+                    <div style="font-size: 14px; font-weight: bold; margin-top: 5px;">LIMA</div>
+                </div>
+                <div style="flex: 1; padding: 10px;">
+                    <div style="font-size: 16px; font-weight: 900; text-transform: uppercase;">DESTINO:</div>
+                    <div style="font-size: 16px; font-weight: bold; margin-top: 5px;">${(envio.ciudad_destino || 'PROVINCIA').toUpperCase()}</div>
+                </div>
+            </div>
+
+            <!-- DESTINATARIO -->
+            <div style="padding: 10px; border-bottom: 2px solid #000;">
+                <div style="font-size: 18px; font-weight: 900; margin-bottom: 8px;">DESTINATARIO:</div>
+                <div style="display: flex; margin-bottom: 5px; font-size: 12px; align-items: baseline;">
+                    <div style="width: 140px;">NOMBRE COMPLETO:</div>
+                    <div style="font-weight: bold; border-bottom: 1px dashed #999; flex: 1;">${envio.destinatario_nombre}</div>
+                </div>
+                <div style="display: flex; margin-bottom: 5px; font-size: 12px; align-items: baseline;">
+                    <div style="width: 40px;">DNI:</div>
+                    <div style="font-weight: bold; border-bottom: 1px dashed #999; flex: 1;">${envio.destinatario_tipo_doc === 'DNI' ? envio.destinatario_numero_doc : ''}</div>
+                    <div style="width: 40px; margin-left: 10px;">RUC:</div>
+                    <div style="font-weight: bold; border-bottom: 1px dashed #999; flex: 1;">${envio.destinatario_tipo_doc === 'RUC' ? envio.destinatario_numero_doc : ''}</div>
+                </div>
+                <div style="display: flex; margin-bottom: 15px; font-size: 12px; align-items: baseline;">
+                    <div style="width: 40px;">CEL.:</div>
+                    <div style="font-weight: bold; border-bottom: 1px dashed #999; width: 120px;">${envio.destinatario_telefono}</div>
+                </div>
+                <div style="display: flex; font-size: 12px; align-items: center;">
+                    <div style="width: 12px; height: 12px; border: 1px solid #000; margin-right: 5px;"></div>
+                    <div>ENTREGA A DOMICILIO:</div>
+                    <div style="border-bottom: 1px dashed #999; flex: 1; margin-left: 5px; height: 14px;"></div>
+                </div>
+            </div>
+
+            <!-- N DE GUIA -->
+            <div style="padding: 10px; border-bottom: 2px solid #000;">
+                <div style="display: flex; align-items: baseline;">
+                    <div style="font-size: 18px; font-weight: 900; margin-right: 10px;">N° DE GUÍA:</div>
+                    <div style="font-weight: bold; font-size: 16px; border-bottom: 1px dashed #999; flex: 1; text-align: center;">${envio.codigo_rastreo_shalom}</div>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <svg data-dt-keep="true" id="barcodeSvgRotulo" style="max-width: 100%; height: 50px;"></svg>
+                </div>
+            </div>
+
+            <!-- BOTTOM BAR -->
+            <div style="background-color: #666; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="background-color: #FFF; padding: 2px 5px; display: flex; gap: 5px; border-radius: 2px;">
+                    <!-- PROFESSIONAL SVG ICONS -->
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="hand" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="arrow-up" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="umbrella" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10.06 10.06 1 0 0-20 0Z" /><path d="M12 12v8a2 2 0 0 0 4 0" /><path d="M12 2v1" /></svg>
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="wine" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 22h8" /><path d="M7 10h10" /><path d="M12 15v7" /><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></svg>
+                        <svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="package" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></svg>
+                    </div>
+                </div>
+                <div style="color: #FFF; font-size: 24px; font-style: italic; font-weight: 900; letter-spacing: 1px; font-family: Impact, sans-serif;">
+                    SHALOM®
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('rotuloCardContent').innerHTML = content;
+    document.getElementById('modalRotulo').style.display = 'flex';
+
+    setTimeout(() => {
+        try {
+            JsBarcode("#barcodeSvgRotulo", envio.codigo_rastreo_shalom, {
+                format: "CODE128",
+                width: 2,
+                height: 50,
+                displayValue: false
+            });
+        } catch (e) {
+            console.warn('Barcode error:', e);
+        }
+    }, 50);
+}
+
+function cerrarModalRotulo() {
+    document.getElementById('modalRotulo').style.display = 'none';
+}
+
+
+function abrirModalNotificarRetrasosEmail() {
+    const demorados = _listaEnvios.filter(e => e.estado_envio === 'EN_TRANSITO_NACIONAL');
+    document.getElementById('resumenModalRetrasosTexto').textContent = `Se enviará el reporte con ${demorados.length || _listaEnvios.length} encomienda(s) en tránsito para activar el reclamo y agilización con la agencia de transportes.`;
+    document.getElementById('modalNotificarRetrasosEmail').style.display = 'flex';
+}
+
+function cerrarModalNotificarRetrasosEmail() {
+    document.getElementById('modalNotificarRetrasosEmail').style.display = 'none';
+}
+
+async function ejecutarEnvioAlertaRetrasosEmail() {
+    const btn = document.getElementById('btnEnviarRetrasosEmail');
+    btn.disabled = true;
+    btn.innerHTML = '<span>Enviando notificación a Logística...</span>';
+
+    const destinatarios = [];
+    if (document.getElementById('chkRetrasoLogistica').checked) destinatarios.push('logistica@dtallesimport.com.pe');
+    if (document.getElementById('chkRetrasoGerencia').checked) destinatarios.push('gerencia@dtallesimport.com.pe');
+    
+    const extra = document.getElementById('emailRetrasoAdicional').value.trim();
+    if (extra && extra.includes('@')) destinatarios.push(extra);
+
+    const demorados = _listaEnvios.filter(e => e.estado_envio === 'EN_TRANSITO_NACIONAL');
+
+    try {
+        const res = await fetch('/api/notificaciones/enviar-alerta-despachos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                envios: demorados.length > 0 ? demorados : _listaEnvios,
+                destinatarios
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al enviar');
+
+        cerrarModalNotificarRetrasosEmail();
+        const modo = data.log?.modo;
+        const mensaje = modo === 'SIMULADOR_BITACORA' || data.log?.estado === 'REGISTRADO_SIN_ENVIO'
+            ? (data.mensaje || 'Alerta registrada en la bitácora. El correo no se envió.')
+            : modo === 'SMTP_REAL' && data.log?.estado === 'ENVIADO_EXITOSO'
+                ? (data.mensaje || 'Correo entregado al servidor SMTP para su envío.')
+                : 'Solicitud procesada. No se pudo confirmar el envío del correo; revisa el historial.';
+        alert(mensaje);
+    } catch (err) {
+        mostrarToast(err.message || 'No se pudo enviar la alerta de retrasos. Revisa la conexión y vuelve a intentar.', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" class="dt-icon" data-dt-icon="mail" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span>Enviar Alerta de Retraso Ahora</span>';
+    }
+}
+
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const usuario = await protegerPagina();
+    if (!usuario) return;
+    renderLayout(usuario);
+    await cargarAgencias();
+    await cargarEnvios();
+
+    // Detección de parámetros URL desde el Punto de Venta (POS)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('cliente') || urlParams.has('doc')) {
+        setTimeout(() => {
+            abrirModalNuevoEnvio();
+            const cliParam = urlParams.get('cliente') || 'karina mamani alvarez';
+            const docParam = urlParams.get('doc') || '72316835';
+            const ciudadParam = (urlParams.get('ciudad') || 'Ica').toLowerCase().trim();
+            const refParam = urlParams.get('ref') || '#NS-0042';
+
+            const inpNombre = document.getElementById('envDestinatarioNombre');
+            if (inpNombre) inpNombre.value = cliParam;
+
+            const inpDoc = document.getElementById('envDestinatarioDoc');
+            if (inpDoc) inpDoc.value = docParam;
+
+            // Base de datos de autollenado directo
+            const bd = {
+                "Bazar & Novedades Arequipa E.I.R.L.": { doc: "20492817263", tipo: "RUC", tel: "987654321" },
+                "Comercial Los Andes S.A.C.": { doc: "20123456789", tipo: "RUC", tel: "999111222" },
+                "Distribuidora San Juan": { doc: "20987654321", tipo: "RUC", tel: "945123456" },
+                "Juan Perez": { doc: "41234567", tipo: "DNI", tel: "912345678" },
+                "karina mamani alvarez": { doc: "72316835", tipo: "DNI", tel: "906679916" },
+                "Maria Perez C.": { doc: "45678912", tipo: "DNI", tel: "905548845" }
+            };
+
+            const datosCli = bd[cliParam] || bd["karina mamani alvarez"];
+            if (datosCli) {
+                const tipoDocEl = document.getElementById('envDestinatarioTipoDoc');
+                if (tipoDocEl) tipoDocEl.value = datosCli.tipo;
+                if (inpDoc && !inpDoc.value) inpDoc.value = datosCli.doc;
+                const telEl = document.getElementById('envDestinatarioTel');
+                if (telEl) telEl.value = datosCli.tel;
+            }
+
+            // Seleccionar agencia de destino automática si viene por parámetro
+            if (agenciasShalomEnviosCatalog.length) {
+                const matchAg = agenciasShalomEnviosCatalog.find(a => 
+                    a.region.toLowerCase().includes(ciudadParam) || 
+                    a.direccion.toLowerCase().includes(ciudadParam)
+                );
+                if (matchAg) {
+                    seleccionarAgenciaShalomEnvios(matchAg.direccion, matchAg.region);
+                }
+            }
+
+            const desc = document.getElementById('envDescripcion');
+            if (desc) {
+                desc.value = `DESPACHO VENTA ${refParam} (CAJAS MENAJE / FRÁGIL)`;
+            }
+
+            if (typeof mostrarToast === 'function') {
+                mostrarToast('📦 Datos de la venta importados con éxito para Shalom.', 'info');
+            }
+        }, 350);
+    }
+
+});
+
+let agenciasShalomEnviosCatalog = [];
+
+async function cargarCatalogoAgenciasShalomEnvios() {
+    try {
+        const resp = await fetch('data/agencias-shalom.json');
+        if (resp.ok) {
+            agenciasShalomEnviosCatalog = await resp.json();
+            const badge = document.getElementById('envContadorSedesBadge');
+            if (badge) badge.textContent = `${agenciasShalomEnviosCatalog.length} agencias Shalom`;
+        }
+    } catch(err) {
+        console.warn('No se pudo cargar data/agencias-shalom.json:', err);
+    }
+}
+
+function buscarAgenciasShalomEnvios(query) {
+    const dropdown = document.getElementById('dropdownAgenciasShalomEnvios');
+    const btnLimpiar = document.getElementById('btnLimpiarAgenciaEnvios');
+    if (!dropdown) return;
+
+    if (btnLimpiar) btnLimpiar.style.display = query ? 'block' : 'none';
+
+    const q = (query || '').toLowerCase().trim();
+    if (!agenciasShalomEnviosCatalog.length) {
+        dropdown.style.display = 'none';
+        return;
+    }
+
+    let filtradas = [];
+    if (!q) {
+        filtradas = agenciasShalomEnviosCatalog.slice(0, 30);
+    } else {
+        filtradas = agenciasShalomEnviosCatalog.filter(a => 
+            a.direccion.toLowerCase().includes(q) || 
+            a.region.toLowerCase().includes(q)
+        ).slice(0, 40);
+    }
+
+    if (!filtradas.length) {
+        dropdown.innerHTML = `<div style="padding:14px; text-align:center; color:#64748B; font-size:12px;">No se encontraron agencias Shalom con "<strong>${query}</strong>"</div>`;
+        dropdown.style.display = 'block';
+        return;
+    }
+
+    dropdown.innerHTML = filtradas.map(a => `
+        <div onclick="seleccionarAgenciaShalomEnvios('${a.direccion.replace(/'/g, "\\'")}', '${a.region.replace(/'/g, "\\'")}')" 
+             style="padding:10px 14px; border-bottom:1px solid #F1F5F9; cursor:pointer; transition:background 0.15s ease;"
+             onmouseover="this.style.background='#F8FAFC'" 
+             onmouseout="this.style.background='#FFFFFF'">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <span style="font-weight:700; font-size:12px; color:#DC2626; text-transform:uppercase;">${a.region}</span>
+                <span style="font-size:10.5px; color:#94A3B8; font-weight:600;">Sede Oficial Shalom</span>
+            </div>
+            <div style="font-size:12.5px; color:#0F172A; font-weight:600; line-height:1.3;">
+                📍 ${a.direccion}
+            </div>
+        </div>
+    `).join('');
+
+    dropdown.style.display = 'block';
+}
+
+function mostrarListaAgenciasEnvios(mostrar) {
+    if (mostrar) {
+        const val = document.getElementById('envBuscarAgenciaInput').value;
+        buscarAgenciasShalomEnvios(val);
+    }
+}
+
+function seleccionarAgenciaShalomEnvios(direccion, region) {
+    document.getElementById('envAgenciaDestino').value = `${direccion} (${region})`;
+    document.getElementById('envBuscarAgenciaInput').value = direccion;
+    
+    const tag = document.getElementById('envAgenciaSeleccionadaTag');
+    if (tag) {
+        tag.innerHTML = `<span>📍 <strong>Sede Seleccionada:</strong> ${direccion} &middot; <span style="color:#DC2626; font-weight:700;">${region}</span></span>`;
+    }
+    
+    document.getElementById('dropdownAgenciasShalomEnvios').style.display = 'none';
+    const btnLimpiar = document.getElementById('btnLimpiarAgenciaEnvios');
+    if (btnLimpiar) btnLimpiar.style.display = 'block';
+}
+
+function limpiarBusquedaAgenciaEnvios() {
+    const input = document.getElementById('envBuscarAgenciaInput');
+    if (input) {
+        input.value = '';
+        input.focus();
+    }
+    const btnLimpiar = document.getElementById('btnLimpiarAgenciaEnvios');
+    if (btnLimpiar) btnLimpiar.style.display = 'none';
+    buscarAgenciasShalomEnvios('');
+}
+
+document.addEventListener('click', (e) => {
+    const input = document.getElementById('envBuscarAgenciaInput');
+    const dropdown = document.getElementById('dropdownAgenciasShalomEnvios');
+    if (dropdown && input && !input.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.style.display = 'none';
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    cargarCatalogoAgenciasShalomEnvios();
+});
+</script>
+</body>
+</html>
+
+
+
+
+
