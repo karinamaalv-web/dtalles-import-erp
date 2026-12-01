@@ -489,7 +489,7 @@ router.post('/login', async (req, res) => {
                     htmlCorreo2fa,
                     `D'Talles Import S.A.C. - Tu código de verificación 2FA es: ${codigo}. Válido por 5 minutos.`
                 ),
-                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout de correo 2FA')), 5000))
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout de correo 2FA')), 10000))
             ]);
             console.log(`✅ Correo 2FA entregado a ${usuario.correo}`);
         } catch (mailErr) {
@@ -669,7 +669,7 @@ router.post('/reenviar-2fa', async (req, res) => {
                     htmlCorreo2fa,
                     `D'Talles Import S.A.C. - Tu código de verificación 2FA es: ${nuevoCodigo}. Válido por 5 minutos.`
                 ),
-                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout de correo 2FA')), 5000))
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout de correo 2FA')), 10000))
             ]);
             console.log(`✅ Correo 2FA (Reenvío) entregado a ${usuario.correo}`);
         } catch (mailErr) {
