@@ -481,12 +481,20 @@ router.post('/login', async (req, res) => {
             dispositivo
         });
 
-        await enviarCorreo(
-            usuario.correo,
-            `${codigo} es tu código de verificación - D'Talles Import`,
-            htmlCorreo2fa,
-            `D'Talles Import S.A.C. - Tu código de verificación 2FA es: ${codigo}. Válido por 5 minutos.`
-        );
+        try {
+            await Promise.race([
+                enviarCorreo(
+                    usuario.correo,
+                    `${codigo} es tu código de verificación - D'Talles Import`,
+                    htmlCorreo2fa,
+                    `D'Talles Import S.A.C. - Tu código de verificación 2FA es: ${codigo}. Válido por 5 minutos.`
+                ),
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout de correo 2FA')), 5000))
+            ]);
+            console.log(`✅ Correo 2FA entregado a ${usuario.correo}`);
+        } catch (mailErr) {
+            console.error('⚠️ Aviso en envío de correo 2FA:', mailErr.message);
+        }
 
         await registrarBitacora({
             req,
@@ -653,12 +661,20 @@ router.post('/reenviar-2fa', async (req, res) => {
             dispositivo
         });
 
-        await enviarCorreo(
-            usuario.correo,
-            `${nuevoCodigo} es tu código de verificación (Reenvío) - D'Talles Import`,
-            htmlCorreo2fa,
-            `D'Talles Import S.A.C. - Tu código de verificación 2FA es: ${nuevoCodigo}. Válido por 5 minutos.`
-        );
+        try {
+            await Promise.race([
+                enviarCorreo(
+                    usuario.correo,
+                    `${nuevoCodigo} es tu código de verificación (Reenvío) - D'Talles Import`,
+                    htmlCorreo2fa,
+                    `D'Talles Import S.A.C. - Tu código de verificación 2FA es: ${nuevoCodigo}. Válido por 5 minutos.`
+                ),
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout de correo 2FA')), 5000))
+            ]);
+            console.log(`✅ Correo 2FA (Reenvío) entregado a ${usuario.correo}`);
+        } catch (mailErr) {
+            console.error('⚠️ Aviso en reenvío de correo 2FA:', mailErr.message);
+        }
 
         await registrarBitacora({
             req,
